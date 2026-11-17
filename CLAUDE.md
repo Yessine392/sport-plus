@@ -42,7 +42,6 @@ animée (`[[début],[fin]]`). Les x sont donnés pour le côté gauche, le droit
 - `rot` : rotations en degrés par os (`root spine chest neck head clav uarm farm hand thigh shin foot toe`).
 - `ik` : appuis mains/pieds. `limb` arm|leg, `from` rest|joint|start|bar|world, `to`, `pole`. `flat` : os remis à plat (pieds). `hand` : `fingers`, `palm`.
 - `props` : supports posés au sol (table, chaise) : `size` [l,h,p], `from` start|world, `at` [x,z]. `root.lift` : hauteur des pieds.
-
 Un mouvement d'une nouvelle famille peut demander un nouveau `root.mode` dans le moteur.
 
 ## Pièges

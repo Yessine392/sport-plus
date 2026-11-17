@@ -1,0 +1,22 @@
+{
+  "id": "tractions_supination",
+  "name": "Tractions supination",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Biceps · Dorsaux",
+  "type": "reps",
+  "val": [3, 9, 16],
+  "tip": "Paumes vers toi : plus de biceps, souvent plus facile.",
+  "img": [
+    "img/Chin-Up/0.jpg",
+    "img/Chin-Up/1.jpg"
+  ],
+  "src": "Chin-Up",
+  "gv": "gv/1326.webp",
+  "steps": [
+    "Suspends-toi à une barre de traction, les paumes tournées vers toi et les mains écartées à la largeur des épaules.",
+    "Gaine ta sangle abdominale et tire ton corps vers la barre, en menant avec ta poitrine.",
+    "Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre.",
+    "Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."
+  ]
+}

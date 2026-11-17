@@ -1,0 +1,23 @@
+{
+  "id": "dc_serre",
+  "name": "Développé couché serré",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Triceps",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "tip": "Mains à largeur d'épaules, coudes près du corps.",
+  "img": [
+    "img/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "img/Close-Grip_Barbell_Bench_Press/1.jpg"
+  ],
+  "src": "Close-Grip_Barbell_Bench_Press",
+  "gv": "gv/0030.webp",
+  "steps": [
+    "Allonge-toi à plat sur un banc, les pieds à plat au sol et le dos plaqué contre le banc.",
+    "Saisis la barre avec une prise serrée, un peu plus étroite que la largeur des épaules.",
+    "Sors la barre du support et abaisse-la lentement vers ta poitrine, en gardant les coudes près du corps.",
+    "Marque une pause lorsque la barre touche ta poitrine.",
+    "Repousse la barre vers le haut jusqu'à la position de départ en tendant complètement tes bras."
+  ]
+}

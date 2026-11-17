@@ -1,0 +1,19 @@
+{
+  "id": "shoulder_taps",
+  "name": "Shoulder taps",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Gainage anti-rotation",
+  "type": "reps",
+  "val": [12, 20, 30],
+  "tip": "Le bassin ne doit pas bouger d'un millimètre.",
+  "img": [],
+  "src": "",
+  "gv": "gv/3699.webp",
+  "steps": [
+    "Commence en position de planche haute, les mains directement sous les épaules et le corps bien aligné.",
+    "Gaine ta sangle abdominale et lève ta main droite du sol, en la tendant à travers pour toucher ton épaule gauche.",
+    "Repose ta main droite sur le sol et répète en tapant ton épaule droite avec ta main gauche.",
+    "Continue à alterner les touchés d'épaule tout en gardant tes hanches et ton torse stables."
+  ]
+}

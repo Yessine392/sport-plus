@@ -1,0 +1,21 @@
+{
+  "id": "bear_crawl",
+  "name": "Bear crawl",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Full body · Coordination",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Genoux à cinq centimètres du sol, dos plat.",
+  "img": [],
+  "src": "",
+  "gv": "gv/3360.webp",
+  "steps": [
+    "Commence à quatre pattes, les mains directement sous les épaules et les genoux directement sous les hanches.",
+    "Décolle légèrement tes genoux du sol, en gardant ton dos plat et ta sangle abdominale gainée.",
+    "Avance simultanément ta main droite et ton pied gauche, puis ta main gauche et ton pied droit.",
+    "Continue à ramper vers l'avant en alternant les mouvements de tes mains et de tes pieds.",
+    "Maintiens un rythme régulier et garde ta sangle abdominale contractée pendant tout l'exercice.",
+    "Continue sur la distance ou la durée souhaitée."
+  ]
+}

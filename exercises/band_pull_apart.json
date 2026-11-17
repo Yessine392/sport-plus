@@ -1,0 +1,23 @@
+{
+  "id": "band_pull_apart",
+  "name": "Band pull apart",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Arrière d'épaules",
+  "type": "reps",
+  "val": [15, 20, 30],
+  "tip": "Le meilleur antidote aux épaules enroulées par le bureau.",
+  "img": [
+    "img/Band_Pull_Apart/0.jpg",
+    "img/Band_Pull_Apart/1.jpg"
+  ],
+  "src": "Band_Pull_Apart",
+  "gv": "gv/0993.webp",
+  "steps": [
+    "Fixe l'élastique à un objet fixe à hauteur de la poitrine.",
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et tiens l'élastique à deux mains devant toi.",
+    "Garde tes bras tendus et lève-les sur les côtés jusqu'à ce qu'ils soient parallèles au sol.",
+    "Contracte tes omoplates l'une vers l'autre en haut du mouvement.",
+    "Abaisse lentement tes bras vers la position de départ."
+  ]
+}

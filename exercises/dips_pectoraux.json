@@ -1,0 +1,21 @@
+{
+  "id": "dips_pectoraux",
+  "name": "Dips version pectoraux",
+  "cat": "push",
+  "modes": "sg",
+  "muscles": "Pectoraux",
+  "type": "reps",
+  "val": [4, 9, 16],
+  "tip": "Penche le buste à 30° et écarte légèrement les coudes.",
+  "img": [
+    "img/Dips_-_Chest_Version/0.jpg",
+    "img/Dips_-_Chest_Version/1.jpg"
+  ],
+  "src": "Dips_-_Chest_Version",
+  "gv": "gv/0251.webp",
+  "steps": [
+    "Positionne-toi sur des barres parallèles, les bras complètement tendus et le corps droit.",
+    "Abaisse ton corps en fléchissant tes coudes jusqu'à ce que tes épaules soient sous tes coudes.",
+    "Repousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."
+  ]
+}

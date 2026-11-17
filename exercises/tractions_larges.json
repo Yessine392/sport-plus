@@ -1,0 +1,22 @@
+{
+  "id": "tractions_larges",
+  "name": "Tractions prise large",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Grand dorsal",
+  "type": "reps",
+  "val": [2, 6, 12],
+  "tip": "Prise large : l'amplitude diminue, la tension sur le dos augmente.",
+  "img": [
+    "img/Wide-Grip_Rear_Pull-Up/0.jpg",
+    "img/Wide-Grip_Rear_Pull-Up/1.jpg"
+  ],
+  "src": "Wide-Grip_Rear_Pull-Up",
+  "gv": "gv/1429.webp",
+  "steps": [
+    "Suspends-toi à une barre de traction, les paumes tournées vers l'extérieur et les mains plus écartées que la largeur des épaules.",
+    "Gaine ta sangle abdominale et resserre tes omoplates.",
+    "Tire ton corps vers le haut en direction de la barre jusqu'à ce que ton menton dépasse la barre.",
+    "Abaisse ton corps jusqu'à la position de départ avec contrôle."
+  ]
+}

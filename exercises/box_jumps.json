@@ -1,0 +1,15 @@
+{
+  "id": "box_jumps",
+  "name": "Box jumps",
+  "cat": "legs",
+  "modes": "sg",
+  "muscles": "Explosivité",
+  "type": "reps",
+  "val": [6, 12, 18],
+  "tip": "Monte haut, redescends en marchant pour épargner les genoux.",
+  "img": [
+    "img/Box_Jump_Multiple_Response/0.jpg",
+    "img/Box_Jump_Multiple_Response/1.jpg"
+  ],
+  "src": "Box_Jump_Multiple_Response"
+}

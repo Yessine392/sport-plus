@@ -1,0 +1,22 @@
+{
+  "id": "dc_halteres",
+  "name": "Développé couché haltères",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Pectoraux",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "tip": "Omoplates serrées, descends jusqu'à l'étirement sans forcer.",
+  "img": [
+    "img/Dumbbell_Bench_Press/0.jpg",
+    "img/Dumbbell_Bench_Press/1.jpg"
+  ],
+  "src": "Dumbbell_Bench_Press",
+  "gv": "gv/0289.webp",
+  "steps": [
+    "Allonge-toi à plat sur un banc, les pieds à plat au sol et le dos plaqué contre le banc.",
+    "Tiens un haltère dans chaque main, les paumes tournées vers l'avant et les bras étendus au-dessus de ta poitrine.",
+    "Abaisse lentement les haltères sur les côtés de ta poitrine, en gardant tes coudes à un angle de 90 degrés.",
+    "Marque une pause, puis repousse les haltères vers le haut jusqu'à la position de départ, en tendant complètement tes bras."
+  ]
+}

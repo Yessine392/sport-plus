@@ -1,0 +1,22 @@
+{
+  "id": "flutter_kicks",
+  "name": "Flutter kicks",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Bas des abdos",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Mains sous les fesses si le bas du dos décolle.",
+  "img": [
+    "img/Flutter_Kicks/0.jpg",
+    "img/Flutter_Kicks/1.jpg"
+  ],
+  "src": "Flutter_Kicks",
+  "gv": "gv/0459.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les jambes tendues et les mains le long du corps.",
+    "Gaine ta sangle abdominale et lève tes jambes du sol d'environ 15 centimètres.",
+    "En gardant les jambes tendues, alterne en levant une jambe légèrement plus haut que l'autre.",
+    "Continue ce mouvement de battement pour le nombre de répétitions souhaité."
+  ]
+}

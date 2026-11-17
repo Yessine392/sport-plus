@@ -1,0 +1,15 @@
+{
+  "id": "face_pull",
+  "name": "Face pull",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Arrière d'épaules · Trapèzes",
+  "type": "reps",
+  "val": [12, 18, 25],
+  "tip": "Tire vers le front en ouvrant les mains vers l'extérieur.",
+  "img": [
+    "img/Face_Pull/0.jpg",
+    "img/Face_Pull/1.jpg"
+  ],
+  "src": "Face_Pull"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "traction_un_bras",
+  "name": "Traction un bras",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dorsaux · Biceps",
+  "type": "reps",
+  "val": [1, 2, 4],
+  "tip": "Le graal du street workout. Travaille d'abord les négatives.",
+  "img": [
+    "img/One_Arm_Chin-Up/0.jpg",
+    "img/One_Arm_Chin-Up/1.jpg"
+  ],
+  "src": "One_Arm_Chin-Up",
+  "gv": "gv/0638.webp",
+  "steps": [
+    "Tiens-toi face à une barre de traction, les pieds écartés à la largeur des épaules.",
+    "Lève les bras et saisis la barre en prise supination, une main agrippant la barre et l'autre tenant ton poignet pour te soutenir.",
+    "Suspends-toi à la barre, le bras complètement étendu, en gardant le corps droit et la sangle abdominale gainée.",
+    "Hisse-toi vers le haut en direction de la barre en fléchissant ton coude et en contractant les muscles de ton dos.",
+    "Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre, puis abaisse-toi lentement jusqu'à la position de départ."
+  ]
+}

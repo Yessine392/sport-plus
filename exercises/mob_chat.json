@@ -1,0 +1,15 @@
+{
+  "id": "mob_chat",
+  "name": "Chat-vache",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Colonne vertébrale",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Synchronise : inspire en creusant, expire en arrondissant.",
+  "img": [
+    "img/Cat_Stretch/0.jpg",
+    "img/Cat_Stretch/1.jpg"
+  ],
+  "src": "Cat_Stretch"
+}

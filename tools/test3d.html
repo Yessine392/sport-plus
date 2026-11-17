@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#0e1014}#c{width:520px;height:520px;background:radial-gradient(circle at 50% 35%,#2a303a,#0e1014 75%)}</style>
+<div id="c"></div>
+<script src="vendor/three.min.js"></script><script src="vendor/GLTFLoader.js"></script><script src="vendor/OrbitControls.js"></script><script src="body3d.js"></script>
+<script>
+const q=new URLSearchParams(location.search);
+const api=Body3D.create(document.getElementById('c'),'body.glb',{capture:true});
+window.onerror=(m)=>{document.title='ERR '+m};
+api.ready.then(()=>{api.set(q.get('ex')||'squat'); if(q.has('t')) api.freeze(+q.get('t')); if(q.has('cam')){const c=q.get('cam').split(',').map(Number);api.view(c.slice(0,3),c.slice(3));}
+ setTimeout(()=>document.title='ok',400);}).catch(e=>document.title='ERR '+e);
+</script>

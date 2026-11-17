@@ -1,0 +1,22 @@
+{
+  "id": "elevations_laterales_jambe",
+  "name": "Élévations latérales de jambe",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Abducteurs",
+  "type": "reps",
+  "val": [12, 18, 26],
+  "tip": "Pointe de pied vers l'avant pour cibler le moyen fessier.",
+  "img": [
+    "img/Side_Leg_Raises/0.jpg",
+    "img/Side_Leg_Raises/1.jpg"
+  ],
+  "src": "Side_Leg_Raises",
+  "gv": "gv/0710.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et les mains sur les hanches.",
+    "Reporte ton poids sur une jambe et lève la jambe opposée sur le côté, en la gardant tendue.",
+    "Marque une pause en haut, puis abaisse lentement ta jambe pour revenir à la position de départ.",
+    "Continue à alterner les côtés pour le nombre de répétitions souhaité."
+  ]
+}

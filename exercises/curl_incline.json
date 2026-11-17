@@ -1,0 +1,24 @@
+{
+  "id": "curl_incline",
+  "name": "Curl incliné",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Biceps",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "tip": "Bras derrière le buste : l'étirement maximal du biceps.",
+  "img": [
+    "img/Incline_Dumbbell_Curl/0.jpg",
+    "img/Incline_Dumbbell_Curl/1.jpg"
+  ],
+  "src": "Incline_Dumbbell_Curl",
+  "gv": "gv/0318.webp",
+  "steps": [
+    "Règle un banc incliné à un angle de 45 degrés et assieds-toi dessus avec un haltère dans chaque main, paumes tournées vers l'avant.",
+    "Pose le haut de tes bras sur le banc incliné et laisse tes coudes pendre vers le bas, en étendant complètement tes bras.",
+    "En gardant le haut des bras immobile, expire et fléchis les poids en contractant tes biceps.",
+    "Continue à lever les haltères jusqu'à ce que tes biceps soient complètement contractés et que les haltères soient à hauteur d'épaule.",
+    "Maintiens la position contractée pendant une brève pause en contractant tes biceps.",
+    "Inspire et commence lentement à abaisser les haltères jusqu'à la position de départ."
+  ]
+}

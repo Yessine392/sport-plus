@@ -1,0 +1,12 @@
+{
+  "id": "tuck_jumps",
+  "name": "Tuck jumps",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Explosivité",
+  "type": "reps",
+  "val": [6, 12, 18],
+  "tip": "Ce sont les genoux qui montent, pas les mains qui descendent.",
+  "img": [],
+  "src": ""
+}

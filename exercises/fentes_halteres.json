@@ -1,0 +1,23 @@
+{
+  "id": "fentes_halteres",
+  "name": "Fentes haltères",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [8, 12, 18],
+  "tip": "Grand pas, descends à la verticale et non vers l'avant.",
+  "img": [
+    "img/Dumbbell_Lunges/0.jpg",
+    "img/Dumbbell_Lunges/1.jpg"
+  ],
+  "src": "Dumbbell_Lunges",
+  "gv": "gv/0336.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules, en tenant un haltère dans chaque main.",
+    "Fais un pas en avant avec le pied droit, en abaissant ton corps en position de fente.",
+    "Garde le dos droit et la poitrine relevée pendant que tu abaisses ton corps.",
+    "Pousse à travers ton talon droit pour revenir à la position de départ.",
+    "Alterne les jambes pour le nombre de répétitions souhaité."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "v_ups",
+  "name": "V-ups",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Abdominaux complets",
+  "type": "reps",
+  "val": [6, 12, 20],
+  "tip": "Monte buste et jambes ensemble pour former un V net.",
+  "img": [
+    "img/Jackknife_Sit-Up/0.jpg",
+    "img/Jackknife_Sit-Up/1.jpg"
+  ],
+  "src": "Jackknife_Sit-Up",
+  "gv": "gv/0507.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les jambes tendues et les bras au-dessus de la tête.",
+    "Gaine ta sangle abdominale et lève tes jambes et ton haut du corps simultanément, en tendant tes mains vers tes orteils.",
+    "Marque une pause en haut, puis abaisse lentement tes jambes et le haut de ton corps pour revenir à la position de départ."
+  ]
+}

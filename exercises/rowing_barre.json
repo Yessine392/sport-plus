@@ -1,0 +1,23 @@
+{
+  "id": "rowing_barre",
+  "name": "Rowing barre",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Dos",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "tip": "Buste à 45°, tire vers le nombril.",
+  "img": [
+    "img/Bent_Over_Barbell_Row/0.jpg",
+    "img/Bent_Over_Barbell_Row/1.jpg"
+  ],
+  "src": "Bent_Over_Barbell_Row",
+  "gv": "gv/0027.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et les genoux légèrement fléchis.",
+    "Penche-toi vers l'avant au niveau des hanches en gardant ton dos droit et ta poitrine haute.",
+    "Saisis la barre avec une prise en pronation, les mains un peu plus larges que la largeur des épaules.",
+    "Tire la barre vers le bas de ta poitrine en rétractant tes omoplates et en contractant les muscles de ton dos.",
+    "Marque une pause en haut, puis abaisse lentement la barre pour revenir à la position de départ."
+  ]
+}

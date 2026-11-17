@@ -1,0 +1,24 @@
+{
+  "id": "nordic_curl",
+  "name": "Nordic curl",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Ischios",
+  "type": "reps",
+  "val": [3, 6, 10],
+  "tip": "Pieds bloqués, descends le plus lentement possible.",
+  "img": [
+    "img/Natural_Glute_Ham_Raise/0.jpg",
+    "img/Natural_Glute_Ham_Raise/1.jpg"
+  ],
+  "src": "Natural_Glute_Ham_Raise",
+  "gv": "gv/3193.webp",
+  "steps": [
+    "Règle la machine à glute-ham raise pour l'adapter à ton corps.",
+    "Positionne-toi face contre terre sur la machine, les chevilles bien fixées.",
+    "Place tes mains sur ta poitrine ou croise-les sur ta poitrine.",
+    "Contracte tes ischio-jambiers et tes fessiers pour lever le haut du corps vers le plafond.",
+    "Continue à soulever jusqu'à ce que ton corps forme une ligne droite de ta tête à tes talons.",
+    "Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."
+  ]
+}

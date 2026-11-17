@@ -1,0 +1,15 @@
+{
+  "id": "adductions_elastique",
+  "name": "Adductions élastique",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Adducteurs",
+  "type": "reps",
+  "val": [12, 18, 26],
+  "tip": "Contrôle le retour, c'est là que le muscle travaille le plus.",
+  "img": [
+    "img/Band_Hip_Adductions/0.jpg",
+    "img/Band_Hip_Adductions/1.jpg"
+  ],
+  "src": "Band_Hip_Adductions"
+}

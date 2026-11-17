@@ -1,0 +1,21 @@
+{
+  "id": "dips_anneaux",
+  "name": "Dips aux anneaux",
+  "cat": "push",
+  "modes": "sg",
+  "muscles": "Triceps · Stabilisateurs",
+  "type": "reps",
+  "val": [3, 6, 12],
+  "tip": "Verrouille les anneaux contre les hanches en haut.",
+  "img": [
+    "img/Ring_Dips/0.jpg",
+    "img/Ring_Dips/1.jpg"
+  ],
+  "src": "Ring_Dips",
+  "gv": "gv/0677.webp",
+  "steps": [
+    "Commence suspendu aux anneaux, les bras complètement tendus et le corps droit.",
+    "Abaisse ton corps en fléchissant tes coudes jusqu'à ce que tes épaules soient sous tes coudes.",
+    "Repousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "shrugs",
+  "name": "Shrugs",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Trapèzes",
+  "type": "reps",
+  "val": [12, 16, 22],
+  "tip": "Monte les épaules vers les oreilles, sans rouler.",
+  "img": [
+    "img/Dumbbell_Shrug/0.jpg",
+    "img/Dumbbell_Shrug/1.jpg"
+  ],
+  "src": "Dumbbell_Shrug",
+  "gv": "gv/0406.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et tiens un haltère dans chaque main, paumes tournées vers ton corps.",
+    "Garde tes bras tendus et laisse les haltères pendre le long de tes flancs.",
+    "Lève tes épaules aussi haut que possible, comme si tu essayais de toucher tes oreilles avec tes épaules.",
+    "Maintiens la contraction une seconde, puis abaisse lentement tes épaules jusqu'à la position de départ."
+  ]
+}

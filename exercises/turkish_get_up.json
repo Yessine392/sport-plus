@@ -1,0 +1,24 @@
+{
+  "id": "turkish_get_up",
+  "name": "Turkish get-up",
+  "cat": "core",
+  "modes": "g",
+  "muscles": "Full body · Stabilité",
+  "type": "reps",
+  "val": [2, 4, 6],
+  "tip": "Lent et méthodique. Le regard ne quitte jamais la kettlebell.",
+  "img": [
+    "img/Kettlebell_Turkish_Get-Up_Squat_style/0.jpg",
+    "img/Kettlebell_Turkish_Get-Up_Squat_style/1.jpg"
+  ],
+  "src": "Kettlebell_Turkish_Get-Up_Squat_style",
+  "gv": "gv/0551.webp",
+  "steps": [
+    "Commence allongé sur le dos, les jambes tendues et le kettlebell tenu dans ta main droite, le bras complètement tendu au-dessus de ton épaule.",
+    "Fléchis ton genou droit et pose ton pied droit à plat sur le sol en gardant ta jambe gauche tendue.",
+    "En poussant sur ton pied droit, soulève tes hanches du sol, en venant dans une position de pont.",
+    "Fais glisser ta jambe gauche sous ton corps, en fléchissant le genou gauche et en posant le pied gauche à plat sur le sol.",
+    "Fais pivoter ton torse vers la gauche, en amenant ta main gauche au sol pour te soutenir.",
+    "En poussant sur ton pied droit et ta main gauche, soulève ton torse du sol, en venant dans une position agenouillée."
+  ]
+}

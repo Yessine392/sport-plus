@@ -1,0 +1,22 @@
+{
+  "id": "developpe_militaire",
+  "name": "Développé militaire",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Épaules",
+  "type": "reps",
+  "val": [6, 10, 14],
+  "tip": "Fessiers et abdos serrés : pas de cambrure compensatoire.",
+  "img": [
+    "img/Standing_Military_Press/0.jpg",
+    "img/Standing_Military_Press/1.jpg"
+  ],
+  "src": "Standing_Military_Press",
+  "gv": "gv/1457.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et tiens la barre en prise pronation, légèrement plus large que la largeur des épaules.",
+    "Soulève la barre à hauteur des épaules, en gardant tes coudes légèrement devant la barre.",
+    "Développe la barre au-dessus de ta tête, en tendant complètement tes bras.",
+    "Abaisse la barre à hauteur des épaules et répète pour le nombre de répétitions souhaité."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "jump_squats",
+  "name": "Jump squats",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Explosivité",
+  "type": "reps",
+  "val": [8, 14, 20],
+  "tip": "Réception souple, enchaîne directement dans le squat suivant.",
+  "img": [
+    "img/Freehand_Jump_Squat/0.jpg",
+    "img/Freehand_Jump_Squat/1.jpg"
+  ],
+  "src": "Freehand_Jump_Squat",
+  "gv": "gv/0514.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules.",
+    "Abaisse ton corps en position de squat en fléchissant tes genoux et en poussant tes hanches vers l'arrière.",
+    "Saute du sol de manière explosive, en étendant tes hanches, tes genoux et tes chevilles.",
+    "En plein saut, ramène rapidement tes bras vers l'avant pour l'équilibre.",
+    "Atterris en douceur sur la pointe des pieds et enchaîne immédiatement avec la répétition suivante."
+  ]
+}

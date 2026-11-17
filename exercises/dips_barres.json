@@ -1,0 +1,22 @@
+{
+  "id": "dips_barres",
+  "name": "Dips aux barres",
+  "cat": "push",
+  "modes": "sg",
+  "muscles": "Triceps · Pectoraux",
+  "type": "reps",
+  "val": [4, 10, 18],
+  "tip": "Buste droit pour les triceps, penché en avant pour les pectoraux.",
+  "img": [
+    "img/Parallel_Bar_Dip/0.jpg",
+    "img/Parallel_Bar_Dip/1.jpg"
+  ],
+  "src": "Parallel_Bar_Dip",
+  "gv": "gv/0814.webp",
+  "steps": [
+    "Assieds-toi au bord d'un banc ou d'une chaise, les mains agrippant le bord, doigts pointant vers l'avant.",
+    "Fais glisser tes fesses hors du banc, en soutenant ton poids avec tes mains.",
+    "Plie tes coudes et abaisse ton corps vers le sol en gardant ton dos près du banc.",
+    "Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "crunch_croise",
+  "name": "Crunch croisé",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Obliques",
+  "type": "reps",
+  "val": [14, 22, 34],
+  "tip": "Coude vers le genou opposé, en tournant les épaules.",
+  "img": [
+    "img/Cross-Body_Crunch/0.jpg",
+    "img/Cross-Body_Crunch/1.jpg"
+  ],
+  "src": "Cross-Body_Crunch",
+  "gv": "gv/0262.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.",
+    "Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.",
+    "En gainant tes abdominaux, soulève le haut de ton corps du sol et tourne pour amener ton coude droit vers ton genou gauche.",
+    "Marque une pause en haut, puis abaisse lentement le haut de ton corps pour revenir à la position de départ."
+  ]
+}

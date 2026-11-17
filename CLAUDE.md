@@ -1,0 +1,59 @@
+# Sport + (nom affiché : FORGE)
+
+App d'entraînement sur une seule page HTML, sans framework, pensée pour le téléphone. Textes en français.
+
+## Règles de travail
+- Petites modifications, une chose à la fois. Réponses courtes.
+- Pas de documentation, de README ni de commentaires longs sans demande.
+- Ajouter ou changer un mouvement = toucher un fichier `exercises/<id>.json`, jamais `src/body3d.js`.
+- Ne pas éditer `dist/` (généré). Après chaque changement : `node build.js`.
+- Vérifier dans le navigateur avant de dire que ça marche.
+
+## Démarrer
+```bash
+node build.js
+python -m http.server 8000 --directory dist
+```
+Puis ouvrir `http://localhost:8000/forge.html` (en `file://`, la 3D ne se charge pas).
+
+## Structure
+```
+exercises/<id>.json   un exercice par fichier (textes, visuels, bloc "move3d" facultatif)
+exercises/_ordre.json ordre d'affichage ; un fichier absent de la liste va à la fin
+src/body3d.js         moteur 3D générique (three.js r147) : ne connaît aucun exercice
+src/shell_head.html   CSS      src/shell_body.html   HTML
+src/shell_js.html     moteur de l'app (programmes, séance, suivi, stats)
+assets/               photos (img/), animations 2D (gv/), mannequin (body.wasm = glTF), three/
+build.js              assemble tout dans dist/ et lance tools/verify.js
+```
+
+## Un exercice (JSON)
+
+`id` (= nom du fichier), `name`, `cat` (push·pull·legs·core·cardio·mob), `modes` (`hsg` partout,
+`sg` street+salle, `g` salle), `muscles`, `type` (reps|time), `val` [débutant, inter, confirmé],
+`tip`, `img`, `gv`, `steps`, `src`.
+
+## Bloc `move3d` (mouvement 3D)
+
+Modèles : `pompes.json`, `squats.json`, `tractions.json`. Une valeur est fixe (`[x,y,z]`) ou
+animée (`[[début],[fin]]`). Les x sont donnés pour le côté gauche, le droit est en miroir.
+
+- `prim`, `sec` : groupes musculaires colorés. `cam`, `look` : direction de vue. `dur` : secondes.
+- `bar` : hauteur de barre. `floor` : décalage du sol.
+- `root.mode` : `offset` (bassin déplacé de `move`), `pivot` (corps gainé sur les pieds,
+  épaules à `height`), `hang` (suspendu à la barre, `grip`, `top`, `z`).
+- `rot` : rotations en degrés par os (`root spine chest neck head clav uarm farm hand thigh shin foot toe`).
+- `ik` : appuis mains/pieds. `limb` arm|leg, `from` rest|joint|start|bar|world, `to`, `pole`.
+- `flat` : os remis à plat (pieds). `hand` : `fingers`, `palm`.
+- `props` : supports posés au sol (table, chaise) : `size` [l,h,p], `from` start|world, `at` [x,z]. `root.lift` : hauteur des pieds.
+
+Un mouvement d'une nouvelle famille peut demander un nouveau `root.mode` dans le moteur.
+
+## Pièges
+- `localStorage['forge.v1']` garde l'historique : ne pas renommer les `id` d'exercices.
+- `alert`/`confirm` ne marchent pas en artifact : confirmations par second clic (`armConfirm`).
+- Artifact claude.ai : pas de fichier externe, pas d'extension `.glb` (d'où `body.wasm`).
+- `tools/build_db.py` et `enrich.py` produisaient l'ancien `exercises_fr.js` : ne plus les utiliser.
+
+## Licences
+Animations `gv/` : © Gym visual, usage personnel seulement. Mannequin 3D : CC BY-SA 4.0. Tête : MakeHuman, CC0 (`src/head3d.js`, généré par `tools/build_head.js`).

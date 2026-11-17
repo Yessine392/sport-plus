@@ -1,0 +1,12 @@
+{
+  "id": "talons_fesses",
+  "name": "Talons-fesses",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio · Ischios",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Buste droit, rythme soutenu et régulier.",
+  "img": [],
+  "src": ""
+}

@@ -1,0 +1,22 @@
+{
+  "id": "crunch_obliques",
+  "name": "Crunch obliques",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Obliques",
+  "type": "reps",
+  "val": [12, 20, 30],
+  "tip": "Jambes basculées sur le côté, épaules décollées.",
+  "img": [
+    "img/Oblique_Crunches/0.jpg",
+    "img/Oblique_Crunches/1.jpg"
+  ],
+  "src": "Oblique_Crunches",
+  "gv": "gv/0635.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.",
+    "Place tes mains derrière ta tête ou croise-les sur ta poitrine.",
+    "Gaine tes abdominaux et décolle tes omoplates du sol, en faisant pivoter ton torse d'un côté.",
+    "Marque une pause, puis abaisse lentement tes omoplates vers le sol."
+  ]
+}

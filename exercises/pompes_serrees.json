@@ -1,0 +1,58 @@
+{
+  "id": "pompes_serrees",
+  "name": "Pompes serrées",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Triceps",
+  "type": "reps",
+  "val": [5, 10, 18],
+  "tip": "Coudes qui frôlent les côtes, jamais vers l'extérieur.",
+  "img": [
+    "img/Push-Ups_-_Close_Triceps_Position/0.jpg",
+    "img/Push-Ups_-_Close_Triceps_Position/1.jpg"
+  ],
+  "src": "Push-Ups_-_Close_Triceps_Position",
+  "gv": "gv/0259.webp",
+  "steps": [
+    "Commence en position de planche haute, les mains rapprochées, directement sous les épaules.",
+    "Gaine ta sangle abdominale et abaisse ton corps vers le sol, en gardant tes coudes près de tes flancs.",
+    "Pousse à travers tes paumes pour étendre tes bras et revenir à la position de départ."
+  ],
+  "move3d": {
+    "prim": [
+      "triceps"
+    ],
+    "sec": [
+      "chest",
+      "delts",
+      "abs"
+    ],
+    "cam": [2.7, 1, 2.5],
+    "look": [0, 0.27, 0.8],
+    "floor": 0.78,
+    "dur": 2.6,
+    "root": {
+      "mode": "pivot",
+      "height": [0.515, 0.175]
+    },
+    "rot": {
+      "neck": [-24, 0, 0],
+      "head": [-10, 0, 0]
+    },
+    "ik": [
+      {
+        "limb": "arm",
+        "from": "start",
+        "to": [0.17, -0.45, 0],
+        "pole": [0.1, 0.3, -1]
+      }
+    ],
+    "flat": [
+      "toe"
+    ],
+    "hand": {
+      "fingers": [0, -0.12, 1],
+      "palm": [0, -1, -0.1]
+    }
+  }
+}

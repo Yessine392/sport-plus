@@ -1,0 +1,22 @@
+{
+  "id": "etir_ischios",
+  "name": "Étirement ischios",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Ischios",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Dos plat : penche depuis les hanches, pas depuis le dos.",
+  "img": [
+    "img/Hamstring_Stretch/0.jpg",
+    "img/Hamstring_Stretch/1.jpg"
+  ],
+  "src": "Hamstring_Stretch",
+  "gv": "gv/1511.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules.",
+    "Avance le pied droit et transfère ton poids sur la jambe droite.",
+    "En gardant le dos droit, penche-toi lentement vers l'avant au niveau des hanches, en tendant les deux mains vers ton pied droit.",
+    "Maintiens l'étirement pendant 20 à 30 secondes, puis reviens à la position de départ."
+  ]
+}

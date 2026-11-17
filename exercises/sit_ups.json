@@ -1,0 +1,22 @@
+{
+  "id": "sit_ups",
+  "name": "Sit-ups",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Abdominaux complets",
+  "type": "reps",
+  "val": [10, 18, 30],
+  "tip": "Remonte jusqu'à la verticale, redescends en contrôle.",
+  "img": [
+    "img/Sit-Up/0.jpg",
+    "img/Sit-Up/1.jpg"
+  ],
+  "src": "Sit-Up",
+  "gv": "gv/0735.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.",
+    "Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.",
+    "En gainant tes abdominaux, soulève lentement le haut de ton corps du sol, en t'enroulant vers l'avant jusqu'à ce que ton torse forme un angle de 45 degrés.",
+    "Marque une pause en haut, puis abaisse lentement le haut de ton corps pour revenir à la position de départ."
+  ]
+}

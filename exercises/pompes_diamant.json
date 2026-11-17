@@ -1,0 +1,60 @@
+{
+  "id": "pompes_diamant",
+  "name": "Pompes diamant",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Triceps · Pectoraux",
+  "type": "reps",
+  "val": [4, 9, 16],
+  "tip": "Mains en losange sous le sternum, descente lente.",
+  "img": [
+    "img/Close-Grip_Push-Up_off_of_a_Dumbbell/0.jpg",
+    "img/Close-Grip_Push-Up_off_of_a_Dumbbell/1.jpg"
+  ],
+  "src": "Close-Grip_Push-Up_off_of_a_Dumbbell",
+  "gv": "gv/0283.webp",
+  "steps": [
+    "Commence en position de planche haute, les mains rapprochées, formant un losange avec tes pouces et tes index.",
+    "Garde ton corps bien aligné de la tête aux pieds, en gainant ta sangle abdominale et tes fessiers.",
+    "Abaisse ta poitrine vers le losange formé par tes mains, en gardant les coudes près de ton corps.",
+    "Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ."
+  ],
+  "move3d": {
+    "prim": [
+      "triceps",
+      "chest"
+    ],
+    "sec": [
+      "delts",
+      "abs",
+      "serratus"
+    ],
+    "cam": [2.7, 1, 2.5],
+    "look": [0, 0.27, 0.8],
+    "floor": 0.78,
+    "dur": 2.6,
+    "root": {
+      "mode": "pivot",
+      "height": [0.5, 0.19]
+    },
+    "rot": {
+      "neck": [-24, 0, 0],
+      "head": [-10, 0, 0]
+    },
+    "ik": [
+      {
+        "limb": "arm",
+        "from": "start",
+        "to": [0.055, -0.435, -0.06],
+        "pole": [1, 0.25, -0.7]
+      }
+    ],
+    "flat": [
+      "toe"
+    ],
+    "hand": {
+      "fingers": [-0.7, -0.12, 0.7],
+      "palm": [0, -1, -0.1]
+    }
+  }
+}

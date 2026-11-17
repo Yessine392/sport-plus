@@ -1,0 +1,23 @@
+{
+  "id": "step_up",
+  "name": "Step-up",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [10, 16, 24],
+  "tip": "Pousse uniquement sur la jambe du haut, ne prends pas d'élan.",
+  "img": [
+    "img/Dumbbell_Step_Ups/0.jpg",
+    "img/Dumbbell_Step_Ups/1.jpg"
+  ],
+  "src": "Dumbbell_Step_Ups",
+  "gv": "gv/0431.webp",
+  "steps": [
+    "Tiens-toi devant un banc ou une marche avec un haltère dans chaque main, les paumes tournées vers ton corps.",
+    "Place ton pied droit sur le banc ou le step, en veillant à ce que tout ton pied soit en contact avec la surface.",
+    "Pousse à travers ton talon droit et soulève ton corps sur le banc ou la marche en tendant ta jambe droite.",
+    "Amène ton pied gauche sur le banc ou la marche en te redressant complètement.",
+    "Redescends avec le pied gauche, puis avec le pied droit, pour revenir à la position de départ."
+  ]
+}

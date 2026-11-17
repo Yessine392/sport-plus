@@ -1,0 +1,60 @@
+{
+  "id": "pompes_larges",
+  "name": "Pompes larges",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Pectoraux",
+  "type": "reps",
+  "val": [6, 12, 20],
+  "tip": "Descends la poitrine entre les mains, pas devant.",
+  "img": [
+    "img/Push-Up_Wide/0.jpg",
+    "img/Push-Up_Wide/1.jpg"
+  ],
+  "src": "Push-Up_Wide",
+  "gv": "gv/1311.webp",
+  "steps": [
+    "Commence en position de planche haute, les mains plus écartées que la largeur des épaules.",
+    "Garde ton corps bien aligné de la tête aux pieds.",
+    "Abaisse ta poitrine vers le sol en fléchissant les coudes, en les gardant près de tes flancs.",
+    "Pousse à travers tes paumes pour étendre tes bras et revenir à la position de départ."
+  ],
+  "move3d": {
+    "prim": [
+      "chest"
+    ],
+    "sec": [
+      "delts",
+      "triceps",
+      "abs",
+      "serratus"
+    ],
+    "cam": [2.7, 1, 2.5],
+    "look": [0, 0.27, 0.8],
+    "floor": 0.78,
+    "dur": 2.6,
+    "root": {
+      "mode": "pivot",
+      "height": [0.46, 0.17]
+    },
+    "rot": {
+      "neck": [-24, 0, 0],
+      "head": [-10, 0, 0]
+    },
+    "ik": [
+      {
+        "limb": "arm",
+        "from": "start",
+        "to": [0.42, -0.395, 0.02],
+        "pole": [1, 0.2, -0.3]
+      }
+    ],
+    "flat": [
+      "toe"
+    ],
+    "hand": {
+      "fingers": [0.3, -0.12, 1],
+      "palm": [0, -1, -0.1]
+    }
+  }
+}

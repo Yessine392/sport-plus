@@ -1,0 +1,15 @@
+{
+  "id": "kickback_fessier",
+  "name": "Kickback fessier",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Fessiers",
+  "type": "reps",
+  "val": [12, 18, 26],
+  "tip": "Ne cambre pas le bas du dos : le ventre reste serré.",
+  "img": [
+    "img/Glute_Kickback/0.jpg",
+    "img/Glute_Kickback/1.jpg"
+  ],
+  "src": "Glute_Kickback"
+}

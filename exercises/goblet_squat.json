@@ -1,0 +1,22 @@
+{
+  "id": "goblet_squat",
+  "name": "Goblet squat",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [10, 15, 20],
+  "tip": "Poids contre la poitrine : le buste reste naturellement droit.",
+  "img": [
+    "img/Goblet_Squat/0.jpg",
+    "img/Goblet_Squat/1.jpg"
+  ],
+  "src": "Goblet_Squat",
+  "gv": "gv/1760.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules, en tenant un haltère verticalement contre ta poitrine à deux mains.",
+    "En gardant la poitrine relevée et la sangle abdominale gainée, abaisse ton corps en position de squat en poussant tes hanches vers l'arrière et en fléchissant tes genoux.",
+    "Continue à descendre jusqu'à ce que tes cuisses soient parallèles au sol, ou aussi bas que tu peux confortablement aller.",
+    "Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."
+  ]
+}

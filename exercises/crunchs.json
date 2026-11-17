@@ -1,0 +1,22 @@
+{
+  "id": "crunchs",
+  "name": "Crunchs",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Abdominaux",
+  "type": "reps",
+  "val": [15, 25, 40],
+  "tip": "Ne tire pas sur la nuque, le menton reste décollé du torse.",
+  "img": [
+    "img/Crunches/0.jpg",
+    "img/Crunches/1.jpg"
+  ],
+  "src": "Crunches",
+  "gv": "gv/0274.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.",
+    "Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.",
+    "Gaine tes abdominaux et décolle tes épaules du sol, en t'enroulant vers l'avant en direction de tes genoux.",
+    "Marque une pause en haut, puis abaisse lentement tes épaules pour revenir à la position de départ."
+  ]
+}

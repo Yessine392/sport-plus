@@ -1,0 +1,23 @@
+{
+  "id": "mollets_assis",
+  "name": "Mollets assis",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Mollets",
+  "type": "reps",
+  "val": [15, 22, 30],
+  "tip": "Amplitude maximale : descends bas, monte haut.",
+  "img": [
+    "img/Dumbbell_Seated_One-Leg_Calf_Raise/0.jpg",
+    "img/Dumbbell_Seated_One-Leg_Calf_Raise/1.jpg"
+  ],
+  "src": "Dumbbell_Seated_One-Leg_Calf_Raise",
+  "gv": "gv/1379.webp",
+  "steps": [
+    "Assieds-toi sur un banc ou une chaise, les pieds à plat sur le sol et un haltère posé sur tes cuisses.",
+    "Place l'avant de tes pieds sur une surface surélevée comme une marche ou un bloc, avec tes talons dans le vide au bord.",
+    "Tiens-toi à l'haltère pour la stabilité.",
+    "Lève tes talons aussi haut que possible en reportant le poids de ton corps sur la plante de tes pieds.",
+    "Marque une pause en haut, puis abaisse lentement tes talons pour revenir à la position de départ."
+  ]
+}

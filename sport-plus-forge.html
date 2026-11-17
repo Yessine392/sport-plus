@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090B">
+<script>window.__threeBase = "three/";</script>
+<title>Forge Training</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090B; --bg2:#0E1014; --surf:#13161B; --surf2:#1A1E25; --surf3:#242932;
+  --line:#242932; --line2:#323945;
+  --txt:#F2F4F7; --txt2:#9BA3B0; --txt3:#5E6675;
+  --acc:#D7FF3E; --acc-d:#9FC200; --acc-t:#0A0C06;
+  --hot:#FF4D2E; --cool:#38BDF8; --vio:#A78BFA; --grn:#34D399; --amb:#FBBF24;
+  --r:14px; --r2:20px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+  --gut-l:max(18px, env(safe-area-inset-left,0px));
+  --gut-r:max(18px, env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:'Archivo',system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.5; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+.blk{font-family:'Archivo Black',sans-serif;letter-spacing:-.02em}
+.mono-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+::-webkit-scrollbar{width:0;height:0}
+
+/* ============ LAYOUT ============ */
+.app{max-width:560px;margin:0 auto;position:relative;isolation:isolate}
+.view{display:none;padding-block:18px calc(104px + var(--safe-b));padding-left:var(--gut-l);padding-right:var(--gut-r);animation:viewIn .32s cubic-bezier(.2,.7,.3,1)}
+.view.on{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============ TABBAR ============ */
+.tabbar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:560px;z-index:60;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding-block:8px calc(10px + var(--safe-b));
+  padding-left:max(10px, env(safe-area-inset-left,0px));
+  padding-right:max(10px, env(safe-area-inset-right,0px));
+  background:rgba(8,9,11,.82);backdrop-filter:blur(22px) saturate(1.5);
+  border-top:1px solid var(--line);
+}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 0;border-radius:11px;color:var(--txt3);transition:color .18s}
+.tab.on{color:var(--acc)}
+.tab svg{width:22px;height:22px;stroke-width:1.9}
+.tab span{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+/* ============ TYPO ============ */
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.eyebrow.mut{color:var(--txt3)}
+h1.page{font-family:'Archivo Black';font-size:clamp(32px,9vw,42px);line-height:.96;letter-spacing:-.03em;margin:6px 0 4px}
+h2.sec{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13.5px;color:var(--txt2);line-height:1.55}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.sec-head button{font-size:12.5px;color:var(--txt2);font-weight:500}
+.sec-head button:hover{color:var(--acc)}
+
+/* ============ SEGMENTED (modes) ============ */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surf);padding:5px;border-radius:14px;border:1px solid var(--line);margin:16px 0 4px}
+.mode{padding:11px 4px;border-radius:10px;text-align:center;transition:all .2s;color:var(--txt2)}
+.mode .mi{font-size:17px;display:block;margin-bottom:3px;line-height:1}
+.mode .mn{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.mode.on{background:var(--acc);color:var(--acc-t)}
+.mode-note{font-size:12px;color:var(--txt3);margin:10px 2px 0;min-height:17px}
+
+/* ============ CHIPS ============ */
+.chips{display:flex;gap:7px;overflow-x:auto;padding-block:2px;margin-left:calc(-1 * var(--gut-l));margin-right:calc(-1 * var(--gut-r));padding-left:var(--gut-l);padding-right:var(--gut-r);scrollbar-width:none}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:var(--surf);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--txt2);transition:all .18s;white-space:nowrap}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-t)}
+
+/* ============ HERO STREAK ============ */
+.hero{
+  position:relative;overflow:hidden;border-radius:var(--r2);
+  background:linear-gradient(145deg,#1A1E25,#0E1014 65%);
+  border:1px solid var(--line);padding:18px;margin-top:18px;
+}
+.hero::after{content:'';position:absolute;right:-70px;top:-70px;width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle,rgba(215,255,62,.14),transparent 68%);pointer-events:none}
+.hero-row{display:flex;align-items:center;gap:16px;position:relative}
+.ring-wrap{position:relative;width:76px;height:76px;flex:0 0 auto}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-wrap .rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-wrap .rv b{font-family:'Archivo Black';font-size:21px;line-height:1}
+.ring-wrap .rv i{font-style:normal;font-size:8.5px;color:var(--txt3);text-transform:uppercase;letter-spacing:.1em;margin-top:1px}
+.hero-stats{display:flex;gap:18px;margin-top:4px}
+.hs b{display:block;font-family:'Archivo Black';font-size:19px;line-height:1.1}
+.hs i{font-style:normal;font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.08em}
+
+/* ============ PROGRAM CARDS ============ */
+.pgrid{display:flex;flex-direction:column;gap:11px}
+.pcard{
+  position:relative;overflow:hidden;border-radius:var(--r2);
+  border:1px solid var(--line);background:var(--surf);
+  min-height:128px;display:flex;align-items:flex-end;
+  transition:transform .14s,border-color .2s;
+}
+.pcard:active{transform:scale(.985)}
+.pcard:hover{border-color:var(--line2)}
+.pcard-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 32%;opacity:.62;filter:grayscale(.15) contrast(1.08) brightness(.92)}
+.pcard-sh{position:absolute;inset:0;background:linear-gradient(96deg,rgba(8,9,11,.985) 34%,rgba(8,9,11,.82) 54%,rgba(8,9,11,.3) 82%,rgba(8,9,11,.12))}
+.pcard-body{position:relative;padding:16px 58px 16px 16px;width:100%;text-align:left}
+.pbadge{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:4px 9px;border-radius:6px;margin-bottom:7px}
+.pcard h3{font-family:'Archivo Black';font-size:23px;line-height:1;letter-spacing:-.02em;margin-bottom:5px}
+.pcard p{font-size:12.5px;color:var(--txt2);line-height:1.45;max-width:92%;margin-bottom:9px}
+.pmeta{display:flex;gap:7px;flex-wrap:wrap}
+.pm{font-size:10.5px;font-weight:600;color:var(--txt2);background:rgba(255,255,255,.06);padding:4px 8px;border-radius:6px;border:1px solid var(--line)}
+.pm b{color:var(--txt);font-weight:700}
+.pcard-go{position:absolute;right:15px;bottom:15px;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--acc-t);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
+
+/* generator card */
+.gencard{border:1px dashed var(--line2);background:transparent;border-radius:var(--r2);padding:16px;display:flex;align-items:center;gap:13px;transition:border-color .2s;width:100%;text-align:left}
+.gencard:hover{border-color:var(--acc)}
+.gencard .gi{width:42px;height:42px;border-radius:12px;background:var(--surf2);display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto}
+.gencard h4{font-size:14.5px;font-weight:700;margin-bottom:2px}
+.gencard p{font-size:11.5px;color:var(--txt3);line-height:1.4}
+
+/* ============ SHEET ============ */
+.sheet-bg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.on{display:flex}
+.sheet{width:100%;max-width:560px;max-height:90dvh;overflow-y:auto;background:var(--bg2);border-radius:22px 22px 0 0;border-top:1px solid var(--line2);padding-block:8px calc(26px + var(--safe-b));padding-left:var(--gut-l);padding-right:var(--gut-r);animation:up .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grabber{width:38px;height:4px;border-radius:2px;background:var(--line2);margin:8px auto 16px}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.sheet-head h3{font-family:'Archivo Black';font-size:26px;line-height:1.05;letter-spacing:-.02em}
+.sheet-head p{font-size:12.5px;color:var(--txt2);margin-top:4px}
+.xbtn{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--surf2);color:var(--txt2);font-size:15px;display:flex;align-items:center;justify-content:center}
+
+.vcard{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--surf);border-radius:var(--r);padding:12px;margin-bottom:9px;transition:border-color .18s;width:100%;text-align:left}
+.vcard:hover{border-color:var(--acc)}
+.vthumb{width:58px;height:58px;border-radius:11px;flex:0 0 auto;background:#fff;object-fit:cover;object-position:center 38%;overflow:hidden}
+.vthumb.ph{background:var(--surf3);display:flex;align-items:center;justify-content:center;font-size:21px}
+.vcard .vb{flex:1;min-width:0}
+.vcard .vl{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.vcard h4{font-size:15.5px;font-weight:700;line-height:1.15;margin:2px 0 3px}
+.vcard p{font-size:11.5px;color:var(--txt3);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcard .varrow{color:var(--txt3);font-size:17px;flex:0 0 auto}
+.vcard.gen{border-style:dashed}
+.vcard.gen .vl{color:var(--amb)}
+
+/* options row in sheet */
+.optrow{display:flex;gap:7px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.opt{flex:0 0 auto;padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surf);font-size:12px;font-weight:600;color:var(--txt2)}
+.opt.on{background:var(--acc);border-color:var(--acc);color:var(--acc-t)}
+.optlab{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);margin-bottom:8px}
+
+/* toggles */
+.tog{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+.tog:last-of-type{border-bottom:none}
+.tog .tl{font-size:14px;font-weight:600}
+.tog .td{font-size:11.5px;color:var(--txt3);margin-top:2px}
+.sw{width:44px;height:26px;border-radius:13px;background:var(--surf3);position:relative;flex:0 0 auto;transition:background .2s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--txt2);transition:transform .22s cubic-bezier(.3,.8,.3,1.2),background .2s}
+.sw.on{background:var(--acc)}
+.sw.on::after{transform:translateX(18px);background:var(--acc-t)}
+
+/* ============ BUTTONS ============ */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:14px;font-size:15px;font-weight:700;letter-spacing:.02em;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn-acc{background:var(--acc);color:var(--acc-t)}
+.btn-gh{background:var(--surf2);color:var(--txt);border:1px solid var(--line2)}
+.btn-sm{padding:12px;font-size:13.5px;border-radius:11px}
+
+/* ============ WORKOUT ============ */
+#run{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column;max-width:560px;margin:0 auto}
+#run.on{display:flex}
+.run-top{padding-block:calc(12px + var(--safe-t)) 10px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.run-meta{min-width:0}
+.run-meta .r1{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.run-meta .r2{font-size:11.5px;color:var(--txt3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run-ctl{display:flex;gap:7px;align-items:center}
+.icbtn{width:34px;height:34px;border-radius:10px;background:var(--surf2);border:1px solid var(--line);color:var(--txt2);display:flex;align-items:center;justify-content:center;font-size:13px}
+.clock{font-size:12.5px;color:var(--txt2);font-weight:600;font-variant-numeric:tabular-nums}
+.segs{display:flex;gap:3px;padding-bottom:12px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+.seg{flex:1;height:3px;border-radius:2px;background:var(--surf3);overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:var(--acc);border-radius:2px;transition:width .35s}
+.seg.done i{width:100%}
+
+.run-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));overflow-y:auto}
+.exfig{
+  position:relative;width:100%;aspect-ratio:1.5/1;max-height:42dvh;border-radius:18px;overflow:hidden;
+  background:#fff;flex:0 0 auto;
+}
+.exfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .22s}
+.exfig img.show{opacity:1}
+.exfig.noimg{background:linear-gradient(150deg,var(--surf2),var(--surf));display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.exfig .bigicon{font-size:72px;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.exfig-tag{position:absolute;left:10px;top:10px;z-index:2;background:rgba(8,9,11,.86);color:var(--txt);font-size:9.5px;line-height:1.3;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:7px;backdrop-filter:blur(6px)}
+
+.exinfo{padding:14px 2px 6px;text-align:center}
+.exinfo .m{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);margin-bottom:6px}
+.exinfo h2{font-family:'Archivo Black';font-size:clamp(25px,7.2vw,34px);line-height:1.02;letter-spacing:-.025em}
+.exinfo .tip{font-size:12.5px;color:var(--txt2);line-height:1.5;margin-top:8px;max-width:330px;margin-inline:auto}
+
+.target{display:flex;align-items:center;justify-content:center;padding:4px 0 14px}
+.repbox{text-align:center}
+.repbox b{display:block;font-family:'Archivo Black';font-size:52px;line-height:1;color:var(--acc);letter-spacing:-.03em}
+.repbox i{font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--txt3)}
+.tmr{position:relative;width:128px;height:128px}
+.tmr svg{transform:rotate(-90deg)}
+.tmr circle{fill:none;stroke-width:7}
+.tmr .bgc{stroke:var(--surf3)}
+.tmr .fgc{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .95s linear}
+.tmr .tv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black';font-size:40px;letter-spacing:-.02em}
+.tmr.warn .fgc{stroke:var(--hot)}
+.tmr.warn .tv{color:var(--hot)}
+
+.run-bot{padding-block:12px calc(16px + var(--safe-b));padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:9px;background:var(--bg)}
+.run-bot .row{display:flex;gap:9px}
+
+/* overlays */
+.ovl{position:fixed;inset:0;z-index:95;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-block:calc(30px + var(--safe-t)) calc(30px + var(--safe-b));padding-left:max(24px, env(safe-area-inset-left,0px));padding-right:max(24px, env(safe-area-inset-right,0px));max-width:560px;margin:0 auto}
+.ovl.on{display:flex}
+.ovl .ol{font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.ovl .ot{font-family:'Archivo Black';font-size:44px;line-height:1;letter-spacing:-.03em;margin-bottom:22px}
+.bignum{font-family:'Archivo Black';font-size:min(42vw,170px);line-height:.9;color:var(--acc);letter-spacing:-.05em}
+.nextcard{display:flex;align-items:center;gap:13px;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:12px;width:100%;max-width:330px;text-align:left;margin-top:8px}
+.nextcard img{width:56px;height:56px;border-radius:10px;background:#fff;object-fit:cover;object-position:center 38%;flex:0 0 auto}
+.nextcard .nph{width:56px;height:56px;border-radius:10px;background:var(--surf3);display:flex;align-items:center;justify-content:center;font-size:23px;flex:0 0 auto}
+.nextcard .nl{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3)}
+.nextcard h4{font-size:16px;font-weight:700;line-height:1.1;margin:2px 0}
+.nextcard p{font-size:11.5px;color:var(--acc)}
+.ovl .acts{display:flex;flex-direction:column;gap:9px;margin-top:26px;width:100%;max-width:330px}
+
+/* ============ LIBRARY ============ */
+.search{display:flex;align-items:center;gap:9px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:0 13px;margin:14px 0 12px}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-size:14.5px;padding:13px 0}
+.search input::placeholder{color:var(--txt3)}
+.exlist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.exrow{display:flex;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:13px;padding:10px;width:100%;text-align:left;transition:border-color .18s}
+.exrow:hover{border-color:var(--line2)}
+.exrow img{width:54px;height:54px;border-radius:9px;background:#fff;object-fit:cover;object-position:center 38%;flex:0 0 auto}
+.exrow .ph{width:54px;height:54px;border-radius:9px;background:var(--surf3);display:flex;align-items:center;justify-content:center;font-size:21px;flex:0 0 auto}
+.exrow .eb{flex:1;min-width:0}
+.exrow h4{font-size:14.5px;font-weight:600;line-height:1.2}
+.exrow .mu{font-size:11.5px;color:var(--txt3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exrow .tags{display:flex;gap:4px;margin-top:5px}
+.tg{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2.5px 6px;border-radius:5px;background:var(--surf3);color:var(--txt2)}
+.empty{text-align:center;padding:46px 20px;color:var(--txt3);font-size:13.5px}
+
+/* detail sheet */
+.detfig{width:100%;aspect-ratio:1.4/1;border-radius:16px;overflow:hidden;background:#fff;position:relative;margin-bottom:14px}
+.detfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .22s}
+.detfig img.show{opacity:1}
+.detfig.noimg{background:var(--surf2);display:flex;align-items:center;justify-content:center;font-size:62px}
+.kv{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.kvi{background:var(--surf);border:1px solid var(--line);border-radius:9px;padding:8px 11px;flex:1;min-width:88px}
+.kvi i{font-style:normal;display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);margin-bottom:3px}
+.kvi b{font-size:13px;font-weight:700}
+
+/* ============ STATS ============ */
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:15px}
+.stat b{display:block;font-family:'Archivo Black';font-size:28px;line-height:1;letter-spacing:-.025em}
+.stat i{font-style:normal;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-top:5px;display:block}
+.stat.acc b{color:var(--acc)}
+.bars{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:112px;margin:18px 0 8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bar .bf{width:100%;max-width:30px;border-radius:5px 5px 2px 2px;background:var(--surf3);min-height:3px;transition:height .5s cubic-bezier(.3,.8,.3,1)}
+.bar.has .bf{background:linear-gradient(180deg,var(--acc),var(--acc-d))}
+.bar span{font-size:9.5px;color:var(--txt3);font-weight:600;text-transform:uppercase}
+.hist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.hrow{display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.hrow .hd{width:42px;text-align:center;flex:0 0 auto}
+.hrow .hd b{display:block;font-family:'Archivo Black';font-size:17px;line-height:1}
+.hrow .hd i{font-style:normal;font-size:9px;text-transform:uppercase;color:var(--txt3);letter-spacing:.08em}
+.hrow .hb{flex:1;min-width:0}
+.hrow .hb h4{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .hb p{font-size:11.5px;color:var(--txt3);margin-top:1px}
+.hrow .hv{font-size:11.5px;color:var(--acc);font-weight:700;flex:0 0 auto}
+
+/* ============ MISC ============ */
+.note{font-size:11px;color:var(--txt3);line-height:1.6;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.note a{color:var(--txt2)}
+.cat-push{background:rgba(255,77,46,.16);color:#FF8A6E}
+.cat-pull{background:rgba(56,189,248,.16);color:#7DD3FC}
+.cat-legs{background:rgba(52,211,153,.16);color:#6EE7B7}
+.cat-core{background:rgba(167,139,250,.16);color:#C4B5FD}
+.cat-cardio{background:rgba(251,191,36,.16);color:#FCD34D}
+.cat-mob{background:rgba(155,163,176,.16);color:#CBD5E1}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%) translateY(14px);z-index:100;background:var(--surf3);border:1px solid var(--line2);color:var(--txt);padding:11px 17px;border-radius:11px;font-size:13px;font-weight:600;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ============ V6 : pilote 3D ============ */
+[hidden]{display:none!important}
+.exfig.b3d,.detfig.b3d{background:radial-gradient(circle at 50% 35%,#2a303a,#0e1014 75%);border:1px solid var(--line);aspect-ratio:1/1;max-height:50dvh}
+#ex3d{position:absolute;inset:0}
+.b3dholder{position:absolute;inset:0}
+#ex3d:empty::before,#det3d:not(:has(.b3dholder))::before{content:'Chargement du mannequin 3D…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--txt3)}
+.figsw{position:absolute;right:10px;top:10px;z-index:3;background:rgba(8,9,11,.86);color:var(--txt);font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:7px;border:1px solid var(--line2)}
+.tg.t3d{background:var(--acc);color:var(--acc-t)}
+/* ============ V5 : animations, suivi, plans ============ */
+.exfig.gvfig{aspect-ratio:1.3/1}
+.detfig .exfig-tag{left:10px;top:10px}
+.stp{display:flex;align-items:center;justify-content:center;gap:20px}
+.stp.kg{margin-top:10px;gap:16px}
+.stp.kg b{font-size:30px;color:var(--txt)}
+.stb{width:46px;height:46px;border-radius:50%;background:var(--surf2);border:1px solid var(--line2);color:var(--txt);font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.stb:active{background:var(--surf3)}
+.stp.kg .stb{width:38px;height:38px;font-size:20px}
+.stp > div{min-width:96px}
+.loghint{text-align:center;font-size:12px;color:var(--txt2);line-height:1.5;padding:0 6px 10px;min-height:18px}
+.steps{margin:0 0 16px 18px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--txt2);line-height:1.5}
+.steps li::marker{color:var(--acc);font-weight:700}
+.tpc{display:flex;flex-direction:column;gap:9px;background:var(--surf);border:1px solid var(--line);border-radius:var(--r2);padding:16px;text-align:left;width:100%}
+.tpc h3{font-family:'Archivo Black';font-size:22px;line-height:1;letter-spacing:-.02em}
+.tpc p{font-size:12.5px;color:var(--txt2);line-height:1.5}
+.tpc p b{color:var(--txt)}
+.tpc.pick{transition:border-color .2s}.tpc.pick:hover{border-color:var(--acc)}
+.tpgo{font-size:12.5px;font-weight:700;color:var(--acc)}
+.tpgrid{display:flex;flex-direction:column;gap:6px;margin:2px 0}
+.tpw{display:flex;align-items:center;gap:6px}
+.tpw span{font-size:10px;font-weight:700;color:var(--txt3);width:22px;letter-spacing:.04em}
+.tpw i{flex:1;height:9px;border-radius:5px;background:var(--surf3)}
+.tpw i.ok{background:var(--acc)}
+.tpw i.nx{background:transparent;border:1.5px solid var(--acc)}
+.tpquit{font-size:12px;color:var(--txt3);text-decoration:underline;padding:4px;align-self:center}
+.mrow{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12.5px}
+.mrow span{width:66px;color:var(--txt2);font-weight:600}
+.mrow b{width:22px;text-align:right;font-variant-numeric:tabular-nums}
+.mbar{flex:1;height:10px;border-radius:5px;background:var(--surf2);overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:5px;min-width:0;transition:width .5s}
+.mbar i.cat-push{background:#FF8A6E}.mbar i.cat-pull{background:#7DD3FC}.mbar i.cat-legs{background:#6EE7B7}.mbar i.cat-core{background:#C4B5FD}.mbar i.cat-cardio{background:#FCD34D}
+.mnote{font-size:12px;color:var(--txt3);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══════════ ACCUEIL ══════════ -->
+  <section class="view on" id="v-home">
+    <span class="eyebrow" id="greet">Prêt à t'entraîner</span>
+    <h1 class="page">FORGE</h1>
+    <p class="sub">129 exercices, dont 105 animés avec les muscles sollicités. Trois terrains : chez toi, au parc, en salle.</p>
+
+    <div class="modes" id="modes">
+      <button class="mode on" data-m="h"><span class="mi">🏠</span><span class="mn">Maison</span></button>
+      <button class="mode" data-m="s"><span class="mi">🏗️</span><span class="mn">Street</span></button>
+      <button class="mode" data-m="g"><span class="mi">🏋️</span><span class="mn">Matériel</span></button>
+    </div>
+    <p class="mode-note" id="mode-note"></p>
+
+    <div class="hero">
+      <div class="hero-row">
+        <div class="ring-wrap">
+          <svg width="76" height="76" viewBox="0 0 76 76">
+            <circle cx="38" cy="38" r="33" fill="none" stroke="#242932" stroke-width="6"/>
+            <circle id="wkring" cx="38" cy="38" r="33" fill="none" stroke="#D7FF3E" stroke-width="6"
+                    stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3"
+                    style="transition:stroke-dashoffset .8s cubic-bezier(.3,.8,.3,1)"/>
+          </svg>
+          <div class="rv"><b id="wkdone">0</b><i>/ 4 sem.</i></div>
+        </div>
+        <div style="flex:1">
+          <div class="eyebrow mut">Cette semaine</div>
+          <div class="hero-stats">
+            <div class="hs"><b id="st-streak">0</b><i>🔥 Série</i></div>
+            <div class="hs"><b id="st-min">0</b><i>Minutes</i></div>
+            <div class="hs"><b id="st-tot">0</b><i>Séances</i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tplan"></div>
+
+    <div class="sec-head">
+      <h2 class="sec">Programmes</h2>
+      <span class="eyebrow mut" id="prog-count"></span>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+
+    <div class="sec-head"><h2 class="sec">Sur mesure</h2></div>
+    <button class="gencard" onclick="openGenerator()">
+      <span class="gi">🎲</span>
+      <span style="flex:1">
+        <h4>Générer une séance</h4>
+        <p>Choisis la durée et les groupes musculaires, l'app compose le reste.</p>
+      </span>
+      <span style="color:var(--txt3);font-size:18px">›</span>
+    </button>
+
+    <p class="note">Visuels et données issus de <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> — domaine public (Unlicense). Animations © Gym visual — gymvisual.com, pour un usage personnel. Mannequin 3D : Écorché (Charleeh), BodyParts3D, Z-Anatomy — CC BY-SA 4.0. Cette app ne remplace pas un coach : en cas de douleur, arrête-toi.</p>
+  </section>
+
+  <!-- ══════════ EXPLORER ══════════ -->
+  <section class="view" id="v-lib">
+    <span class="eyebrow">Bibliothèque</span>
+    <h1 class="page">EXPLORER</h1>
+    <div class="search">
+      <span style="color:var(--txt3)">🔍</span>
+      <input id="q" type="search" placeholder="Pompes, traction, fessiers…" autocomplete="off">
+      <button id="qclear" style="color:var(--txt3);display:none;font-size:15px">✕</button>
+    </div>
+    <div class="chips" id="libmodes"></div>
+    <div class="chips" id="libcats" style="margin-top:7px"></div>
+    <p class="eyebrow mut" id="libcount" style="margin:14px 2px 0"></p>
+    <div class="exlist" id="exlist"></div>
+  </section>
+
+  <!-- ══════════ STATS ══════════ -->
+  <section class="view" id="v-stats">
+    <span class="eyebrow">Progression</span>
+    <h1 class="page">STATS</h1>
+    <div class="statgrid">
+      <div class="stat acc"><b id="k-tot">0</b><i>Séances totales</i></div>
+      <div class="stat"><b id="k-min">0</b><i>Minutes cumulées</i></div>
+      <div class="stat"><b id="k-streak">0</b><i>Série actuelle 🔥</i></div>
+      <div class="stat"><b id="k-best">0</b><i>Record de série</i></div>
+    </div>
+    <div class="sec-head"><h2 class="sec">7 derniers jours</h2><span class="eyebrow mut">Minutes</span></div>
+    <div class="bars" id="bars"></div>
+    <div class="sec-head"><h2 class="sec">Groupes travaillés</h2><span class="eyebrow mut">7 jours</span></div>
+    <div id="musc"></div>
+    <div class="sec-head"><h2 class="sec">Records</h2></div>
+    <div class="hist" id="recs"></div>
+    <div class="sec-head"><h2 class="sec">Historique</h2><button id="clearhist">Effacer</button></div>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <!-- ══════════ RÉGLAGES ══════════ -->
+  <section class="view" id="v-set">
+    <span class="eyebrow">Préférences</span>
+    <h1 class="page">RÉGLAGES</h1>
+
+    <div class="sec-head"><h2 class="sec">Niveau</h2></div>
+    <div class="optrow" id="setlevel"></div>
+
+    <div class="sec-head"><h2 class="sec">Séance</h2></div>
+    <div class="tog"><div><div class="tl">Échauffement</div><div class="td">Ajoute 4 mouvements de mobilité au début</div></div><div class="sw on" data-k="warmup"></div></div>
+    <div class="tog"><div><div class="tl">Étirements</div><div class="td">Ajoute 4 étirements à la fin</div></div><div class="sw on" data-k="cooldown"></div></div>
+    <div class="tog"><div><div class="tl">Signaux sonores</div><div class="td">Bips de décompte et de transition</div></div><div class="sw on" data-k="sound"></div></div>
+    <div class="tog"><div><div class="tl">Coach vocal</div><div class="td">Annonce l'exercice, l'objectif et le repos à voix haute</div></div><div class="sw on" data-k="voice"></div></div>
+    <div class="tog"><div><div class="tl">Vibrations</div><div class="td">Retour haptique sur mobile</div></div><div class="sw on" data-k="haptic"></div></div>
+    <div class="tog"><div><div class="tl">Visuels animés</div><div class="td">Alterne départ et fin sur les exercices en photo</div></div><div class="sw on" data-k="anim"></div></div>
+    <div class="tog"><div><div class="tl">Écran toujours allumé</div><div class="td">Empêche la mise en veille pendant la séance</div></div><div class="sw on" data-k="wake"></div></div>
+
+    <div class="sec-head"><h2 class="sec">Repos entre exercices</h2></div>
+    <div class="optrow" id="setrest"></div>
+
+    <p class="note">Tes données restent sur cet appareil (stockage local du navigateur). Aucun compte, aucun envoi.</p>
+    <button class="btn btn-gh btn-sm" style="margin-top:14px" id="resetall">Réinitialiser l'application</button>
+  </section>
+
+  <!-- ══════════ TABBAR ══════════ -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab on" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6.5 6.5h2v11h-2zM15.5 6.5h2v11h-2zM8.5 12h7M3.5 9.5v5M20.5 9.5v5" stroke-linecap="round"/></svg><span>Séance</span></button>
+    <button class="tab" data-v="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7" stroke-linecap="round"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><span>Explorer</span></button>
+    <button class="tab" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round"/></svg><span>Stats</span></button>
+    <button class="tab" data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1v.2a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00-1.1-2.7H3a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1h.2a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Réglages</span></button>
+  </nav>
+</div>
+
+<!-- ══════════ FEUILLE VARIANTES / DÉTAIL ══════════ -->
+<div class="sheet-bg" id="sheetbg"><div class="sheet" id="sheet"></div></div>
+
+<!-- ══════════ SÉANCE ══════════ -->
+<div id="run">
+  <div class="run-top">
+    <div class="run-meta">
+      <div class="r1" id="run-phase">Exercice 1 / 8</div>
+      <div class="r2" id="run-name">—</div>
+    </div>
+    <div class="run-ctl">
+      <span class="clock" id="run-clock">00:00</span>
+      <button class="icbtn" onclick="togglePause()" id="pbtn">❚❚</button>
+      <button class="icbtn" onclick="askQuit()">✕</button>
+    </div>
+  </div>
+  <div class="segs" id="segs"></div>
+
+  <div class="run-main">
+    <figure class="exfig" id="exfig">
+      <span class="exfig-tag" id="exfig-tag">Départ</span>
+      <img id="exi0" alt=""><img id="exi1" alt="">
+      <div id="ex3d" hidden></div>
+      <button class="figsw" id="figsw" onclick="toggle3D()" hidden>Voir en 2D</button>
+      <span class="bigicon" id="exicon" style="display:none">💪</span>
+    </figure>
+
+    <div class="exinfo">
+      <div class="m" id="ex-mus">—</div>
+      <h2 id="ex-title">—</h2>
+      <p class="tip" id="ex-tip">—</p>
+    </div>
+
+    <div class="target">
+      <div class="repbox" id="repbox">
+        <div class="stp"><button class="stb" onclick="adjReps(-1)" aria-label="Une répétition de moins">−</button><div><b id="repval">15</b><i id="replab">Répétitions</i></div><button class="stb" onclick="adjReps(1)" aria-label="Une répétition de plus">+</button></div>
+        <div class="stp kg" id="kgrow"><button class="stb" onclick="adjKg(-1)" aria-label="Moins de charge">−</button><div><b id="kgval">10</b><i>kg</i></div><button class="stb" onclick="adjKg(1)" aria-label="Plus de charge">+</button></div>
+      </div>
+      <div class="tmr" id="tmr" style="display:none">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <circle class="bgc" cx="64" cy="64" r="57"/>
+          <circle class="fgc" id="tmrc" cx="64" cy="64" r="57" stroke-dasharray="358.1" stroke-dashoffset="0"/>
+        </svg>
+        <div class="tv" id="tmrv">30</div>
+      </div>
+    </div>
+    <p class="loghint" id="loghint"></p>
+  </div>
+
+  <div class="run-bot">
+    <button class="btn btn-acc" id="nextbtn" onclick="nextEx()">TERMINÉ</button>
+    <div class="row">
+      <button class="btn btn-gh btn-sm" onclick="nextEx(true)">Passer</button>
+      <button class="btn btn-gh btn-sm" onclick="swapEx()">Remplacer</button>
+      <button class="btn btn-gh btn-sm" onclick="openGuide()">Guide</button>
+    </div>
+  </div>
+</div>
+
+<!-- COMPTE À REBOURS -->
+<div class="ovl" id="ov-ready">
+  <div class="ol">Prépare-toi</div>
+  <div class="bignum" id="rdy-n">5</div>
+  <div class="nextcard" id="rdy-card"></div>
+</div>
+
+<!-- REPOS -->
+<div class="ovl" id="ov-rest">
+  <div class="ol">Récupération</div>
+  <div class="ot">REPOS</div>
+  <div class="tmr" style="margin-bottom:18px">
+    <svg width="128" height="128" viewBox="0 0 128 128">
+      <circle class="bgc" cx="64" cy="64" r="57"/>
+      <circle class="fgc" id="restc" cx="64" cy="64" r="57" stroke-dasharray="358.1" stroke-dashoffset="0"/>
+    </svg>
+    <div class="tv" id="restv">20</div>
+  </div>
+  <div class="nextcard" id="rest-card"></div>
+  <div class="acts">
+    <button class="btn btn-acc btn-sm" onclick="skipRest()">Passer le repos</button>
+    <button class="btn btn-gh btn-sm" onclick="addRest(15)">+ 15 secondes</button>
+  </div>
+</div>
+
+<!-- PAUSE -->
+<div class="ovl" id="ov-pause">
+  <div class="ol">Séance suspendue</div>
+  <div class="ot">PAUSE</div>
+  <div class="acts">
+    <button class="btn btn-acc" onclick="togglePause()">REPRENDRE</button>
+    <button class="btn btn-gh btn-sm" onclick="endWorkout(true)">Terminer la séance</button>
+  </div>
+</div>
+
+<!-- FIN -->
+<div class="ovl" id="ov-done">
+  <div class="ol" id="dn-lab">Séance terminée</div>
+  <div class="ot" id="dn-title">BIEN JOUÉ</div>
+  <p class="sub" id="dn-sub" style="max-width:300px;margin-bottom:24px"></p>
+  <div class="statgrid" style="width:100%;max-width:330px;margin:0">
+    <div class="stat acc"><b id="dn-min">0</b><i>Minutes</i></div>
+    <div class="stat"><b id="dn-ex">0</b><i>Exercices</i></div>
+    <div class="stat"><b id="dn-kcal">0</b><i>≈ Kcal</i></div>
+    <div class="stat"><b id="dn-streak">0</b><i>Série 🔥</i></div>
+  </div>
+  <div class="acts">
+    <button class="btn btn-acc" onclick="closeDone()">TERMINER</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+/* ═══════════════════════════════════════════════════════════
+   Body3D — mannequin anatomique animé en 3D temps réel.
+   Anatomie : Écorché (Charleeh), BodyParts3D, Z-Anatomy — CC BY-SA 4.0.
+   Le mouvement est calculé : mains et pieds sont fixés à leurs appuis,
+   les articulations sont résolues par cinématique inverse à chaque image.
+   ═══════════════════════════════════════════════════════════ */
+window.Body3D = (() => {
+  const DEG = Math.PI / 180;
+  const C = (hex) => new window.THREE.Color(hex).convertSRGBToLinear();
+  const COL = { rest: 0xe4dfd8, bone: 0xe9e3d3, prim: 0xe5352b, sec: 0xf0957a };
+
+  /* Groupes musculaires sollicités et réglages de caméra, par exercice. */
+  const EXOS = {
+    pushup: { prim: ['chest', 'triceps'], sec: ['delts', 'abs', 'serratus'], cam: [2.7, 1.0, 2.5], look: [0, 0.27, 0.8], floor: 0.78, dur: 2.6 },
+    squat:  { prim: ['quads', 'glutes'], sec: ['hams', 'adductors', 'lowerback', 'calves'], cam: [2.5, 1.3, 3.9], look: [0, 0.84, 0.03], dur: 3.0 },
+    pullup: { prim: ['lats', 'biceps'], sec: ['upperback', 'traps', 'forearms', 'delts'], cam: [-2.9, 1.7, -4.7], look: [0, 1.32, 0], dur: 3.0, bar: 2.22 },
+  };
+
+  function create(container, glbUrl, opts) {
+    const T = window.THREE; opts = opts || {};
+    const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!opts.capture });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+    renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:none';
+
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(28, 1, 0.1, 30);
+    scene.add(new T.HemisphereLight(0xffffff, 0x3a3f4a, 0.85));
+    const key = new T.DirectionalLight(0xffffff, 1.25); key.position.set(2.5, 4, 3); scene.add(key);
+    const rim = new T.DirectionalLight(0xbfd4ff, 0.7); rim.position.set(-3, 2.5, -3); scene.add(rim);
+
+    const floor = new T.Mesh(new T.CircleGeometry(1.6, 64), new T.MeshBasicMaterial({ color: C(0x151920), toneMapped: false }));
+    floor.rotation.x = -Math.PI / 2; scene.add(floor);
+    const ring = new T.Mesh(new T.RingGeometry(1.58, 1.6, 96), new T.MeshBasicMaterial({ color: C(0x3a4250), toneMapped: false }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.001; scene.add(ring);
+    const bar = new T.Mesh(new T.CylinderGeometry(0.017, 0.017, 1.25, 20), new T.MeshStandardMaterial({ color: C(0x9aa3ad), metalness: 0.7, roughness: 0.35 }));
+    bar.rotation.z = Math.PI / 2; bar.visible = false; scene.add(bar);
+
+    const controls = new T.OrbitControls(camera, renderer.domElement);
+    controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = 0.08;
+    controls.addEventListener('start', () => { st.touched = true; });
+    controls.minDistance = 1.2; controls.maxDistance = 7; controls.maxPolarAngle = Math.PI * 0.56;
+
+    const st = { ex: null, t0: performance.now(), paused: false, frozen: null, raf: 0, dead: false, ready: false };
+    const B = {}, mats = {};
+    let REST, TIPS, BEND, PALM;
+    const V = (a) => new T.Vector3(a[0], a[1], a[2]);
+
+    function resize() {
+      const w = container.clientWidth || 300, h = container.clientHeight || 300;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+      if (st.ready && st.ex && !st.touched) fit();
+    }
+    const ro = window.ResizeObserver ? new ResizeObserver(resize) : null; if (ro) ro.observe(container);
+
+    /* ---------- outils de pose ---------- */
+    const q1 = new T.Quaternion(), m1 = new T.Matrix4(), m2 = new T.Matrix4();
+    function setWorldQuat(bone, qw) {
+      bone.parent.getWorldQuaternion(q1); bone.quaternion.copy(q1.invert().multiply(qw)); bone.updateMatrixWorld(true);
+    }
+    /* Rotation qui amène le repère de repos (direction d0, pliure b0) sur le repère posé (d, b). */
+    function frameQuat(d0, b0, d, b) {
+      const basis = (dir, bn, m) => {
+        const x = dir.clone().normalize();
+        const y = bn.clone().addScaledVector(x, -bn.dot(x)).normalize();
+        return m.makeBasis(x, y, new T.Vector3().crossVectors(x, y));
+      };
+      basis(d0, b0, m1); basis(d, b, m2);
+      return new T.Quaternion().setFromRotationMatrix(m2.multiply(m1.transpose()));
+    }
+    const wpos = (n) => B[n].getWorldPosition(new T.Vector3());
+    const rot = (n, x, y, z) => { B[n].rotation.set((x || 0) * DEG, (y || 0) * DEG, (z || 0) * DEG); };
+
+    /* Cinématique inverse à deux segments : épaule→coude→poignet ou hanche→genou→cheville. */
+    function ik(limb, s, target, pole) {
+      const [u, l, e] = limb === 'arm' ? ['uarm.' + s, 'farm.' + s, 'hand.' + s] : ['thigh.' + s, 'shin.' + s, 'foot.' + s];
+      const r = (n) => V(REST[n]);
+      const d0u = r(l).sub(r(u)), d0l = r(e).sub(r(l)), L1 = d0u.length(), L2 = d0l.length();
+      const b0 = V(BEND[limb + '.' + s]);
+      B[u].updateMatrixWorld(true);
+      const S = wpos(u), dir = target.clone().sub(S);
+      const d = Math.min(Math.max(dir.length(), Math.abs(L1 - L2) + 1e-3), (L1 + L2) * 0.999);
+      const n = dir.normalize();
+      const bend = pole.clone().addScaledVector(n, -pole.dot(n)).normalize();
+      const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = Math.sqrt(Math.max(L1 * L1 - a * a, 0));
+      const E = S.clone().addScaledVector(n, a).addScaledVector(bend, h);
+      const end = S.clone().addScaledVector(n, d);
+      setWorldQuat(B[u], frameQuat(d0u, b0, E.clone().sub(S), bend));
+      setWorldQuat(B[l], frameQuat(d0l, b0, end.sub(E), bend));
+    }
+    /* Oriente la main : doigts vers `fingers`, paume vers `palmTo`. */
+    function hand(s, fingers, palmTo) {
+      const d0 = V(TIPS['hand.' + s]).sub(V(REST['hand.' + s]));
+      const p0 = new T.Vector3(s === 'L' ? PALM.L[0] : -PALM.L[0], PALM.L[1], PALM.L[2]);
+      setWorldQuat(B['hand.' + s], frameQuat(d0, p0, fingers, palmTo));
+    }
+    const flat = (n) => setWorldQuat(B[n], new T.Quaternion());
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const ease = (x) => x * x * (3 - 2 * x);
+    function resetPose() {
+      for (const n in B) { B[n].quaternion.identity(); B[n].position.copy(B[n].userData.p0); }
+      B.root.updateMatrixWorld(true);
+    }
+
+    /* ---------- les trois mouvements du pilote ---------- */
+    const POSES = {
+      /* Squat : pieds ancrés, le bassin descend et recule, le buste se penche, les bras font contrepoids. */
+      squat(t) {
+        const R = V(REST.root);
+        B.root.position.set(0, R.y - lerp(0.015, 0.40, t), R.z - 0.20 * t);
+        rot('root', 34 * t); rot('spine', -7 * t); rot('chest', -5 * t); rot('neck', -14 * t); rot('head', -6 * t);
+        B.root.updateMatrixWorld(true);
+        for (const s of ['L', 'R']) {
+          const sg = s === 'L' ? 1 : -1;
+          const ankle = V(REST['foot.' + s]); ankle.x += sg * 0.085;
+          ik('leg', s, ankle, new T.Vector3(sg * 0.42, 0, 1));
+          flat('foot.' + s); flat('toe.' + s);
+          const sh = wpos('uarm.' + s);
+          const hang = sh.clone().add(new T.Vector3(sg * 0.07, -0.505, 0.05));
+          const fwd = sh.clone().add(new T.Vector3(-sg * 0.03, -0.03, 0.50));
+          ik('arm', s, hang.lerp(fwd, t), new T.Vector3(sg * 0.25, -t, -(1 - t)).normalize());
+        }
+      },
+      /* Pompe : corps gainé qui pivote sur l'avant du pied, mains fixes sous les épaules. */
+      pushup(t) {
+        const ball = V(REST['toe.L']); ball.x = 0;
+        const shRest = V(REST['uarm.L']); shRest.x = 0;
+        const rel = shRest.clone().sub(ball), reach = rel.length(), a0 = Math.atan2(rel.z, rel.y);
+        const hTop = 0.515, hBot = 0.175;
+        const phiAt = (h) => Math.acos(Math.min(Math.max((h - 0.02) / reach, -1), 1)) - a0;
+        const phi = phiAt(lerp(hTop, hBot, t)), phiTop = phiAt(hTop);
+        const place = (p, a) => { const r = p.clone().sub(ball).applyAxisAngle(new T.Vector3(1, 0, 0), a); r.y += 0.02; return r; };
+        B.root.position.copy(place(V(REST.root), phi)); B.root.rotation.set(phi, 0, 0);
+        rot('spine', 0); rot('chest', 0); rot('neck', -24); rot('head', -10);
+        B.root.updateMatrixWorld(true);
+        const shTop = place(shRest, phiTop);
+        for (const s of ['L', 'R']) {
+          const sg = s === 'L' ? 1 : -1;
+          rot('thigh.' + s, 0); rot('shin.' + s, 0); rot('foot.' + s, 0);
+          flat('toe.' + s);
+          const wrist = new T.Vector3(sg * 0.255, 0.065, shTop.z + 0.02);
+          ik('arm', s, wrist, new T.Vector3(sg * 0.75, 0.25, -1).normalize());
+          hand(s, new T.Vector3(sg * 0.12, -0.12, 1).normalize(), new T.Vector3(0, -1, -0.1).normalize());
+        }
+      },
+      /* Traction : mains fixes sur la barre, le corps monte ; les omoplates s'abaissent en haut. */
+      pullup(t) {
+        const Hy = EXOS.pullup.bar, R = V(REST.root);
+        B.root.position.set(0, R.y, 0); rot('root', lerp(-4, -9, t)); rot('spine', lerp(3, -4, t)); rot('chest', lerp(2, -8, t));
+        rot('neck', lerp(4, -16, t)); rot('head', lerp(0, -8, t));
+        for (const s of ['L', 'R']) { const sg = s === 'L' ? 1 : -1; rot('clav.' + s, 0, lerp(0, -8, t) * sg, lerp(30, 6, t) * sg); }
+        B.root.updateMatrixWorld(true);
+        const grip = 0.30, armLen = V(REST['farm.L']).sub(V(REST['uarm.L'])).length() + V(REST['hand.L']).sub(V(REST['farm.L'])).length();
+        const sh0 = wpos('uarm.L'), dx = grip - sh0.x;
+        const dropHang = Math.sqrt(Math.max(Math.pow(armLen * 0.985, 2) - dx * dx, 0.01)), dropTop = 0.20;
+        B.root.position.y += (Hy - lerp(dropHang, dropTop, t)) - sh0.y;
+        B.root.position.z = -sh0.z - 0.02 * t;
+        B.root.updateMatrixWorld(true);
+        for (const s of ['L', 'R']) {
+          const sg = s === 'L' ? 1 : -1;
+          ik('arm', s, new T.Vector3(sg * grip, Hy - 0.035, 0), new T.Vector3(sg * 1, -0.35, lerp(0.45, 0.2, t)).normalize());
+          hand(s, new T.Vector3(0, 1, 0.25).normalize(), new T.Vector3(0, -0.2, 1).normalize());
+          rot('thigh.' + s, lerp(-8, -14, t)); rot('shin.' + s, lerp(12, 20, t)); rot('foot.' + s, 32); rot('toe.' + s, 0);
+        }
+      },
+    };
+
+    function applyHighlight(ex, effort) {
+      const cfg = EXOS[ex];
+      for (const g in mats) {
+        if (g === 'skeleton') continue;
+        const m = mats[g], p = cfg.prim.includes(g), s2 = cfg.sec.includes(g);
+        m.color.copy(C(p ? COL.prim : s2 ? COL.sec : COL.rest));
+        m.emissive.copy(C(p ? 0x8a130a : s2 ? 0x5a2412 : 0x000000));
+        m.emissiveIntensity = p ? 0.15 + 0.55 * effort : s2 ? 0.08 + 0.25 * effort : 0;
+      }
+    }
+
+    function frame(now) {
+      if (st.dead) return;
+      st.raf = requestAnimationFrame(frame);
+      if (!st.ready || !st.ex || st.sleep) return;
+      const cfg = EXOS[st.ex];
+      let t;
+      if (st.frozen != null) t = st.frozen;
+      else {
+        if (st.paused) { st.t0 += now - (st.last || now); }
+        const ph = (((now - st.t0) / 1000) % cfg.dur) / cfg.dur;       // 0→1 : descente/effort, puis retour
+        t = ease(ph < 0.5 ? ph * 2 : 2 - ph * 2);
+      }
+      st.last = now;
+      resetPose(); POSES[st.ex](t);
+      B.root.updateMatrixWorld(true);
+      applyHighlight(st.ex, t);
+      controls.update(); renderer.render(scene, camera);
+    }
+
+    /* Cadre le mouvement entier : on mesure l'enveloppe des articulations sur toute la répétition. */
+    function fit() {
+      if (!st.ready || !st.ex) return;
+      const box = new T.Box3();
+      for (const t of [0, 0.5, 1]) { resetPose(); POSES[st.ex](t); B.root.updateMatrixWorld(true); for (const n in B) box.expandByPoint(wpos(n)); }
+      box.expandByScalar(0.16);
+      const c = box.getCenter(new T.Vector3()), r = box.getSize(new T.Vector3()).length() / 2;
+      const fv = camera.fov * DEG / 2, fh = Math.atan(Math.tan(fv) * camera.aspect);
+      const d = r / Math.sin(Math.min(fv, fh)) * 0.86;
+      controls.target.copy(c); camera.position.copy(c).addScaledVector(st.dirv, d); controls.update();
+    }
+
+    const api = {
+      has: (ex) => !!EXOS[ex],
+      set(ex) {
+        if (!EXOS[ex]) return false;
+        st.ex = ex; st.t0 = performance.now(); st.touched = false;
+        const c = EXOS[ex];
+        st.dirv = new T.Vector3(c.cam[0] - c.look[0], c.cam[1] - c.look[1], c.cam[2] - c.look[2]).normalize();
+        fit();
+        bar.visible = !!c.bar; if (c.bar) bar.position.set(0, c.bar, 0);
+        floor.position.z = ring.position.z = c.floor || 0;
+        return true;
+      },
+      pause(p) { st.paused = !!p; },
+      sleep(z) { st.sleep = !!z; },
+      resize,
+      view(pos, look) { camera.position.set(pos[0], pos[1], pos[2]); controls.target.set(look[0], look[1], look[2]); controls.update(); },
+      freeze(t) { st.frozen = t; },
+      dispose() {
+        st.dead = true; cancelAnimationFrame(st.raf); if (ro) ro.disconnect(); controls.dispose();
+        scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+        renderer.dispose(); renderer.domElement.remove();
+      },
+      ready: null,
+    };
+
+    api.ready = new Promise((resolve, reject) => {
+      new T.GLTFLoader().load(glbUrl, (g) => {
+        if (st.dead) return;
+        const ud = g.scene.userData; REST = ud.rest; TIPS = ud.tips; BEND = ud.bend; PALM = ud.palm;
+        scene.add(g.scene);
+        g.scene.traverse(o => {
+          if (o.isBone) { const key = Object.keys(REST).find(k => k.replace('.', '') === o.name) || o.name; o.userData.key = key; o.userData.p0 = o.position.clone(); B[key] = o; }
+          if (o.isSkinnedMesh) {
+            const grp = (o.userData && o.userData.group) || o.name.replace(/^m_/, '');
+            o.frustumCulled = false;
+            o.material = mats[grp] = new T.MeshStandardMaterial({
+              color: C(grp === 'skeleton' ? COL.bone : COL.rest), vertexColors: true,
+              roughness: grp === 'skeleton' ? 0.75 : 0.5, metalness: 0.02,
+            });
+          }
+        });
+        st.ready = true; resize(); resolve(api);
+      }, undefined, reject);
+    });
+    resize(); st.raf = requestAnimationFrame(frame);
+    return api;
+  }
+  return { create, EXOS };
+})();
+</script>
+<script>
+const EXERCISES = [{"id":"pompes","name":"Pompes","cat":"push","modes":"hsg","muscles":"Pectoraux · Triceps","type":"reps","val":[8,15,25],"tip":"Coudes à 45°, corps gainé d'un bloc.","img":["img/Pushups/0.jpg","img/Pushups/1.jpg"],"src":"Pushups","gv":"gv/0662.webp","steps":["Commence en position de planche haute, les mains un peu plus écartées que la largeur des épaules et les pieds joints.","Gaine ta sangle abdominale et abaisse ton corps vers le sol en pliant tes coudes, en gardant ton corps en ligne droite.","Marque une pause lorsque ta poitrine est juste au-dessus du sol, puis repousse-toi vers le haut pour revenir à la position de départ en tendant tes bras."]},{"id":"pompes_inclinees","name":"Pompes inclinées","cat":"push","modes":"hsg","muscles":"Pectoraux","type":"reps","val":[10,18,28],"tip":"Mains sur une table : plus le support est haut, plus c'est accessible.","img":["img/Incline_Push-Up/0.jpg","img/Incline_Push-Up/1.jpg"],"src":"Incline_Push-Up","gv":"gv/0493.webp","steps":["Place tes mains sur une surface surélevée, comme un banc ou une marche, légèrement plus écartées que la largeur des épaules.","Étends tes jambes derrière toi, en appui sur la pointe des pieds, en formant une ligne droite de ta tête à tes talons.","Abaisse ta poitrine vers la surface surélevée en fléchissant les coudes, en gardant ton corps aligné.","Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."]},{"id":"pompes_declinees","name":"Pompes déclinées","cat":"push","modes":"hsg","muscles":"Haut des pecs · Épaules","type":"reps","val":[5,10,16],"tip":"Pieds sur une chaise, regard légèrement devant les mains.","img":["img/Push-Ups_With_Feet_Elevated/0.jpg","img/Push-Ups_With_Feet_Elevated/1.jpg"],"src":"Push-Ups_With_Feet_Elevated","gv":"gv/0279.webp","steps":["Place tes mains au sol légèrement plus écartées que la largeur des épaules, avec tes pieds surélevés sur une surface stable.","Garde ton corps bien aligné de la tête aux pieds, en gainant ta sangle abdominale.","Abaisse ta poitrine vers le sol en fléchissant les coudes, en les gardant près de ton corps.","Pousse à travers tes paumes pour étendre tes bras et revenir à la position de départ."]},{"id":"pompes_serrees","name":"Pompes serrées","cat":"push","modes":"hsg","muscles":"Triceps","type":"reps","val":[5,10,18],"tip":"Coudes qui frôlent les côtes, jamais vers l'extérieur.","img":["img/Push-Ups_-_Close_Triceps_Position/0.jpg","img/Push-Ups_-_Close_Triceps_Position/1.jpg"],"src":"Push-Ups_-_Close_Triceps_Position","gv":"gv/0259.webp","steps":["Commence en position de planche haute, les mains rapprochées, directement sous les épaules.","Gaine ta sangle abdominale et abaisse ton corps vers le sol, en gardant tes coudes près de tes flancs.","Pousse à travers tes paumes pour étendre tes bras et revenir à la position de départ."]},{"id":"pompes_larges","name":"Pompes larges","cat":"push","modes":"hsg","muscles":"Pectoraux","type":"reps","val":[6,12,20],"tip":"Descends la poitrine entre les mains, pas devant.","img":["img/Push-Up_Wide/0.jpg","img/Push-Up_Wide/1.jpg"],"src":"Push-Up_Wide","gv":"gv/1311.webp","steps":["Commence en position de planche haute, les mains plus écartées que la largeur des épaules.","Garde ton corps bien aligné de la tête aux pieds.","Abaisse ta poitrine vers le sol en fléchissant les coudes, en les gardant près de tes flancs.","Pousse à travers tes paumes pour étendre tes bras et revenir à la position de départ."]},{"id":"pompes_diamant","name":"Pompes diamant","cat":"push","modes":"hsg","muscles":"Triceps · Pectoraux","type":"reps","val":[4,9,16],"tip":"Mains en losange sous le sternum, descente lente.","img":["img/Close-Grip_Push-Up_off_of_a_Dumbbell/0.jpg","img/Close-Grip_Push-Up_off_of_a_Dumbbell/1.jpg"],"src":"Close-Grip_Push-Up_off_of_a_Dumbbell","gv":"gv/0283.webp","steps":["Commence en position de planche haute, les mains rapprochées, formant un losange avec tes pouces et tes index.","Garde ton corps bien aligné de la tête aux pieds, en gainant ta sangle abdominale et tes fessiers.","Abaisse ta poitrine vers le losange formé par tes mains, en gardant les coudes près de ton corps.","Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ."]},{"id":"pompes_horloge","name":"Pompes horloge","cat":"push","modes":"hsg","muscles":"Pectoraux · Gainage","type":"reps","val":[4,8,12],"tip":"Déplace les pieds autour des mains comme les aiguilles d'une horloge.","img":["img/Clock_Push-Up/0.jpg","img/Clock_Push-Up/1.jpg"],"src":"Clock_Push-Up","gv":"gv/0258.webp","steps":["Commence en position de planche haute, les mains directement sous les épaules et le corps bien aligné.","Abaisse ton corps vers le sol en fléchissant les coudes, en les gardant près de tes flancs.","En descendant, fais pivoter ton corps vers la gauche en tendant ton bras gauche bien droit sur le côté.","Repousse-toi vers la position de départ en faisant pivoter ton corps vers le centre.","Continue à alterner les côtés à chaque répétition."]},{"id":"pompes_un_bras","name":"Pompes un bras","cat":"push","modes":"hsg","muscles":"Pectoraux · Gainage","type":"reps","val":[2,5,10],"tip":"Pieds très écartés pour l'équilibre, bassin fixe.","img":["img/Single-Arm_Push-Up/0.jpg","img/Single-Arm_Push-Up/1.jpg"],"src":"Single-Arm_Push-Up","gv":"gv/0725.webp","steps":["Commence en position de pompe, les mains écartées à la largeur des épaules et une main placée un peu plus large que l'autre.","Gaine ta sangle abdominale et abaisse ton corps vers le sol en pliant tes coudes, en gardant ton dos droit.","En te baissant, déplace ton poids d'un côté et décolle le bras opposé du sol en le tendant bien droit sur le côté.","Pousse avec ta poitrine et tes triceps pour ramener ton corps vers le haut jusqu'à la position de départ, tout en abaissant simultanément ton bras tendu vers le sol."]},{"id":"pompes_claquees","name":"Pompes claquées","cat":"push","modes":"hsg","muscles":"Explosivité","type":"reps","val":[4,8,14],"tip":"Amortis en fléchissant les coudes à la réception.","img":["img/Plyo_Push-up/0.jpg","img/Plyo_Push-up/1.jpg"],"src":"Plyo_Push-up","gv":"gv/1273.webp","steps":["Commence en position de planche haute, les mains un peu plus écartées que la largeur des épaules.","Abaisse ton corps vers le sol en fléchissant les coudes, en gardant ta sangle abdominale gainée.","Pousse à travers tes paumes de manière explosive pour propulser ton corps hors du sol.","En plein saut, tape des mains avant de retomber dans la position de départ."]},{"id":"atr_pompes","name":"Pompes ATR","cat":"push","modes":"hsg","muscles":"Épaules","type":"reps","val":[2,5,10],"tip":"Contre un mur. Descends seulement ce que tu peux remonter.","img":["img/Handstand_Push-Ups/0.jpg","img/Handstand_Push-Ups/1.jpg"],"src":"Handstand_Push-Ups","gv":"gv/0471.webp","steps":["Trouve un mur et tourne-lui le dos, en te tenant à quelques pas.","Place tes mains au sol écartées à la largeur des épaules et lance tes pieds contre le mur, pour arriver en position d'équilibre sur les mains.","Plie tes coudes et abaisse ta tête vers le sol en gardant ton corps aligné.","Pousse à travers tes mains et étends tes bras pour revenir à la position de départ."]},{"id":"dips_banc","name":"Dips sur banc","cat":"push","modes":"hsg","muscles":"Triceps","type":"reps","val":[8,14,22],"tip":"Dos près de la chaise, épaules basses et loin des oreilles.","img":["img/Bench_Dips/0.jpg","img/Bench_Dips/1.jpg"],"src":"Bench_Dips","gv":"gv/0129.webp","steps":["Assieds-toi au bord d'un banc ou d'une chaise, les mains agrippant le bord à côté de tes hanches.","Fais glisser tes fesses hors du banc et tends tes jambes devant toi, en gardant les talons au sol.","Plie tes coudes et abaisse ton corps vers le sol en gardant ton dos près du banc.","Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ."]},{"id":"pompe_planche_lat","name":"Pompe + planche latérale","cat":"push","modes":"hsg","muscles":"Pectoraux · Obliques","type":"reps","val":[6,10,16],"tip":"Ouvre tout le buste vers le plafond en haut du mouvement.","img":["img/Push_Up_to_Side_Plank/0.jpg","img/Push_Up_to_Side_Plank/1.jpg"],"src":"Push_Up_to_Side_Plank","gv":"gv/0664.webp","steps":["Commence en position de pompe, les mains écartées à la largeur des épaules et le corps bien aligné.","Abaisse ton corps vers le sol en fléchissant les coudes, en gardant ta sangle abdominale gainée.","Repousse-toi vers la position de départ.","Reporte ton poids sur ta main gauche et fais pivoter ton corps vers la droite, en levant ton bras droit vers le plafond.","Maintiens la position de la planche latérale pendant quelques secondes, puis reviens à la position de départ.","Continue à alterner les côtés pour le nombre de répétitions souhaité."]},{"id":"pompes_prise_inversee","name":"Pompes prise inversée","cat":"push","modes":"hsg","muscles":"Pectoraux bas · Biceps","type":"reps","val":[6,10,16],"tip":"Doigts vers toi : va doucement, les poignets doivent s'habituer.","img":["img/Incline_Push-Up_Reverse_Grip/0.jpg","img/Incline_Push-Up_Reverse_Grip/1.jpg"],"src":"Incline_Push-Up_Reverse_Grip","gv":"gv/0494.webp","steps":["Place tes mains sur le bord d'un banc ou d'une surface surélevée, légèrement plus écartées que la largeur des épaules.","Étends tes jambes derrière toi, en appui sur la pointe des pieds, en formant une ligne droite de ta tête à tes talons.","Abaisse ta poitrine vers le banc en fléchissant les coudes, en les gardant près de tes flancs.","Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."]},{"id":"dips_barres","name":"Dips aux barres","cat":"push","modes":"sg","muscles":"Triceps · Pectoraux","type":"reps","val":[4,10,18],"tip":"Buste droit pour les triceps, penché en avant pour les pectoraux.","img":["img/Parallel_Bar_Dip/0.jpg","img/Parallel_Bar_Dip/1.jpg"],"src":"Parallel_Bar_Dip","gv":"gv/0814.webp","steps":["Assieds-toi au bord d'un banc ou d'une chaise, les mains agrippant le bord, doigts pointant vers l'avant.","Fais glisser tes fesses hors du banc, en soutenant ton poids avec tes mains.","Plie tes coudes et abaisse ton corps vers le sol en gardant ton dos près du banc.","Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ."]},{"id":"dips_pectoraux","name":"Dips version pectoraux","cat":"push","modes":"sg","muscles":"Pectoraux","type":"reps","val":[4,9,16],"tip":"Penche le buste à 30° et écarte légèrement les coudes.","img":["img/Dips_-_Chest_Version/0.jpg","img/Dips_-_Chest_Version/1.jpg"],"src":"Dips_-_Chest_Version","gv":"gv/0251.webp","steps":["Positionne-toi sur des barres parallèles, les bras complètement tendus et le corps droit.","Abaisse ton corps en fléchissant tes coudes jusqu'à ce que tes épaules soient sous tes coudes.","Repousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."]},{"id":"dips_anneaux","name":"Dips aux anneaux","cat":"push","modes":"sg","muscles":"Triceps · Stabilisateurs","type":"reps","val":[3,6,12],"tip":"Verrouille les anneaux contre les hanches en haut.","img":["img/Ring_Dips/0.jpg","img/Ring_Dips/1.jpg"],"src":"Ring_Dips","gv":"gv/0677.webp","steps":["Commence suspendu aux anneaux, les bras complètement tendus et le corps droit.","Abaisse ton corps en fléchissant tes coudes jusqu'à ce que tes épaules soient sous tes coudes.","Repousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."]},{"id":"pompes_suspendues","name":"Pompes en suspension","cat":"push","modes":"sg","muscles":"Pectoraux · Gainage","type":"reps","val":[5,10,18],"tip":"Anneaux ou TRX : plus instable, donc plus de gainage.","img":["img/Suspended_Push-Up/0.jpg","img/Suspended_Push-Up/1.jpg"],"src":"Suspended_Push-Up","gv":"gv/0806.webp","steps":["Trouve un appareil de suspension et règle-le à une hauteur appropriée.","Tiens-toi dos au point d'ancrage et tiens les poignées en prise pronation.","Avance les pieds en penchant ton corps en avant jusqu'à ce que ton poids soit soutenu par la sangle de suspension.","Garde ton corps bien aligné de la tête aux talons, gaine ta sangle abdominale et abaisse ta poitrine vers les poignées.","Pousse avec ta poitrine et tes bras pour revenir à la position de départ."]},{"id":"tractions","name":"Tractions","cat":"pull","modes":"sg","muscles":"Dorsaux · Biceps","type":"reps","val":[3,8,15],"tip":"Démarre en tirant les omoplates vers le bas, pas avec les bras.","img":["img/Pullups/0.jpg","img/Pullups/1.jpg"],"src":"Pullups","gv":"gv/0652.webp","steps":["Suspends-toi à une barre de traction, les paumes tournées vers l'extérieur et les bras complètement étendus.","Gaine ta sangle abdominale et resserre tes omoplates.","Tire ton corps vers le haut en direction de la barre en fléchissant tes coudes et en amenant ta poitrine vers la barre.","Marque une pause en haut du mouvement, puis abaisse lentement ton corps jusqu'à la position de départ."]},{"id":"tractions_supination","name":"Tractions supination","cat":"pull","modes":"sg","muscles":"Biceps · Dorsaux","type":"reps","val":[3,9,16],"tip":"Paumes vers toi : plus de biceps, souvent plus facile.","img":["img/Chin-Up/0.jpg","img/Chin-Up/1.jpg"],"src":"Chin-Up","gv":"gv/1326.webp","steps":["Suspends-toi à une barre de traction, les paumes tournées vers toi et les mains écartées à la largeur des épaules.","Gaine ta sangle abdominale et tire ton corps vers la barre, en menant avec ta poitrine.","Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre.","Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."]},{"id":"tractions_larges","name":"Tractions prise large","cat":"pull","modes":"sg","muscles":"Grand dorsal","type":"reps","val":[2,6,12],"tip":"Prise large : l'amplitude diminue, la tension sur le dos augmente.","img":["img/Wide-Grip_Rear_Pull-Up/0.jpg","img/Wide-Grip_Rear_Pull-Up/1.jpg"],"src":"Wide-Grip_Rear_Pull-Up","gv":"gv/1429.webp","steps":["Suspends-toi à une barre de traction, les paumes tournées vers l'extérieur et les mains plus écartées que la largeur des épaules.","Gaine ta sangle abdominale et resserre tes omoplates.","Tire ton corps vers le haut en direction de la barre jusqu'à ce que ton menton dépasse la barre.","Abaisse ton corps jusqu'à la position de départ avec contrôle."]},{"id":"tractions_neutres","name":"Tractions prise neutre","cat":"pull","modes":"sg","muscles":"Dorsaux · Avant-bras","type":"reps","val":[3,8,14],"tip":"La prise la plus douce pour les épaules.","img":["img/V-Bar_Pullup/0.jpg","img/V-Bar_Pullup/1.jpg"],"src":"V-Bar_Pullup","gv":"gv/0651.webp","steps":["Suspends-toi à une barre de traction avec une prise neutre (paumes tournées l'une vers l'autre) et les bras complètement étendus.","Gaine ta sangle abdominale et resserre tes omoplates.","Tire ton corps vers le haut en direction de la barre en fléchissant tes coudes et en les entraînant vers le bas en direction de tes hanches.","Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre.","Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ avec contrôle."]},{"id":"tractions_scapulaires","name":"Tractions scapulaires","cat":"pull","modes":"sg","muscles":"Trapèzes · Omoplates","type":"reps","val":[6,10,15],"tip":"Bras tendus : seules les omoplates bougent. Base de toute traction.","img":["img/Scapular_Pull-Up/0.jpg","img/Scapular_Pull-Up/1.jpg"],"src":"Scapular_Pull-Up","gv":"gv/0688.webp","steps":["Commence suspendu à une barre de traction, les paumes tournées vers l'extérieur et les bras complètement tendus.","Rétracte tes omoplates en les tirant vers le bas et vers l'arrière.","Sollicite les muscles de ton dos et tire ton corps vers la barre, en te concentrant sur le rapprochement de tes omoplates.","Marque une pause en haut du mouvement, puis abaisse lentement ton corps pour revenir à la position de départ."]},{"id":"tractions_elastique","name":"Tractions à l'élastique","cat":"pull","modes":"sg","muscles":"Dorsaux","type":"reps","val":[5,10,15],"tip":"L'élastique aide en bas, là où c'est le plus dur.","img":["img/Band_Assisted_Pull-Up/0.jpg","img/Band_Assisted_Pull-Up/1.jpg"],"src":"Band_Assisted_Pull-Up","gv":"gv/0970.webp","steps":["Fixe l'élastique à une barre de traction ou à un point d'ancrage solide.","Monte sur l'élastique et saisis la barre les paumes tournées vers l'extérieur, les mains un peu plus écartées que la largeur des épaules.","Suspends-toi, les bras complètement étendus, en gardant la sangle abdominale gainée et les épaules basses et en arrière.","Tire ton corps vers le haut en direction de la barre en contractant tes omoplates l'une vers l'autre et en entraînant tes coudes vers le bas en direction de tes hanches.","Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre, puis abaisse-toi lentement jusqu'à la position de départ."]},{"id":"rowing_inverse","name":"Rowing inversé","cat":"pull","modes":"hsg","muscles":"Dos · Biceps","type":"reps","val":[6,12,20],"tip":"Sous une table ou une barre basse. Corps gainé en planche.","img":["img/Inverted_Row/0.jpg","img/Inverted_Row/1.jpg"],"src":"Inverted_Row","gv":"gv/0499.webp","steps":["Installe une barre à hauteur de taille ou utilise un entraîneur en suspension.","Tiens-toi face à la barre ou au sangle de suspension, les pieds écartés à la largeur des épaules.","Saisis la barre ou les poignées avec une prise en pronation, un peu plus large que la largeur des épaules.","Penche-toi en arrière, en gardant le corps droit et les talons au sol.","Tire ta poitrine vers la barre ou les poignées en contractant tes omoplates l'une vers l'autre.","Marque une pause en haut, puis abaisse-toi lentement pour revenir à la position de départ."]},{"id":"muscle_up","name":"Muscle-up","cat":"pull","modes":"sg","muscles":"Dos · Pectoraux · Triceps","type":"reps","val":[1,3,6],"tip":"Traction explosive jusqu'au sternum, puis bascule des poignets.","img":["img/Muscle_Up/0.jpg","img/Muscle_Up/1.jpg"],"src":"Muscle_Up","gv":"gv/0631.webp","steps":["Commence suspendu à une barre de traction, les paumes tournées vers l'extérieur et les bras complètement tendus.","Gaine ta sangle abdominale et tire ton corps vers la barre, en menant avec ta poitrine.","Une fois en haut du mouvement, change ta prise pour que tes paumes soient tournées vers toi.","Continue à te hisser jusqu'à ce que ta poitrine soit au-dessus de la barre et que tes bras soient complètement fléchis.","Inverse le mouvement en t'abaissant lentement à la position de départ."]},{"id":"tractions_rocky","name":"Tractions Rocky","cat":"pull","modes":"sg","muscles":"Dorsaux","type":"reps","val":[2,4,8],"tip":"Alterne nuque et poitrine à chaque répétition.","img":["img/Rocky_Pull-Ups_Pulldowns/0.jpg","img/Rocky_Pull-Ups_Pulldowns/1.jpg"],"src":"Rocky_Pull-Ups_Pulldowns","gv":"gv/0678.webp","steps":["Tiens-toi devant une barre de traction, les pieds écartés à la largeur des épaules.","Lève les bras et saisis la barre en prise pronation, un peu plus large que la largeur des épaules.","Suspends-toi à la barre, les bras complètement étendus et le corps droit.","Sollicite les muscles de ton dos et tire ton corps vers la barre, en menant avec ta poitrine.","Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."]},{"id":"traction_un_bras","name":"Traction un bras","cat":"pull","modes":"sg","muscles":"Dorsaux · Biceps","type":"reps","val":[1,2,4],"tip":"Le graal du street workout. Travaille d'abord les négatives.","img":["img/One_Arm_Chin-Up/0.jpg","img/One_Arm_Chin-Up/1.jpg"],"src":"One_Arm_Chin-Up","gv":"gv/0638.webp","steps":["Tiens-toi face à une barre de traction, les pieds écartés à la largeur des épaules.","Lève les bras et saisis la barre en prise supination, une main agrippant la barre et l'autre tenant ton poignet pour te soutenir.","Suspends-toi à la barre, le bras complètement étendu, en gardant le corps droit et la sangle abdominale gainée.","Hisse-toi vers le haut en direction de la barre en fléchissant ton coude et en contractant les muscles de ton dos.","Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre, puis abaisse-toi lentement jusqu'à la position de départ."]},{"id":"superman","name":"Superman","cat":"pull","modes":"hsg","muscles":"Lombaires · Dos","type":"reps","val":[10,15,25],"tip":"Pause d'une seconde en haut, regard vers le sol.","img":["img/Superman/0.jpg","img/Superman/1.jpg"],"src":"Superman"},{"id":"extensions_lombaires","name":"Extensions lombaires","cat":"pull","modes":"hsg","muscles":"Lombaires","type":"reps","val":[10,16,24],"tip":"Au sol ou sur un lit, remonte sans à-coups.","img":["img/Hyperextensions_With_No_Hyperextension_Bench/0.jpg","img/Hyperextensions_With_No_Hyperextension_Bench/1.jpg"],"src":"Hyperextensions_With_No_Hyperextension_Bench","gv":"gv/0489.webp","steps":["Règle le banc à lombaires de sorte que le haut de tes cuisses repose sur le coussin et que tes pieds soient bien fixés.","Croise tes bras sur ta poitrine ou place tes mains derrière ta tête.","Abaisse le haut de ton corps vers le sol tout en gardant le dos droit.","Marque une pause en bas, puis relève le haut de ton corps jusqu'à ce qu'il soit aligné avec tes jambes."]},{"id":"squats","name":"Squats","cat":"legs","modes":"hsg","muscles":"Quadriceps · Fessiers","type":"reps","val":[12,20,30],"tip":"Genoux dans l'axe des orteils, poids réparti sur tout le pied.","img":["img/Bodyweight_Squat/0.jpg","img/Bodyweight_Squat/1.jpg"],"src":"Bodyweight_Squat","gv":"gv/3119.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules, les orteils légèrement tournés vers l'extérieur.","Abaisse ton corps en fléchissant tes genoux et en poussant tes hanches vers l'arrière comme si tu t'asseyais sur une chaise.","Garde la poitrine relevée et le dos droit tout au long du mouvement.","Descends jusqu'à ce que tes cuisses soient parallèles au sol ou aussi bas que tu le peux confortablement.","Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."]},{"id":"jump_squats","name":"Jump squats","cat":"legs","modes":"hsg","muscles":"Quadriceps · Explosivité","type":"reps","val":[8,14,20],"tip":"Réception souple, enchaîne directement dans le squat suivant.","img":["img/Freehand_Jump_Squat/0.jpg","img/Freehand_Jump_Squat/1.jpg"],"src":"Freehand_Jump_Squat","gv":"gv/0514.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules.","Abaisse ton corps en position de squat en fléchissant tes genoux et en poussant tes hanches vers l'arrière.","Saute du sol de manière explosive, en étendant tes hanches, tes genoux et tes chevilles.","En plein saut, ramène rapidement tes bras vers l'avant pour l'équilibre.","Atterris en douceur sur la pointe des pieds et enchaîne immédiatement avec la répétition suivante."]},{"id":"fentes_marchees","name":"Fentes marchées","cat":"legs","modes":"hsg","muscles":"Quadriceps · Fessiers","type":"reps","val":[10,16,24],"tip":"Grand pas : le genou avant reste au-dessus de la cheville.","img":["img/Bodyweight_Walking_Lunge/0.jpg","img/Bodyweight_Walking_Lunge/1.jpg"],"src":"Bodyweight_Walking_Lunge","gv":"gv/1460.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules.","Fais un pas en avant avec la jambe droite, en abaissant ton corps en position de fente.","Garde le torse droit et le genou avant aligné avec la cheville.","Pousse sur ton pied droit et amène ton pied gauche vers l'avant, en te plaçant en position de fente avec ta jambe gauche.","Continue à alterner les jambes et à avancer en maintenant un rythme contrôlé et régulier."]},{"id":"fentes_croisees","name":"Fentes arrière croisées","cat":"legs","modes":"hsg","muscles":"Fessiers · Stabilité","type":"reps","val":[8,14,20],"tip":"Le pied arrière croise derrière : excellent pour le moyen fessier.","img":["img/Crossover_Reverse_Lunge/0.jpg","img/Crossover_Reverse_Lunge/1.jpg"],"src":"Crossover_Reverse_Lunge","gv":"gv/3769.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules.","Fais un pas en diagonale derrière et en travers de ton corps avec le pied droit, en le croisant derrière ta jambe gauche.","Fléchis les deux genoux comme si tu faisais une révérence, en abaissant ton corps vers le sol.","Garde le torse droit et le poids sur le pied avant.","Pousse à travers ton pied avant pour revenir à la position de départ."]},{"id":"pont_fessier","name":"Pont fessier","cat":"legs","modes":"hsg","muscles":"Fessiers · Ischios","type":"reps","val":[15,22,30],"tip":"Pause d'une seconde en haut, serre fort les fessiers.","img":["img/Butt_Lift_Bridge/0.jpg","img/Butt_Lift_Bridge/1.jpg"],"src":"Butt_Lift_Bridge","gv":"gv/3013.webp","steps":["Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.","Place tes bras le long de ton corps, les paumes tournées vers le bas.","Contracte tes fessiers et ta sangle abdominale, puis soulève tes hanches du sol jusqu'à ce que ton corps forme une ligne droite de tes genoux à tes épaules.","Marque une pause en haut, en contractant tes fessiers.","Abaisse lentement tes hanches vers la position de départ."]},{"id":"pont_fessier_uni","name":"Pont fessier 1 jambe","cat":"legs","modes":"hsg","muscles":"Fessiers · Unilatéral","type":"reps","val":[8,12,18],"tip":"Bassin parfaitement horizontal, ne penche pas d'un côté.","img":["img/Single_Leg_Glute_Bridge/0.jpg","img/Single_Leg_Glute_Bridge/1.jpg"],"src":"Single_Leg_Glute_Bridge","gv":"gv/3645.webp","steps":["Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.","Étends une jambe droit devant toi.","Contracte tes fessiers et soulève tes hanches du sol, en formant une ligne droite de tes genoux à tes épaules.","Maintiens un moment en haut, puis abaisse lentement tes hanches jusqu'à la position de départ."]},{"id":"kickback_fessier","name":"Kickback fessier","cat":"legs","modes":"hsg","muscles":"Fessiers","type":"reps","val":[12,18,26],"tip":"Ne cambre pas le bas du dos : le ventre reste serré.","img":["img/Glute_Kickback/0.jpg","img/Glute_Kickback/1.jpg"],"src":"Glute_Kickback"},{"id":"nordic_curl","name":"Nordic curl","cat":"legs","modes":"hsg","muscles":"Ischios","type":"reps","val":[3,6,10],"tip":"Pieds bloqués, descends le plus lentement possible.","img":["img/Natural_Glute_Ham_Raise/0.jpg","img/Natural_Glute_Ham_Raise/1.jpg"],"src":"Natural_Glute_Ham_Raise","gv":"gv/3193.webp","steps":["Règle la machine à glute-ham raise pour l'adapter à ton corps.","Positionne-toi face contre terre sur la machine, les chevilles bien fixées.","Place tes mains sur ta poitrine ou croise-les sur ta poitrine.","Contracte tes ischio-jambiers et tes fessiers pour lever le haut du corps vers le plafond.","Continue à soulever jusqu'à ce que ton corps forme une ligne droite de ta tête à tes talons.","Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."]},{"id":"elevations_laterales_jambe","name":"Élévations latérales de jambe","cat":"legs","modes":"hsg","muscles":"Abducteurs","type":"reps","val":[12,18,26],"tip":"Pointe de pied vers l'avant pour cibler le moyen fessier.","img":["img/Side_Leg_Raises/0.jpg","img/Side_Leg_Raises/1.jpg"],"src":"Side_Leg_Raises","gv":"gv/0710.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et les mains sur les hanches.","Reporte ton poids sur une jambe et lève la jambe opposée sur le côté, en la gardant tendue.","Marque une pause en haut, puis abaisse lentement ta jambe pour revenir à la position de départ.","Continue à alterner les côtés pour le nombre de répétitions souhaité."]},{"id":"pistol_assiste","name":"Pistol assisté","cat":"legs","modes":"hsg","muscles":"Quadriceps · Équilibre","type":"reps","val":[3,6,10],"tip":"Tiens-toi à une porte. Descends en 3 secondes.","img":["img/Smith_Machine_Pistol_Squat/0.jpg","img/Smith_Machine_Pistol_Squat/1.jpg"],"src":"Smith_Machine_Pistol_Squat","gv":"gv/1759.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et les bras tendus devant toi.","Décolle ton pied droit du sol et étends-le vers l'avant.","Abaisse lentement ton corps en fléchissant ton genou gauche et en poussant tes hanches vers l'arrière.","Garde la poitrine relevée et le dos droit pendant que tu descends.","Descends jusqu'à ce que ta cuisse gauche soit parallèle au sol, ou aussi bas que tu peux confortablement aller.","Marque une pause en bas, puis pousse sur ton talon gauche pour revenir à la position de départ."]},{"id":"squat_bulgare","name":"Squat bulgare","cat":"legs","modes":"hsg","muscles":"Quadriceps · Fessiers","type":"reps","val":[6,12,18],"tip":"Pied arrière sur une chaise. Le roi du bas du corps à la maison.","img":["img/Split_Squat_with_Dumbbells/0.jpg","img/Split_Squat_with_Dumbbells/1.jpg"],"src":"Split_Squat_with_Dumbbells","gv":"gv/0410.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules, en tenant un haltère dans chaque main.","Fais un pas en avant avec un pied et positionne tes pieds de sorte que le pied avant soit à plat sur le sol et le pied arrière surélevé sur un banc ou une marche.","Abaisse ton corps en fléchissant ton genou et ta hanche avant, en gardant ton genou arrière légèrement fléchi et ton talon arrière décollé du sol.","Continue à descendre jusqu'à ce que ta cuisse avant soit parallèle au sol, puis pousse sur ton talon avant pour revenir à la position de départ."]},{"id":"step_up","name":"Step-up","cat":"legs","modes":"hsg","muscles":"Quadriceps · Fessiers","type":"reps","val":[10,16,24],"tip":"Pousse uniquement sur la jambe du haut, ne prends pas d'élan.","img":["img/Dumbbell_Step_Ups/0.jpg","img/Dumbbell_Step_Ups/1.jpg"],"src":"Dumbbell_Step_Ups","gv":"gv/0431.webp","steps":["Tiens-toi devant un banc ou une marche avec un haltère dans chaque main, les paumes tournées vers ton corps.","Place ton pied droit sur le banc ou le step, en veillant à ce que tout ton pied soit en contact avec la surface.","Pousse à travers ton talon droit et soulève ton corps sur le banc ou la marche en tendant ta jambe droite.","Amène ton pied gauche sur le banc ou la marche en te redressant complètement.","Redescends avec le pied gauche, puis avec le pied droit, pour revenir à la position de départ."]},{"id":"box_jumps","name":"Box jumps","cat":"legs","modes":"sg","muscles":"Explosivité","type":"reps","val":[6,12,18],"tip":"Monte haut, redescends en marchant pour épargner les genoux.","img":["img/Box_Jump_Multiple_Response/0.jpg","img/Box_Jump_Multiple_Response/1.jpg"],"src":"Box_Jump_Multiple_Response"},{"id":"box_jumps_lateraux","name":"Box jumps latéraux","cat":"legs","modes":"sg","muscles":"Explosivité latérale","type":"reps","val":[6,10,16],"tip":"Travaille la puissance de côté, souvent négligée.","img":["img/Lateral_Box_Jump/0.jpg","img/Lateral_Box_Jump/1.jpg"],"src":"Lateral_Box_Jump"},{"id":"box_jump_avant","name":"Box jump avant","cat":"legs","modes":"sg","muscles":"Quadriceps · Fessiers","type":"reps","val":[6,10,16],"tip":"Atterris en squat, jamais jambes tendues.","img":["img/Front_Box_Jump/0.jpg","img/Front_Box_Jump/1.jpg"],"src":"Front_Box_Jump"},{"id":"mollets_assis","name":"Mollets assis","cat":"legs","modes":"g","muscles":"Mollets","type":"reps","val":[15,22,30],"tip":"Amplitude maximale : descends bas, monte haut.","img":["img/Dumbbell_Seated_One-Leg_Calf_Raise/0.jpg","img/Dumbbell_Seated_One-Leg_Calf_Raise/1.jpg"],"src":"Dumbbell_Seated_One-Leg_Calf_Raise","gv":"gv/1379.webp","steps":["Assieds-toi sur un banc ou une chaise, les pieds à plat sur le sol et un haltère posé sur tes cuisses.","Place l'avant de tes pieds sur une surface surélevée comme une marche ou un bloc, avec tes talons dans le vide au bord.","Tiens-toi à l'haltère pour la stabilité.","Lève tes talons aussi haut que possible en reportant le poids de ton corps sur la plante de tes pieds.","Marque une pause en haut, puis abaisse lentement tes talons pour revenir à la position de départ."]},{"id":"mollets_elastique","name":"Mollets à l'élastique","cat":"legs","modes":"g","muscles":"Mollets","type":"reps","val":[18,26,40],"tip":"Tempo lent, 2 secondes à la descente.","img":["img/Calf_Raises_-_With_Bands/0.jpg","img/Calf_Raises_-_With_Bands/1.jpg"],"src":"Calf_Raises_-_With_Bands","gv":"gv/1369.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et place un élastique sous tes deux pieds.","Tiens les extrémités de l'élastique avec tes mains pour la stabilité.","Lève tes talons du sol aussi haut que possible en utilisant tes mollets.","Marque une pause en haut, puis abaisse lentement tes talons pour revenir à la position de départ."]},{"id":"bench_sprint","name":"Bench sprint","cat":"legs","modes":"sg","muscles":"Cardio · Quadriceps","type":"time","val":[20,30,45],"tip":"Alterne les pieds sur un banc, le plus vite possible.","img":["img/Bench_Sprint/0.jpg","img/Bench_Sprint/1.jpg"],"src":"Bench_Sprint"},{"id":"planche","name":"Planche","cat":"core","modes":"hsg","muscles":"Gainage complet","type":"time","val":[25,45,80],"tip":"Serre ventre et fessiers : le bassin ne monte ni ne tombe.","img":["img/Plank/0.jpg","img/Plank/1.jpg"],"src":"Plank"},{"id":"planche_laterale","name":"Planche latérale","cat":"core","modes":"hsg","muscles":"Obliques","type":"time","val":[20,35,55],"tip":"Pousse le bassin vers le plafond. Change de côté à mi-temps.","img":["img/Side_Bridge/0.jpg","img/Side_Bridge/1.jpg"],"src":"Side_Bridge","gv":"gv/0705.webp","steps":["Allonge-toi sur le côté, les jambes tendues et empilées l'une sur l'autre.","Place ton avant-bras au sol directement sous ton épaule, avec ton coude plié à un angle de 90 degrés.","Gaine ta sangle abdominale et lève tes hanches du sol, en créant une ligne droite de ta tête à tes pieds.","Maintiens cette position pendant la durée souhaitée.","Redescends tes hanches jusqu'à la position de départ."]},{"id":"crunchs","name":"Crunchs","cat":"core","modes":"hsg","muscles":"Abdominaux","type":"reps","val":[15,25,40],"tip":"Ne tire pas sur la nuque, le menton reste décollé du torse.","img":["img/Crunches/0.jpg","img/Crunches/1.jpg"],"src":"Crunches","gv":"gv/0274.webp","steps":["Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.","Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.","Gaine tes abdominaux et décolle tes épaules du sol, en t'enroulant vers l'avant en direction de tes genoux.","Marque une pause en haut, puis abaisse lentement tes épaules pour revenir à la position de départ."]},{"id":"sit_ups","name":"Sit-ups","cat":"core","modes":"hsg","muscles":"Abdominaux complets","type":"reps","val":[10,18,30],"tip":"Remonte jusqu'à la verticale, redescends en contrôle.","img":["img/Sit-Up/0.jpg","img/Sit-Up/1.jpg"],"src":"Sit-Up","gv":"gv/0735.webp","steps":["Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.","Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.","En gainant tes abdominaux, soulève lentement le haut de ton corps du sol, en t'enroulant vers l'avant jusqu'à ce que ton torse forme un angle de 45 degrés.","Marque une pause en haut, puis abaisse lentement le haut de ton corps pour revenir à la position de départ."]},{"id":"crunch_croise","name":"Crunch croisé","cat":"core","modes":"hsg","muscles":"Obliques","type":"reps","val":[14,22,34],"tip":"Coude vers le genou opposé, en tournant les épaules.","img":["img/Cross-Body_Crunch/0.jpg","img/Cross-Body_Crunch/1.jpg"],"src":"Cross-Body_Crunch","gv":"gv/0262.webp","steps":["Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.","Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.","En gainant tes abdominaux, soulève le haut de ton corps du sol et tourne pour amener ton coude droit vers ton genou gauche.","Marque une pause en haut, puis abaisse lentement le haut de ton corps pour revenir à la position de départ."]},{"id":"crunch_inverse","name":"Crunch inversé","cat":"core","modes":"hsg","muscles":"Bas des abdos","type":"reps","val":[10,16,25],"tip":"Enroule le bassin vers le haut, ce ne sont pas les jambes qui tirent.","img":["img/Reverse_Crunch/0.jpg","img/Reverse_Crunch/1.jpg"],"src":"Reverse_Crunch","gv":"gv/0872.webp","steps":["Allonge-toi sur le dos, les bras tendus le long du corps.","Fléchis les genoux et décolle les pieds du sol en amenant tes cuisses perpendiculaires au sol.","Contracte tes abdominaux et enroule tes hanches en les décollant du sol, en ramenant tes genoux vers ta poitrine.","Marque une pause en haut, puis abaisse lentement tes hanches pour revenir à la position de départ."]},{"id":"releves_jambes","name":"Relevés de jambes","cat":"core","modes":"hsg","muscles":"Bas des abdos","type":"reps","val":[8,14,22],"tip":"Plaque le bas du dos au sol tout du long.","img":["img/Flat_Bench_Lying_Leg_Raise/0.jpg","img/Flat_Bench_Lying_Leg_Raise/1.jpg"],"src":"Flat_Bench_Lying_Leg_Raise","gv":"gv/0620.webp","steps":["Allonge-toi à plat sur un banc plat, le dos plaqué contre lui.","Place tes mains sous tes fessiers pour te soutenir.","Garde les jambes tendues et serrées, et lève-les vers le plafond.","Marque une pause en haut, puis abaisse lentement tes jambes pour revenir à la position de départ."]},{"id":"russian_twists","name":"Russian twists","cat":"core","modes":"hsg","muscles":"Obliques","type":"reps","val":[16,26,40],"tip":"Tourne les épaules, pas seulement les bras.","img":["img/Russian_Twist/0.jpg","img/Russian_Twist/1.jpg"],"src":"Russian_Twist","gv":"gv/0687.webp","steps":["Assieds-toi au sol, les genoux fléchis et les pieds à plat sur le sol.","Penche-toi légèrement en arrière en gardant le dos droit et la sangle abdominale gainée.","Joins tes mains devant ta poitrine ou tiens un poids si tu le souhaites.","Décolle tes pieds du sol, en équilibre sur tes ischions.","Fais pivoter ton torse vers la droite, en amenant tes mains ou le poids vers le côté droit de ton corps.","Marque une pause, puis fais pivoter ton torse vers la gauche, en amenant tes mains ou le poids vers le côté gauche de ton corps."]},{"id":"dead_bug","name":"Dead bug","cat":"core","modes":"hsg","muscles":"Gainage · Coordination","type":"reps","val":[10,16,24],"tip":"Expire en tendant, le dos reste collé au sol.","img":["img/Dead_Bug/0.jpg","img/Dead_Bug/1.jpg"],"src":"Dead_Bug","gv":"gv/0276.webp","steps":["Allonge-toi sur le dos, les bras tendus vers le plafond.","Fléchis les genoux et décolle les jambes du sol en créant un angle de 90 degrés au niveau de tes hanches et de tes genoux.","Gaine ta sangle abdominale et le bas de ton dos pour presser le bas de ton dos contre le sol.","Abaisse lentement ton bras droit et ta jambe gauche vers le sol, en les gardant tendus et suspendus juste au-dessus du sol.","Marque une pause, puis reviens à la position de départ.","Continue à alterner les côtés pour le nombre de répétitions souhaité."]},{"id":"flutter_kicks","name":"Flutter kicks","cat":"core","modes":"hsg","muscles":"Bas des abdos","type":"time","val":[20,30,45],"tip":"Mains sous les fesses si le bas du dos décolle.","img":["img/Flutter_Kicks/0.jpg","img/Flutter_Kicks/1.jpg"],"src":"Flutter_Kicks","gv":"gv/0459.webp","steps":["Allonge-toi sur le dos, les jambes tendues et les mains le long du corps.","Gaine ta sangle abdominale et lève tes jambes du sol d'environ 15 centimètres.","En gardant les jambes tendues, alterne en levant une jambe légèrement plus haut que l'autre.","Continue ce mouvement de battement pour le nombre de répétitions souhaité."]},{"id":"v_ups","name":"V-ups","cat":"core","modes":"hsg","muscles":"Abdominaux complets","type":"reps","val":[6,12,20],"tip":"Monte buste et jambes ensemble pour former un V net.","img":["img/Jackknife_Sit-Up/0.jpg","img/Jackknife_Sit-Up/1.jpg"],"src":"Jackknife_Sit-Up","gv":"gv/0507.webp","steps":["Allonge-toi sur le dos, les jambes tendues et les bras au-dessus de la tête.","Gaine ta sangle abdominale et lève tes jambes et ton haut du corps simultanément, en tendant tes mains vers tes orteils.","Marque une pause en haut, puis abaisse lentement tes jambes et le haut de ton corps pour revenir à la position de départ."]},{"id":"crunch_obliques","name":"Crunch obliques","cat":"core","modes":"hsg","muscles":"Obliques","type":"reps","val":[12,20,30],"tip":"Jambes basculées sur le côté, épaules décollées.","img":["img/Oblique_Crunches/0.jpg","img/Oblique_Crunches/1.jpg"],"src":"Oblique_Crunches","gv":"gv/0635.webp","steps":["Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.","Place tes mains derrière ta tête ou croise-les sur ta poitrine.","Gaine tes abdominaux et décolle tes omoplates du sol, en faisant pivoter ton torse d'un côté.","Marque une pause, puis abaisse lentement tes omoplates vers le sol."]},{"id":"releves_suspendus","name":"Relevés de jambes suspendus","cat":"core","modes":"sg","muscles":"Abdominaux · Grip","type":"reps","val":[5,10,16],"tip":"Ne balance pas : contrôle la descente autant que la montée.","img":["img/Hanging_Leg_Raise/0.jpg","img/Hanging_Leg_Raise/1.jpg"],"src":"Hanging_Leg_Raise","gv":"gv/0472.webp","steps":["Suspends-toi à une barre de traction, les bras complètement étendus et les paumes tournées vers l'extérieur.","Gaine ta sangle abdominale et lève tes jambes devant toi, en les gardant droites.","Continue à soulever jusqu'à ce que tes jambes soient parallèles au sol ou aussi haut que tu peux confortablement aller.","Marque une pause en haut, puis abaisse lentement tes jambes pour revenir à la position de départ."]},{"id":"hanging_pike","name":"Hanging pike","cat":"core","modes":"sg","muscles":"Abdominaux","type":"reps","val":[3,7,12],"tip":"Jambes tendues jusqu'à la barre. Objectif toe-to-bar.","img":["img/Hanging_Pike/0.jpg","img/Hanging_Pike/1.jpg"],"src":"Hanging_Pike","gv":"gv/0473.webp","steps":["Suspends-toi à une barre de traction, les bras complètement étendus et les paumes tournées vers l'extérieur.","Gaine ta sangle abdominale et lève tes jambes vers la barre, en les gardant droites.","Continue à soulever jusqu'à ce que ton corps forme un « V », les jambes parallèles au sol.","Maintiens la position un moment, puis abaisse lentement tes jambes jusqu'à la position de départ."]},{"id":"gorilla_chin","name":"Gorilla chin crunch","cat":"core","modes":"sg","muscles":"Abdos · Dorsaux","type":"reps","val":[4,8,14],"tip":"Traction et relevé de genoux en même temps.","img":["img/Gorilla_Chin_Crunch/0.jpg","img/Gorilla_Chin_Crunch/1.jpg"],"src":"Gorilla_Chin_Crunch","gv":"gv/0467.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et les genoux légèrement fléchis.","Saisis une barre de traction avec une prise en pronation, un peu plus large que la largeur des épaules.","Suspends-toi à la barre, les bras complètement étendus et les paumes tournées vers l'extérieur.","Gaine ta sangle abdominale et tire ton corps vers la barre, en amenant ton menton au-dessus de la barre.","Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."]},{"id":"frog_sit_ups","name":"Frog sit-ups","cat":"core","modes":"hsg","muscles":"Abdominaux","type":"reps","val":[10,18,28],"tip":"Plantes de pieds jointes, genoux ouverts.","img":["img/Frog_Sit-Ups/0.jpg","img/Frog_Sit-Ups/1.jpg"],"src":"Frog_Sit-Ups","gv":"gv/2429.webp","steps":["Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.","Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.","En gainant tes abdominaux, soulève le haut de ton corps du sol, en t'enroulant vers l'avant jusqu'à ce que ton torse forme un angle de 45 degrés.","Marque une pause en haut, puis abaisse lentement le haut de ton corps pour revenir à la position de départ."]},{"id":"crunch_inverse_decline","name":"Crunch inversé décliné","cat":"core","modes":"hsg","muscles":"Bas des abdos","type":"reps","val":[8,14,22],"tip":"Tête plus haute que les hanches pour augmenter la difficulté.","img":["img/Decline_Reverse_Crunch/0.jpg","img/Decline_Reverse_Crunch/1.jpg"],"src":"Decline_Reverse_Crunch","gv":"gv/0872.webp","steps":["Allonge-toi sur le dos, les bras tendus le long du corps.","Fléchis les genoux et décolle les pieds du sol en amenant tes cuisses perpendiculaires au sol.","Contracte tes abdominaux et enroule tes hanches en les décollant du sol, en ramenant tes genoux vers ta poitrine.","Marque une pause en haut, puis abaisse lentement tes hanches pour revenir à la position de départ."]},{"id":"mountain_climbers","name":"Mountain climbers","cat":"cardio","modes":"hsg","muscles":"Cardio · Gainage","type":"time","val":[20,30,45],"tip":"Épaules au-dessus des mains, bassin bas et stable.","img":["img/Mountain_Climbers/0.jpg","img/Mountain_Climbers/1.jpg"],"src":"Mountain_Climbers","gv":"gv/0630.webp","steps":["Commence en position de planche haute, les mains directement sous les épaules et le corps bien aligné.","Gaine ta sangle abdominale et amène ton genou droit vers ta poitrine, puis change rapidement et amène ton genou gauche vers ta poitrine.","Continue à alterner les jambes dans un mouvement de course en gardant tes hanches basses et ta sangle abdominale gainée.","Maintiens un rythme régulier et respire de façon régulière pendant tout l'exercice."]},{"id":"corde_a_sauter","name":"Corde à sauter","cat":"cardio","modes":"hsg","muscles":"Cardio · Mollets","type":"time","val":[30,50,80],"tip":"Sauts minuscules, les talons ne touchent jamais le sol.","img":["img/Rope_Jumping/0.jpg","img/Rope_Jumping/1.jpg"],"src":"Rope_Jumping","gv":"gv/2612.webp","steps":["Tiens les poignées de la corde à sauter avec tes mains, les paumes tournées vers l'intérieur.","Tiens-toi debout, les pieds écartés à la largeur des épaules et les genoux légèrement fléchis.","Fais passer la corde au-dessus de ta tête et saute par-dessus lorsqu'elle arrive vers tes pieds.","Atterris en douceur sur la pointe des pieds et répète le saut lorsque la corde revient.","Continue à sauter pendant la durée ou le nombre de répétitions souhaité."]},{"id":"burpees","name":"Burpees","cat":"cardio","modes":"hsg","muscles":"Full body · Cardio","type":"reps","val":[6,10,18],"tip":"La régularité bat la vitesse : trouve un rythme tenable.","img":[],"src":"","gv":"gv/1160.webp","steps":["Commence en position debout, les pieds écartés à la largeur des épaules.","Abaisse ton corps en position de squat en fléchissant tes genoux et en plaçant tes mains sur le sol devant toi.","Renvoie tes pieds vers l'arrière en position de pompe.","Effectue une pompe, en gardant ton corps aligné.","Ramène tes pieds en sautant en position de squat.","Saute vers le haut de manière explosive, en tendant les bras au-dessus de ta tête."]},{"id":"sprawls","name":"Sprawls","cat":"cardio","modes":"hsg","muscles":"Full body","type":"reps","val":[8,12,18],"tip":"Burpee sans pompe ni saut : le cardio sans l'usure.","img":[],"src":""},{"id":"jumping_jacks","name":"Jumping jacks","cat":"cardio","modes":"hsg","muscles":"Cardio complet","type":"time","val":[25,40,60],"tip":"Reste léger sur l'avant des pieds.","img":[],"src":""},{"id":"high_knees","name":"Montées de genoux","cat":"cardio","modes":"hsg","muscles":"Cardio · Hanches","type":"time","val":[20,30,45],"tip":"Genoux à hauteur de hanches, bras actifs comme en sprint.","img":[],"src":"","gv":"gv/3221.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules.","Fléchis les genoux et abaisse ton corps comme si tu t'asseyais sur une chaise.","Garde la poitrine relevée et le poids sur tes talons.","Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."]},{"id":"talons_fesses","name":"Talons-fesses","cat":"cardio","modes":"hsg","muscles":"Cardio · Ischios","type":"time","val":[20,30,45],"tip":"Buste droit, rythme soutenu et régulier.","img":[],"src":""},{"id":"skater_jumps","name":"Skater jumps","cat":"cardio","modes":"hsg","muscles":"Jambes · Latéral","type":"reps","val":[10,16,24],"tip":"Saute large d'un pied à l'autre comme un patineur.","img":[],"src":"","gv":"gv/3361.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules.","Fléchis légèrement les genoux et saute vers la droite en atterrissant sur ton pied droit.","À l'atterrissage, balance ta jambe gauche derrière ta jambe droite et touche le sol avec les orteils de ton pied gauche.","Saute immédiatement vers la gauche, en atterrissant sur ton pied gauche.","À l'atterrissage, balance ta jambe droite derrière ta jambe gauche et touche le sol avec les orteils de ton pied droit.","Continue à alterner les côtés, en sautant et en touchant le sol avec chaque jambe."]},{"id":"plank_jacks","name":"Plank jacks","cat":"cardio","modes":"hsg","muscles":"Cardio · Gainage","type":"time","val":[20,30,45],"tip":"Le buste reste parfaitement immobile.","img":[],"src":""},{"id":"bear_crawl","name":"Bear crawl","cat":"cardio","modes":"hsg","muscles":"Full body · Coordination","type":"time","val":[20,30,45],"tip":"Genoux à cinq centimètres du sol, dos plat.","img":[],"src":"","gv":"gv/3360.webp","steps":["Commence à quatre pattes, les mains directement sous les épaules et les genoux directement sous les hanches.","Décolle légèrement tes genoux du sol, en gardant ton dos plat et ta sangle abdominale gainée.","Avance simultanément ta main droite et ton pied gauche, puis ta main gauche et ton pied droit.","Continue à ramper vers l'avant en alternant les mouvements de tes mains et de tes pieds.","Maintiens un rythme régulier et garde ta sangle abdominale contractée pendant tout l'exercice.","Continue sur la distance ou la durée souhaitée."]},{"id":"shadow_boxing","name":"Shadow boxing","cat":"cardio","modes":"hsg","muscles":"Cardio · Épaules","type":"time","val":[30,50,80],"tip":"Mains hautes, la puissance vient de la rotation des hanches.","img":[],"src":""},{"id":"squat_thrusts","name":"Squat thrusts","cat":"cardio","modes":"hsg","muscles":"Full body","type":"time","val":[20,30,45],"tip":"Reste bas : ne te redresses pas entre les répétitions.","img":[],"src":""},{"id":"tuck_jumps","name":"Tuck jumps","cat":"cardio","modes":"hsg","muscles":"Explosivité","type":"reps","val":[6,12,18],"tip":"Ce sont les genoux qui montent, pas les mains qui descendent.","img":[],"src":""},{"id":"pas_chasses","name":"Pas chassés","cat":"cardio","modes":"hsg","muscles":"Cardio · Latéral","type":"time","val":[20,30,45],"tip":"Reste en position basse, comme un défenseur de basket.","img":[],"src":""},{"id":"wall_sit","name":"Chaise murale","cat":"legs","modes":"hsg","muscles":"Quadriceps · Isométrie","type":"time","val":[30,50,80],"tip":"Cuisses parallèles au sol, et surtout pas les mains dessus.","img":[],"src":""},{"id":"hollow_hold","name":"Hollow hold","cat":"core","modes":"hsg","muscles":"Gainage profond","type":"time","val":[15,28,45],"tip":"Le gainage des gymnastes : bas du dos plaqué, position banane.","img":[],"src":""},{"id":"squat_pulse","name":"Squat pulsé","cat":"legs","modes":"hsg","muscles":"Quadriceps · Endurance","type":"time","val":[25,40,60],"tip":"Reste en bas et pulse de quelques centimètres seulement.","img":[],"src":""},{"id":"shoulder_taps","name":"Shoulder taps","cat":"core","modes":"hsg","muscles":"Gainage anti-rotation","type":"reps","val":[12,20,30],"tip":"Le bassin ne doit pas bouger d'un millimètre.","img":[],"src":"","gv":"gv/3699.webp","steps":["Commence en position de planche haute, les mains directement sous les épaules et le corps bien aligné.","Gaine ta sangle abdominale et lève ta main droite du sol, en la tendant à travers pour toucher ton épaule gauche.","Repose ta main droite sur le sol et répète en tapant ton épaule droite avec ta main gauche.","Continue à alterner les touchés d'épaule tout en gardant tes hanches et ton torse stables."]},{"id":"dc_halteres","name":"Développé couché haltères","cat":"push","modes":"g","muscles":"Pectoraux","type":"reps","val":[8,12,15],"tip":"Omoplates serrées, descends jusqu'à l'étirement sans forcer.","img":["img/Dumbbell_Bench_Press/0.jpg","img/Dumbbell_Bench_Press/1.jpg"],"src":"Dumbbell_Bench_Press","gv":"gv/0289.webp","steps":["Allonge-toi à plat sur un banc, les pieds à plat au sol et le dos plaqué contre le banc.","Tiens un haltère dans chaque main, les paumes tournées vers l'avant et les bras étendus au-dessus de ta poitrine.","Abaisse lentement les haltères sur les côtés de ta poitrine, en gardant tes coudes à un angle de 90 degrés.","Marque une pause, puis repousse les haltères vers le haut jusqu'à la position de départ, en tendant complètement tes bras."]},{"id":"dc_incline_halteres","name":"Développé incliné haltères","cat":"push","modes":"g","muscles":"Haut des pectoraux","type":"reps","val":[8,12,15],"tip":"Banc à 30° : au-delà, ce sont les épaules qui travaillent.","img":["img/Incline_Dumbbell_Bench_With_Palms_Facing_In/0.jpg","img/Incline_Dumbbell_Bench_With_Palms_Facing_In/1.jpg"],"src":"Incline_Dumbbell_Bench_With_Palms_Facing_In","gv":"gv/0314.webp","steps":["Installe un banc incliné à un angle de 45 degrés.","Assieds-toi sur le banc, les pieds à plat sur le sol et le dos pressé fermement contre le banc.","Tiens un haltère dans chaque main, les paumes tournées vers l'avant, et lève-les à hauteur des épaules.","Abaisse lentement les haltères vers les côtés de ta poitrine, en gardant tes coudes à un angle de 90 degrés.","Repousse les haltères vers le haut jusqu'à la position de départ en tendant complètement tes bras."]},{"id":"ecartes_halteres","name":"Écartés haltères","cat":"push","modes":"g","muscles":"Pectoraux","type":"reps","val":[10,14,18],"tip":"Coudes légèrement fléchis et figés : c'est un arc de cercle.","img":["img/Dumbbell_Flyes/0.jpg","img/Dumbbell_Flyes/1.jpg"],"src":"Dumbbell_Flyes","gv":"gv/0308.webp","steps":["Allonge-toi à plat sur un banc avec un haltère dans chaque main, les paumes se faisant face.","Étends les bras droit au-dessus de la poitrine, avec une légère flexion dans les coudes.","En gardant une légère flexion des coudes, abaisse les bras sur les côtés en un large arc jusqu'à ressentir un étirement dans la poitrine.","Marque une pause, puis inverse le mouvement et ramène les haltères vers le haut jusqu'à la position de départ."]},{"id":"developpe_epaules","name":"Développé épaules","cat":"push","modes":"g","muscles":"Épaules","type":"reps","val":[8,12,15],"tip":"Ne cambre pas : les côtes restent basses, le ventre serré.","img":["img/Dumbbell_Shoulder_Press/0.jpg","img/Dumbbell_Shoulder_Press/1.jpg"],"src":"Dumbbell_Shoulder_Press","gv":"gv/0405.webp","steps":["Assieds-toi sur un banc avec un haltère dans chaque main, posés sur tes cuisses.","Lève les haltères à hauteur des épaules, paumes tournées vers l'avant.","Pousse les haltères vers le haut jusqu'à ce que tes bras soient complètement tendus au-dessus de ta tête.","Marque une pause en haut, puis abaisse lentement les haltères à hauteur des épaules."]},{"id":"elevations_laterales","name":"Élévations latérales","cat":"push","modes":"g","muscles":"Deltoïdes latéraux","type":"reps","val":[10,15,20],"tip":"Monte jusqu'à l'horizontale, pas plus haut. Mène par le coude.","img":["img/Side_Lateral_Raise/0.jpg","img/Side_Lateral_Raise/1.jpg"],"src":"Side_Lateral_Raise","gv":"gv/0334.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et tiens un haltère dans chaque main, paumes tournées vers ton corps.","Garde le dos droit et gaine ta sangle abdominale.","Lève tes bras sur les côtés jusqu'à ce qu'ils soient parallèles au sol, en gardant une légère flexion dans tes coudes.","Marque une pause en haut, puis abaisse lentement tes bras pour revenir à la position de départ."]},{"id":"rowing_halteres","name":"Rowing haltères","cat":"pull","modes":"g","muscles":"Dos · Biceps","type":"reps","val":[8,12,16],"tip":"Dos plat, tire les coudes vers les hanches.","img":["img/Bent_Over_Two-Dumbbell_Row/0.jpg","img/Bent_Over_Two-Dumbbell_Row/1.jpg"],"src":"Bent_Over_Two-Dumbbell_Row","gv":"gv/0293.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules, les genoux légèrement fléchis, et tiens un haltère dans chaque main, paumes tournées vers ton corps.","Penche-toi vers l'avant au niveau des hanches en gardant ton dos droit et ta sangle abdominale gainée.","Laisse tes bras pendre droit vers le bas en direction du sol, les coudes légèrement fléchis.","Tire les haltères vers ta poitrine en contractant tes omoplates l'une vers l'autre.","Marque une pause en haut, puis abaisse lentement les haltères pour revenir à la position de départ."]},{"id":"shrugs","name":"Shrugs","cat":"pull","modes":"g","muscles":"Trapèzes","type":"reps","val":[12,16,22],"tip":"Monte les épaules vers les oreilles, sans rouler.","img":["img/Dumbbell_Shrug/0.jpg","img/Dumbbell_Shrug/1.jpg"],"src":"Dumbbell_Shrug","gv":"gv/0406.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et tiens un haltère dans chaque main, paumes tournées vers ton corps.","Garde tes bras tendus et laisse les haltères pendre le long de tes flancs.","Lève tes épaules aussi haut que possible, comme si tu essayais de toucher tes oreilles avec tes épaules.","Maintiens la contraction une seconde, puis abaisse lentement tes épaules jusqu'à la position de départ."]},{"id":"curl_incline","name":"Curl incliné","cat":"pull","modes":"g","muscles":"Biceps","type":"reps","val":[8,12,16],"tip":"Bras derrière le buste : l'étirement maximal du biceps.","img":["img/Incline_Dumbbell_Curl/0.jpg","img/Incline_Dumbbell_Curl/1.jpg"],"src":"Incline_Dumbbell_Curl","gv":"gv/0318.webp","steps":["Règle un banc incliné à un angle de 45 degrés et assieds-toi dessus avec un haltère dans chaque main, paumes tournées vers l'avant.","Pose le haut de tes bras sur le banc incliné et laisse tes coudes pendre vers le bas, en étendant complètement tes bras.","En gardant le haut des bras immobile, expire et fléchis les poids en contractant tes biceps.","Continue à lever les haltères jusqu'à ce que tes biceps soient complètement contractés et que les haltères soient à hauteur d'épaule.","Maintiens la position contractée pendant une brève pause en contractant tes biceps.","Inspire et commence lentement à abaisser les haltères jusqu'à la position de départ."]},{"id":"extension_triceps","name":"Extension triceps nuque","cat":"push","modes":"g","muscles":"Triceps","type":"reps","val":[10,14,18],"tip":"Le coude reste haut et immobile près de l'oreille.","img":["img/Dumbbell_One-Arm_Triceps_Extension/0.jpg","img/Dumbbell_One-Arm_Triceps_Extension/1.jpg"],"src":"Dumbbell_One-Arm_Triceps_Extension","gv":"gv/0423.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules, en tenant un haltère d'une main.","Lève l'haltère au-dessus de ta tête en tendant complètement ton bras.","Garde le haut du bras près de la tête et perpendiculaire au sol.","Abaisse lentement l'haltère derrière ta tête, en fléchissant le coude.","Marque une pause, puis ramène l'haltère à la position de départ."]},{"id":"squat_halteres","name":"Squat haltères","cat":"legs","modes":"g","muscles":"Quadriceps · Fessiers","type":"reps","val":[10,15,20],"tip":"Haltères le long du corps, buste droit.","img":["img/Dumbbell_Squat/0.jpg","img/Dumbbell_Squat/1.jpg"],"src":"Dumbbell_Squat","gv":"gv/0413.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules, en tenant un haltère dans chaque main le long du corps.","En gardant la poitrine relevée et la sangle abdominale gainée, abaisse ton corps en fléchissant les genoux et les hanches, comme si tu t'asseyais sur une chaise.","Continue à descendre jusqu'à ce que tes cuisses soient parallèles au sol, ou aussi bas que tu peux confortablement aller.","Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."]},{"id":"fentes_halteres","name":"Fentes haltères","cat":"legs","modes":"g","muscles":"Quadriceps · Fessiers","type":"reps","val":[8,12,18],"tip":"Grand pas, descends à la verticale et non vers l'avant.","img":["img/Dumbbell_Lunges/0.jpg","img/Dumbbell_Lunges/1.jpg"],"src":"Dumbbell_Lunges","gv":"gv/0336.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules, en tenant un haltère dans chaque main.","Fais un pas en avant avec le pied droit, en abaissant ton corps en position de fente.","Garde le dos droit et la poitrine relevée pendant que tu abaisses ton corps.","Pousse à travers ton talon droit pour revenir à la position de départ.","Alterne les jambes pour le nombre de répétitions souhaité."]},{"id":"goblet_squat","name":"Goblet squat","cat":"legs","modes":"g","muscles":"Quadriceps · Fessiers","type":"reps","val":[10,15,20],"tip":"Poids contre la poitrine : le buste reste naturellement droit.","img":["img/Goblet_Squat/0.jpg","img/Goblet_Squat/1.jpg"],"src":"Goblet_Squat","gv":"gv/1760.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules, en tenant un haltère verticalement contre ta poitrine à deux mains.","En gardant la poitrine relevée et la sangle abdominale gainée, abaisse ton corps en position de squat en poussant tes hanches vers l'arrière et en fléchissant tes genoux.","Continue à descendre jusqu'à ce que tes cuisses soient parallèles au sol, ou aussi bas que tu peux confortablement aller.","Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."]},{"id":"souleve_terre_roumain","name":"Soulevé de terre roumain","cat":"legs","modes":"g","muscles":"Ischios · Fessiers","type":"reps","val":[8,12,15],"tip":"Le mouvement vient des hanches, pas du dos. Jambes semi-tendues.","img":["img/Romanian_Deadlift/0.jpg","img/Romanian_Deadlift/1.jpg"],"src":"Romanian_Deadlift","gv":"gv/0085.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et les orteils pointés vers l'avant.","Tiens la barre en prise pronation, les mains un peu plus écartées que la largeur des épaules.","Fléchis les hanches en gardant ton dos droit et tes genoux légèrement fléchis.","Abaisse la barre vers le sol, en la gardant près de ton corps.","Sens l'étirement dans tes ischio-jambiers en abaissant la barre.","Une fois que tu ressens un étirement dans tes ischio-jambiers, pousse tes hanches vers l'avant et redresse-toi."]},{"id":"kb_swing","name":"Kettlebell swing","cat":"legs","modes":"g","muscles":"Chaîne postérieure · Cardio","type":"reps","val":[12,20,30],"tip":"C'est une poussée de hanches, pas un soulevé de bras.","img":["img/One-Arm_Kettlebell_Swings/0.jpg","img/One-Arm_Kettlebell_Swings/1.jpg"],"src":"One-Arm_Kettlebell_Swings","gv":"gv/0549.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules, les orteils légèrement tournés vers l'extérieur.","Tiens le kettlebell des deux mains devant ton corps, les bras étendus.","Fléchis légèrement les genoux et bascule au niveau des hanches en poussant tes fesses vers l'arrière.","Balance le kettlebell vers l'arrière entre tes jambes, en gardant les bras tendus et le dos plat.","Pousse tes hanches vers l'avant et balance le kettlebell jusqu'à hauteur d'épaule, en utilisant l'élan généré par tes hanches.","Laisse le kettlebell revenir en balancier entre tes jambes et répète le mouvement pour le nombre de répétitions souhaité."]},{"id":"kb_thruster","name":"Kettlebell thruster","cat":"push","modes":"g","muscles":"Full body","type":"reps","val":[8,12,18],"tip":"Squat et développé en un seul mouvement fluide.","img":["img/Kettlebell_Thruster/0.jpg","img/Kettlebell_Thruster/1.jpg"],"src":"Kettlebell_Thruster","gv":"gv/0550.webp","steps":["Commence debout, les pieds écartés à la largeur des épaules, en tenant un kettlebell devant ta poitrine à deux mains, les paumes tournées l'une vers l'autre.","Descends en position de squat en fléchissant tes genoux et en poussant tes hanches vers l'arrière, en gardant ta poitrine relevée et ton dos droit.","Une fois au bas du squat, pousse explosivement sur tes talons pour te relever tout en poussant simultanément le kettlebell au-dessus de ta tête.","Verrouille tes bras en haut du mouvement, en étendant complètement tes coudes.","Abaisse le kettlebell jusqu'à la position de départ en inversant le mouvement, en fléchissant tes coudes et en ramenant le poids à ta poitrine."]},{"id":"renegade_row","name":"Renegade row","cat":"pull","modes":"g","muscles":"Dos · Gainage","type":"reps","val":[6,12,18],"tip":"Pieds très écartés pour empêcher le bassin de tourner.","img":["img/Alternating_Renegade_Row/0.jpg","img/Alternating_Renegade_Row/1.jpg"],"src":"Alternating_Renegade_Row","gv":"gv/0521.webp","steps":["Commence en position de planche haute, les mains agrippant les kettlebells et les pieds écartés à la largeur des hanches.","Gaine ta sangle abdominale et garde ton corps en ligne droite de la tête aux talons.","Tire un kettlebell vers ta poitrine, en gardant ton coude près de ton corps.","Abaisse le kettlebell jusqu'à la position de départ et répète avec l'autre bras.","Continue à alterner les bras pour le nombre de répétitions souhaité."]},{"id":"turkish_get_up","name":"Turkish get-up","cat":"core","modes":"g","muscles":"Full body · Stabilité","type":"reps","val":[2,4,6],"tip":"Lent et méthodique. Le regard ne quitte jamais la kettlebell.","img":["img/Kettlebell_Turkish_Get-Up_Squat_style/0.jpg","img/Kettlebell_Turkish_Get-Up_Squat_style/1.jpg"],"src":"Kettlebell_Turkish_Get-Up_Squat_style","gv":"gv/0551.webp","steps":["Commence allongé sur le dos, les jambes tendues et le kettlebell tenu dans ta main droite, le bras complètement tendu au-dessus de ton épaule.","Fléchis ton genou droit et pose ton pied droit à plat sur le sol en gardant ta jambe gauche tendue.","En poussant sur ton pied droit, soulève tes hanches du sol, en venant dans une position de pont.","Fais glisser ta jambe gauche sous ton corps, en fléchissant le genou gauche et en posant le pied gauche à plat sur le sol.","Fais pivoter ton torse vers la gauche, en amenant ta main gauche au sol pour te soutenir.","En poussant sur ton pied droit et ta main gauche, soulève ton torse du sol, en venant dans une position agenouillée."]},{"id":"front_squat_kb","name":"Front squat kettlebells","cat":"legs","modes":"g","muscles":"Quadriceps","type":"reps","val":[8,12,16],"tip":"Coudes hauts, poids en position rack sur les épaules.","img":["img/Front_Squats_With_Two_Kettlebells/0.jpg","img/Front_Squats_With_Two_Kettlebells/1.jpg"],"src":"Front_Squats_With_Two_Kettlebells","gv":"gv/0533.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules, les orteils légèrement tournés vers l'extérieur.","Tiens le kettlebell des deux mains devant ta poitrine, près de ton corps.","Gaine ta sangle abdominale et garde ta poitrine relevée pendant que tu abaisses tes hanches vers le bas et l'arrière, comme si tu t'asseyais sur une chaise.","Descends jusqu'à ce que tes cuisses soient parallèles au sol, ou aussi bas que tu peux confortablement aller.","Pousse sur tes talons pour te relever, en contractant tes fessiers en haut."]},{"id":"squat_barre","name":"Squat barre","cat":"legs","modes":"g","muscles":"Quadriceps · Fessiers","type":"reps","val":[6,10,15],"tip":"Brace le tronc avant de descendre, genoux vers l'extérieur.","img":["img/Barbell_Squat/0.jpg","img/Barbell_Squat/1.jpg"],"src":"Barbell_Squat","gv":"gv/0043.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules, les orteils légèrement tournés vers l'extérieur.","Tiens la barre en travers du haut de ton dos, en la faisant reposer sur tes trapèzes ou tes deltoïdes postérieurs.","Gaine ta sangle abdominale et garde ta poitrine relevée pendant que tu commences à abaisser ton corps.","Fléchis les genoux et les hanches en poussant tes hanches vers l'arrière et vers le bas comme si tu t'asseyais sur une chaise.","Descends jusqu'à ce que tes cuisses soient parallèles au sol ou légèrement en dessous.","Garde les genoux alignés avec les orteils et le poids dans les talons."]},{"id":"developpe_couche","name":"Développé couché","cat":"push","modes":"g","muscles":"Pectoraux · Triceps","type":"reps","val":[6,10,12],"tip":"Omoplates rétractées, pieds ancrés au sol, barre au bas des pecs.","img":["img/Barbell_Bench_Press_-_Medium_Grip/0.jpg","img/Barbell_Bench_Press_-_Medium_Grip/1.jpg"],"src":"Barbell_Bench_Press_-_Medium_Grip","gv":"gv/0025.webp","steps":["Allonge-toi à plat sur un banc, les pieds à plat au sol et le dos plaqué contre le banc.","Saisis la barre avec une prise en pronation un peu plus large que la largeur des épaules.","Soulève la barre du rack et maintiens-la directement au-dessus de ta poitrine, les bras complètement tendus.","Abaisse lentement la barre vers ta poitrine, en gardant tes coudes serrés.","Marque une pause lorsque la barre touche ta poitrine.","Repousse la barre vers le haut jusqu'à la position de départ en étendant tes bras."]},{"id":"souleve_de_terre","name":"Soulevé de terre","cat":"pull","modes":"g","muscles":"Chaîne postérieure","type":"reps","val":[5,8,12],"tip":"Barre au-dessus du milieu du pied, dos neutre, pousse le sol.","img":["img/Barbell_Deadlift/0.jpg","img/Barbell_Deadlift/1.jpg"],"src":"Barbell_Deadlift","gv":"gv/0032.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et la barre au sol devant toi.","Fléchis les genoux et bascule au niveau des hanches pour abaisser ton torse et saisir la barre en prise pronation, les mains légèrement plus écartées que la largeur des épaules.","Garde le dos droit et la poitrine relevée pendant que tu pousses sur tes talons pour soulever la barre du sol, en étendant tes hanches et tes genoux.","En te redressant, contracte tes fessiers et garde ta sangle abdominale gainée.","Abaisse la barre jusqu'au sol en fléchissant les hanches et les genoux, en gardant ton dos droit."]},{"id":"rowing_barre","name":"Rowing barre","cat":"pull","modes":"g","muscles":"Dos","type":"reps","val":[8,12,15],"tip":"Buste à 45°, tire vers le nombril.","img":["img/Bent_Over_Barbell_Row/0.jpg","img/Bent_Over_Barbell_Row/1.jpg"],"src":"Bent_Over_Barbell_Row","gv":"gv/0027.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et les genoux légèrement fléchis.","Penche-toi vers l'avant au niveau des hanches en gardant ton dos droit et ta poitrine haute.","Saisis la barre avec une prise en pronation, les mains un peu plus larges que la largeur des épaules.","Tire la barre vers le bas de ta poitrine en rétractant tes omoplates et en contractant les muscles de ton dos.","Marque une pause en haut, puis abaisse lentement la barre pour revenir à la position de départ."]},{"id":"developpe_militaire","name":"Développé militaire","cat":"push","modes":"g","muscles":"Épaules","type":"reps","val":[6,10,14],"tip":"Fessiers et abdos serrés : pas de cambrure compensatoire.","img":["img/Standing_Military_Press/0.jpg","img/Standing_Military_Press/1.jpg"],"src":"Standing_Military_Press","gv":"gv/1457.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et tiens la barre en prise pronation, légèrement plus large que la largeur des épaules.","Soulève la barre à hauteur des épaules, en gardant tes coudes légèrement devant la barre.","Développe la barre au-dessus de ta tête, en tendant complètement tes bras.","Abaisse la barre à hauteur des épaules et répète pour le nombre de répétitions souhaité."]},{"id":"curl_barre","name":"Curl barre","cat":"pull","modes":"g","muscles":"Biceps","type":"reps","val":[8,12,16],"tip":"Coudes collés au corps, pas de balancier du buste.","img":["img/Barbell_Curl/0.jpg","img/Barbell_Curl/1.jpg"],"src":"Barbell_Curl","gv":"gv/0031.webp","steps":["Tiens-toi bien droit, les pieds écartés à la largeur des épaules, et tiens une barre en prise supination, les paumes tournées vers l'avant.","Garde tes coudes près de ton torse et expire pendant que tu enroules les poids en contractant tes biceps.","Continue à lever la barre jusqu'à ce que tes biceps soient complètement contractés et que la barre soit à hauteur d'épaule.","Maintiens la position contractée pendant une brève pause en contractant tes biceps.","Inspire pendant que tu commences lentement à abaisser la barre jusqu'à la position de départ."]},{"id":"hip_thrust_barre","name":"Hip thrust barre","cat":"legs","modes":"g","muscles":"Fessiers","type":"reps","val":[10,15,20],"tip":"Menton rentré, pause d'une seconde en extension complète.","img":["img/Barbell_Hip_Thrust/0.jpg","img/Barbell_Hip_Thrust/1.jpg"],"src":"Barbell_Hip_Thrust","gv":"gv/1409.webp","steps":["Commence allongé sur le dos sur le sol, les genoux fléchis et les pieds à plat sur le sol.","Place une barre sur tes hanches, en la tenant fermement des deux mains.","Contracte tes fessiers et tes muscles abdominaux, puis soulève tes hanches du sol jusqu'à ce que ton corps forme une ligne droite de tes genoux à tes épaules.","Marque une pause en haut, en contractant tes fessiers.","Abaisse lentement tes hanches vers la position de départ."]},{"id":"good_morning","name":"Good morning","cat":"legs","modes":"g","muscles":"Ischios · Lombaires","type":"reps","val":[8,12,16],"tip":"Charge légère et mouvement de charnière de hanche.","img":["img/Good_Morning/0.jpg","img/Good_Morning/1.jpg"],"src":"Good_Morning","gv":"gv/0044.webp","steps":["Commence debout, les pieds écartés à la largeur des épaules et la barre posée sur le haut du dos.","En gardant le dos droit et ta sangle abdominale gainée, bascule vers l'avant au niveau des hanches, en poussant tes fessiers vers l'arrière comme si tu essayais de toucher le mur derrière toi avec tes fessiers.","Abaisse ton torse jusqu'à ce qu'il soit parallèle au sol, en ressentant un étirement dans tes ischio-jambiers.","Marque une pause, puis reviens à la position de départ en contractant tes fessiers et en poussant tes hanches vers l'avant."]},{"id":"front_squat","name":"Front squat","cat":"legs","modes":"g","muscles":"Quadriceps","type":"reps","val":[5,8,12],"tip":"Coudes très hauts : si un coude tombe, la barre suit.","img":["img/Front_Barbell_Squat/0.jpg","img/Front_Barbell_Squat/1.jpg"],"src":"Front_Barbell_Squat","gv":"gv/0042.webp","steps":["Commence debout, les pieds écartés à la largeur des épaules, les orteils légèrement tournés vers l'extérieur.","Tiens la barre devant tes épaules, en la faisant reposer sur ta clavicule et tes épaules.","Gaine ta sangle abdominale et garde ta poitrine relevée pendant que tu abaisses ton corps en position de squat, en poussant tes hanches vers l'arrière et en pliant tes genoux.","Descends jusqu'à ce que tes cuisses soient parallèles au sol, ou aussi bas que tu peux confortablement aller.","Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."]},{"id":"dc_serre","name":"Développé couché serré","cat":"push","modes":"g","muscles":"Triceps","type":"reps","val":[8,12,15],"tip":"Mains à largeur d'épaules, coudes près du corps.","img":["img/Close-Grip_Barbell_Bench_Press/0.jpg","img/Close-Grip_Barbell_Bench_Press/1.jpg"],"src":"Close-Grip_Barbell_Bench_Press","gv":"gv/0030.webp","steps":["Allonge-toi à plat sur un banc, les pieds à plat au sol et le dos plaqué contre le banc.","Saisis la barre avec une prise serrée, un peu plus étroite que la largeur des épaules.","Sors la barre du support et abaisse-la lentement vers ta poitrine, en gardant les coudes près du corps.","Marque une pause lorsque la barre touche ta poitrine.","Repousse la barre vers le haut jusqu'à la position de départ en tendant complètement tes bras."]},{"id":"band_pull_apart","name":"Band pull apart","cat":"pull","modes":"g","muscles":"Arrière d'épaules","type":"reps","val":[15,20,30],"tip":"Le meilleur antidote aux épaules enroulées par le bureau.","img":["img/Band_Pull_Apart/0.jpg","img/Band_Pull_Apart/1.jpg"],"src":"Band_Pull_Apart","gv":"gv/0993.webp","steps":["Fixe l'élastique à un objet fixe à hauteur de la poitrine.","Tiens-toi debout, les pieds écartés à la largeur des épaules et tiens l'élastique à deux mains devant toi.","Garde tes bras tendus et lève-les sur les côtés jusqu'à ce qu'ils soient parallèles au sol.","Contracte tes omoplates l'une vers l'autre en haut du mouvement.","Abaisse lentement tes bras vers la position de départ."]},{"id":"elevations_elastique","name":"Élévations élastique","cat":"push","modes":"g","muscles":"Deltoïdes","type":"reps","val":[12,18,25],"tip":"Tension constante : l'élastique durcit en fin de mouvement.","img":["img/Lateral_Raise_-_With_Bands/0.jpg","img/Lateral_Raise_-_With_Bands/1.jpg"],"src":"Lateral_Raise_-_With_Bands"},{"id":"good_morning_elastique","name":"Good morning élastique","cat":"legs","modes":"g","muscles":"Ischios","type":"reps","val":[12,18,25],"tip":"Charnière de hanche, dos plat du début à la fin.","img":["img/Band_Good_Morning/0.jpg","img/Band_Good_Morning/1.jpg"],"src":"Band_Good_Morning","gv":"gv/1009.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules et place l'élastique autour de tes chevilles.","Tiens l'élastique des deux mains devant tes cuisses, les paumes tournées vers ton corps.","En gardant le dos droit et ta sangle abdominale gainée, bascule au niveau des hanches et abaisse lentement le haut de ton corps vers le sol.","En descendant, pousse tes hanches vers l'arrière et laisse tes genoux fléchir légèrement.","Abaisse l'élastique vers le sol, en ressentant un étirement dans tes ischio-jambiers.","Marque une pause en bas, puis contracte tes fessiers et tes ischio-jambiers pour relever le haut de ton corps jusqu'à la position de départ."]},{"id":"skull_crusher_elastique","name":"Skull crusher élastique","cat":"push","modes":"g","muscles":"Triceps","type":"reps","val":[12,18,25],"tip":"Seuls les avant-bras bougent, les coudes restent figés.","img":["img/Band_Skull_Crusher/0.jpg","img/Band_Skull_Crusher/1.jpg"],"src":"Band_Skull_Crusher"},{"id":"adductions_elastique","name":"Adductions élastique","cat":"legs","modes":"g","muscles":"Adducteurs","type":"reps","val":[12,18,26],"tip":"Contrôle le retour, c'est là que le muscle travaille le plus.","img":["img/Band_Hip_Adductions/0.jpg","img/Band_Hip_Adductions/1.jpg"],"src":"Band_Hip_Adductions"},{"id":"leg_curl_elastique","name":"Leg curl élastique","cat":"legs","modes":"g","muscles":"Ischios","type":"reps","val":[12,18,25],"tip":"Amène le talon vers la fesse sans bouger la cuisse.","img":["img/Seated_Band_Hamstring_Curl/0.jpg","img/Seated_Band_Hamstring_Curl/1.jpg"],"src":"Seated_Band_Hamstring_Curl"},{"id":"face_pull","name":"Face pull","cat":"pull","modes":"g","muscles":"Arrière d'épaules · Trapèzes","type":"reps","val":[12,18,25],"tip":"Tire vers le front en ouvrant les mains vers l'extérieur.","img":["img/Face_Pull/0.jpg","img/Face_Pull/1.jpg"],"src":"Face_Pull"},{"id":"mob_pecs","name":"Ouverture de poitrine","cat":"mob","modes":"hsg","muscles":"Pectoraux · Épaules","type":"time","val":[25,30,35],"tip":"Grands cercles de bras, de plus en plus amples.","img":["img/Dynamic_Chest_Stretch/0.jpg","img/Dynamic_Chest_Stretch/1.jpg"],"src":"Dynamic_Chest_Stretch","gv":"gv/1167.webp","steps":["Tiens-toi bien droit, les pieds écartés à la largeur des épaules.","Étends les bras droit sur les côtés, parallèles au sol.","Ramène lentement tes bras vers l'avant, en les croisant devant ton corps.","Sens l'étirement dans les muscles de ta poitrine.","Maintiens l'étirement pendant 10 à 30 secondes.","Reviens à la position de départ et répète le nombre de répétitions souhaité."]},{"id":"mob_dos","name":"Mobilité du dos","cat":"mob","modes":"hsg","muscles":"Dos · Épaules","type":"time","val":[25,30,35],"tip":"Enroule et déroule la colonne vertèbre par vertèbre.","img":["img/Dynamic_Back_Stretch/0.jpg","img/Dynamic_Back_Stretch/1.jpg"],"src":"Dynamic_Back_Stretch","gv":"gv/1363.webp","steps":["Assieds-toi au sol, les jambes tendues devant toi.","Place tes mains au sol derrière toi, les doigts pointés vers ton corps.","Gaine ta sangle abdominale et penche-toi lentement en arrière, en gardant le dos droit.","Continue à te pencher vers l'arrière jusqu'à ce que tu sentes un étirement dans ta colonne vertébrale.","Maintiens l'étirement pendant quelques secondes, puis reviens lentement à la position de départ."]},{"id":"mob_chat","name":"Chat-vache","cat":"mob","modes":"hsg","muscles":"Colonne vertébrale","type":"time","val":[25,30,40],"tip":"Synchronise : inspire en creusant, expire en arrondissant.","img":["img/Cat_Stretch/0.jpg","img/Cat_Stretch/1.jpg"],"src":"Cat_Stretch"},{"id":"mob_hanches","name":"Iron cross","cat":"mob","modes":"hsg","muscles":"Hanches · Lombaires","type":"time","val":[25,30,40],"tip":"Allongé, bascule les jambes d'un côté à l'autre en contrôle.","img":["img/Iron_Crosses_stretch/0.jpg","img/Iron_Crosses_stretch/1.jpg"],"src":"Iron_Crosses_stretch","gv":"gv/1419.webp","steps":["Allonge-toi sur le dos, les bras tendus sur les côtés.","Lève tes jambes vers le plafond en les gardant tendues.","Abaisse lentement tes jambes d'un côté, en cherchant à toucher le sol avec tes pieds.","Maintiens l'étirement pendant quelques secondes, puis ramène tes jambes à la position de départ.","Continue à alterner les côtés pour le nombre de répétitions souhaité."]},{"id":"mob_adducteurs","name":"Ouverture des hanches","cat":"mob","modes":"hsg","muscles":"Adducteurs · Dos","type":"time","val":[25,30,40],"tip":"Respire profondément, relâche à chaque expiration.","img":["img/Groin_and_Back_Stretch/0.jpg","img/Groin_and_Back_Stretch/1.jpg"],"src":"Groin_and_Back_Stretch","gv":"gv/1494.webp","steps":["Assieds-toi au sol, les jambes tendues devant toi.","Fléchis tes genoux et joins les plantes de tes pieds en laissant tes genoux tomber sur les côtés.","Tiens tes chevilles ou tes pieds avec tes mains.","Assieds-toi bien droit et allonge ta colonne vertébrale.","Appuie doucement tes genoux vers le sol, en sentant un étirement dans l'intérieur de tes cuisses.","Maintiens cette position pendant quelques respirations."]},{"id":"etir_quadriceps","name":"Étirement quadriceps","cat":"mob","modes":"hsg","muscles":"Quadriceps","type":"time","val":[25,30,40],"tip":"Bassin en rétroversion pour sentir vraiment l'étirement.","img":["img/All_Fours_Quad_Stretch/0.jpg","img/All_Fours_Quad_Stretch/1.jpg"],"src":"All_Fours_Quad_Stretch","gv":"gv/1512.webp","steps":["Commence à quatre pattes, les mains directement sous les épaules et les genoux directement sous les hanches.","Étends une jambe droit vers l'arrière, en gardant ton genou fléchi et ton pied en flexion.","Abaisse lentement tes hanches vers le sol, en ressentant un étirement dans tes quadriceps.","Maintiens cette position pendant 20 à 30 secondes.","Change de jambe et répète l'étirement de l'autre côté."]},{"id":"etir_ischios","name":"Étirement ischios","cat":"mob","modes":"hsg","muscles":"Ischios","type":"time","val":[25,30,40],"tip":"Dos plat : penche depuis les hanches, pas depuis le dos.","img":["img/Hamstring_Stretch/0.jpg","img/Hamstring_Stretch/1.jpg"],"src":"Hamstring_Stretch","gv":"gv/1511.webp","steps":["Tiens-toi debout, les pieds écartés à la largeur des épaules.","Avance le pied droit et transfère ton poids sur la jambe droite.","En gardant le dos droit, penche-toi lentement vers l'avant au niveau des hanches, en tendant les deux mains vers ton pied droit.","Maintiens l'étirement pendant 20 à 30 secondes, puis reviens à la position de départ."]},{"id":"etir_enfant","name":"Posture de l'enfant","cat":"mob","modes":"hsg","muscles":"Dos · Épaules","type":"time","val":[30,40,50],"tip":"Respire dans le bas du dos, laisse tout retomber.","img":["img/Childs_Pose/0.jpg","img/Childs_Pose/1.jpg"],"src":"Childs_Pose","gv":"gv/1346.webp","steps":["Mets-toi à genoux au sol, les genoux écartés à la largeur des hanches et les orteils pointés vers l'arrière.","Étends tes bras au-dessus de la tête et entrelace tes doigts.","En gardant le dos droit, penche-toi lentement vers le côté droit, en ressentant un étirement dans ton grand dorsal gauche.","Maintiens l'étirement pendant 20 à 30 secondes, puis reviens à la position de départ.","Continue à alterner les côtés pour le nombre de répétitions souhaité."]},{"id":"etir_mollets","name":"Étirement mollets","cat":"mob","modes":"hsg","muscles":"Mollets","type":"time","val":[25,30,40],"tip":"Talon bien ancré au sol, jambe arrière tendue.","img":["img/Calf_Stretch_Hands_Against_Wall/0.jpg","img/Calf_Stretch_Hands_Against_Wall/1.jpg"],"src":"Calf_Stretch_Hands_Against_Wall","gv":"gv/1377.webp","steps":["Tiens-toi face à un mur, les pieds écartés à la largeur des hanches.","Place tes mains contre le mur à hauteur des épaules.","Recule le pied droit, en gardant le talon au sol et la jambe tendue.","Fléchis ton genou gauche et penche-toi vers l'avant en gardant ta jambe arrière tendue et ton talon au sol.","Maintiens l'étirement pendant 20 à 30 secondes.","Change de jambe et répète l'étirement."]},{"id":"etir_pecs","name":"Étirement pectoraux","cat":"mob","modes":"hsg","muscles":"Pectoraux","type":"time","val":[25,30,40],"tip":"Avant-bras contre un montant de porte, tourne le buste.","img":["img/Chest_And_Front_Of_Shoulder_Stretch/0.jpg","img/Chest_And_Front_Of_Shoulder_Stretch/1.jpg"],"src":"Chest_And_Front_Of_Shoulder_Stretch","gv":"gv/1271.webp","steps":["Tiens-toi bien droit, les pieds écartés à la largeur des épaules.","Étends les bras droit devant toi à hauteur d'épaules.","Croise tes bras devant ton corps, le bras droit par-dessus le bras gauche.","Entrelace tes doigts et presse tes paumes l'une contre l'autre.","Resserre doucement tes omoplates et pousse tes mains vers l'avant, en sentant un étirement dans ta poitrine et à l'avant de tes épaules.","Maintiens l'étirement pendant 20 à 30 secondes, puis relâche."]},{"id":"etir_dos","name":"Étirement du dos","cat":"mob","modes":"hsg","muscles":"Dos","type":"time","val":[25,30,40],"tip":"Pousse les mains loin devant en arrondissant le haut du dos.","img":["img/Middle_Back_Stretch/0.jpg","img/Middle_Back_Stretch/1.jpg"],"src":"Middle_Back_Stretch","gv":"gv/1365.webp","steps":["Tiens-toi bien droit, les pieds écartés à la largeur des épaules.","Étends les bras droit devant toi, parallèles au sol.","Entrelace tes doigts et tourne tes paumes vers l'extérieur, à l'opposé de ton corps.","Soulève lentement tes bras au-dessus de ta tête, en les gardant tendus et parallèles l'un à l'autre.","En levant tes bras, contracte tes omoplates l'une vers l'autre.","Maintiens l'étirement pendant 15 à 30 secondes, puis relâche et répète."]},{"id":"etir_nuque","name":"Étirement nuque","cat":"mob","modes":"hsg","muscles":"Nuque · Trapèzes","type":"time","val":[20,25,30],"tip":"Sans forcer : le poids de la tête suffit.","img":["img/Chin_To_Chest_Stretch/0.jpg","img/Chin_To_Chest_Stretch/1.jpg"],"src":"Chin_To_Chest_Stretch","gv":"gv/1403.webp","steps":["Tiens-toi debout ou assis bien droit, les épaules détendues.","Incline la tête d'un côté, en amenant ton oreille vers ton épaule.","Maintiens l'étirement pendant 15 à 30 secondes.","Effectue 2 à 4 séries de chaque côté."]}];
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════
+   FORGE — moteur
+   Données exercices : free-exercise-db (Unlicense / domaine public)
+   ═══════════════════════════════════════════════════════════ */
+const EX = {}; EXERCISES.forEach(e => EX[e.id] = e);
+const byCat = c => EXERCISES.filter(e => e.cat === c);
+const pool = (cat, mode) => EXERCISES.filter(e => e.cat === cat && e.modes.includes(mode));
+/* Le mode matériel contient aussi tout le poids du corps : on privilégie
+   les mouvements chargés quand on compose une séance pour ce terrain. */
+function pickPool(cat, mode){
+  const all = pool(cat, mode);
+  if(mode !== 'g') return all;
+  const loaded = all.filter(e => e.modes === 'g');
+  return loaded.length >= 3 ? loaded : all;
+}
+
+/* Les images sont publiées avec la page (chemins relatifs). Si la page est
+   ouverte comme fichier isolé, sans le dossier img/, on retombe sur le dépôt
+   d'origine. */
+const REMOTE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+function imgFallback(el){
+  if(el.dataset.fb) return;          // une seule tentative
+  el.dataset.fb = '1';
+  el.src = REMOTE + el.getAttribute('src').replace(/^img\//, '');
+}
+window.imgFallback = imgFallback;
+const imgTag = (src, attrs='') => `<img src="${src}" onerror="imgFallback(this)" alt="" loading="lazy" ${attrs}>`;
+function setImg(el, src){ delete el.dataset.fb; el.onerror = () => imgFallback(el); el.src = src; }
+
+const CAT_FR = {push:'Poussée', pull:'Tirage', legs:'Jambes', core:'Gainage', cardio:'Cardio', mob:'Mobilité'};
+const MODE_FR = {h:'Maison', s:'Street workout', g:'Avec matériel'};
+const MODE_NOTE = {
+  h:"Zéro matériel. Juste un sol, parfois une chaise.",
+  s:"Barre de traction, barres parallèles, banc, muret.",
+  g:"Haltères, kettlebell, barre, élastiques."
+};
+
+/* ─────────── PROGRAMMES ─────────── */
+const PROGRAMS = {
+h:[
+ {id:'h-full', cv:'pompes', ic:'🔥', col:'var(--hot)', tag:'Full body', name:'FULL BURN', desc:"Tout le corps en une séance. La référence pour mesurer tes progrès.", variants:[
+   {n:'Les classiques', d:"Les fondamentaux du poids du corps, rien de superflu.", e:['pompes','squats','mountain_climbers','fentes_marchees','burpees','dips_banc','planche','russian_twists']},
+   {n:'Tension lente', d:"Tempo et isométrie plutôt que vitesse : le muscle sous tension.", e:['pompes_diamant','wall_sit','plank_jacks','pont_fessier','sprawls','pompes_inclinees','hollow_hold','dead_bug']},
+   {n:'Athlétique', d:"Déplacements, unilatéral et coordination. Le corps qui bouge.", e:['pompe_planche_lat','squat_bulgare','bear_crawl','fentes_croisees','squat_thrusts','rowing_inverse','shoulder_taps','v_ups']},
+ ]},
+ {id:'h-up', cv:'dips_banc', ic:'💪', col:'var(--cool)', tag:'Haut du corps', name:'UPPER POWER', desc:"Pectoraux, épaules, triceps et dos sous tous les angles.", variants:[
+   {n:'Volume pectoraux', d:"Toutes les variantes de pompes pour saturer la poitrine.", e:['pompes','pompes_declinees','pompes_larges','dips_banc','pompes_serrees','superman','pompes_inclinees','shoulder_taps']},
+   {n:'Force & tirage', d:"Tempo lent, unilatéral et rowing pour équilibrer le dos.", e:['pompes_un_bras','rowing_inverse','pompes_diamant','atr_pompes','dips_banc','extensions_lombaires','pompes_horloge','planche']},
+   {n:'Épaules & puissance', d:"Deltoïdes et explosivité : ATR, claquées, pompes décalées.", e:['pompes_claquees','atr_pompes','pompes_declinees','pompes_prise_inversee','rowing_inverse','superman','pompe_planche_lat','bear_crawl']},
+ ]},
+ {id:'h-leg', cv:'squats', ic:'🦵', col:'var(--grn)', tag:'Bas du corps', name:'LEG DAY', desc:"Quadriceps, fessiers, ischios, mollets. Tu sentiras les escaliers.", variants:[
+   {n:'Bilatéral', d:"Squats et fentes sur deux jambes, plus du volume fessiers.", e:['squats','fentes_marchees','pont_fessier','squat_pulse','elevations_laterales_jambe','jump_squats','nordic_curl','wall_sit']},
+   {n:'Unilatéral', d:"Une jambe à la fois : plus dur, plus complet, meilleur équilibre.", e:['squat_bulgare','step_up','pont_fessier_uni','fentes_croisees','pistol_assiste','kickback_fessier','elevations_laterales_jambe','wall_sit']},
+   {n:'Pliométrique', d:"Sauts, réceptions et isométrie : puissance et endurance.", e:['jump_squats','tuck_jumps','skater_jumps','pistol_assiste','fentes_marchees','squat_pulse','nordic_curl','wall_sit']},
+ ]},
+ {id:'h-core', cv:'planche', ic:'🎯', col:'var(--vio)', tag:'Core', name:'CORE CRUSHER', desc:"Abdos, obliques et gainage profond. Le centre de tout.", variants:[
+   {n:'Gainage & contrôle', d:"Isométrie et anti-mouvement : la base d'un tronc solide.", e:['planche','russian_twists','releves_jambes','dead_bug','planche_laterale','hollow_hold','v_ups','shoulder_taps']},
+   {n:'Dynamique au sol', d:"Flexions complètes et bas des abdos, doux pour les épaules.", e:['sit_ups','flutter_kicks','crunch_inverse','crunch_croise','frog_sit_ups','crunch_obliques','crunchs','superman']},
+   {n:'Core + cardio', d:"Le gainage en mouvement : le cœur monte, la sangle encaisse.", e:['hollow_hold','mountain_climbers','plank_jacks','v_ups','shoulder_taps','russian_twists','bear_crawl','planche']},
+ ]},
+ {id:'h-hiit', cv:'corde_a_sauter', ic:'⚡', col:'var(--amb)', tag:'HIIT', name:'HIIT INFERNO', desc:"Intensité maximale, récupération minimale. Cardio pur.", variants:[
+   {n:'Classic HIIT', d:"Les incontournables du cardio maison.", e:['jumping_jacks','burpees','high_knees','skater_jumps','mountain_climbers','squat_thrusts','sprawls','plank_jacks']},
+   {n:'Footwork', d:"Appuis, vitesse de pieds et boxe : moins d'impact, autant de sueur.", e:['corde_a_sauter','pas_chasses','talons_fesses','shadow_boxing','squat_thrusts','bear_crawl','high_knees','mountain_climbers']},
+   {n:'Inferno', d:"La plus dure : sauts groupés, burpees, aucun répit.", e:['tuck_jumps','burpees','pas_chasses','jump_squats','bear_crawl','high_knees','plank_jacks','sprawls']},
+ ]},
+ {id:'h-exp', cv:'jump_squats', ic:'🚀', col:'var(--hot)', tag:'Explosivité', name:'POWER JUMP', desc:"Pliométrie et puissance : sauts, pompes claquées, vitesse.", variants:[
+   {n:'Puissance brute', d:"Sauts verticaux et pompes explosives, peu de reps mais à fond.", e:['jump_squats','pompes_claquees','tuck_jumps','skater_jumps','burpees','high_knees','bear_crawl','v_ups']},
+   {n:'Multi-directionnel', d:"Puissance latérale et horizontale, pas seulement vers le haut.", e:['skater_jumps','pompes_claquees','pas_chasses','squat_thrusts','step_up','fentes_croisees','hollow_hold','sprawls']},
+ ]},
+],
+s:[
+ {id:'s-pull', cv:'tractions', ic:'🪢', col:'var(--cool)', tag:'Dos · Biceps', name:'TRACTION CITY', desc:"Tout ce qu'une barre fixe peut faire pour ton dos.", variants:[
+   {n:'Volume tractions', d:"Toutes les prises, du scapulaire à la prise large.", e:['tractions_scapulaires','tractions','tractions_supination','tractions_neutres','rowing_inverse','tractions_larges','superman','releves_suspendus']},
+   {n:'Progression assistée', d:"Pour construire tes premières tractions proprement.", e:['tractions_scapulaires','tractions_elastique','rowing_inverse','tractions_supination','tractions_elastique','extensions_lombaires','rowing_inverse','planche']},
+   {n:'Dos lourd', d:"Peu de répétitions, prises difficiles, repos plus longs.", e:['tractions_larges','tractions_rocky','traction_un_bras','tractions','gorilla_chin','rowing_inverse','releves_suspendus','superman']},
+ ]},
+ {id:'s-push', cv:'dips_barres', ic:'🤸', col:'var(--hot)', tag:'Pecs · Triceps', name:'PUSH PARK', desc:"Dips, pompes et ATR : la poussée version extérieur.", variants:[
+   {n:'Dips & pompes', d:"Le duo classique du parc, décliné sur tous les angles.", e:['dips_barres','pompes','dips_pectoraux','pompes_declinees','dips_banc','pompes_serrees','atr_pompes','planche']},
+   {n:'Instable', d:"Anneaux et suspension : les stabilisateurs prennent cher.", e:['pompes_suspendues','dips_anneaux','pompes_un_bras','dips_barres','pompes_claquees','rowing_inverse','shoulder_taps','hollow_hold']},
+   {n:'Épaules', d:"Vertical push : la route vers le handstand push-up.", e:['atr_pompes','pompes_declinees','dips_barres','pompes','tractions_scapulaires','superman','pompes_serrees','planche']},
+ ]},
+ {id:'s-full', cv:'muscle_up', ic:'🏗️', col:'var(--grn)', tag:'Full body', name:'FULL BAR', desc:"Pousser, tirer, sauter : la séance complète au parc.", variants:[
+   {n:'Push / Pull / Legs', d:"Un bloc par schéma moteur, le circuit le plus équilibré.", e:['tractions','dips_barres','squats','rowing_inverse','pompes','jump_squats','releves_suspendus','burpees']},
+   {n:'Grind', d:"Volume élevé, enchaînements serrés, mental requis.", e:['tractions_supination','pompes_declinees','pistol_assiste','dips_barres','box_jumps','rowing_inverse','hanging_pike','sprawls']},
+   {n:'Explosif', d:"Sauts sur banc, pompes claquées, tractions dynamiques.", e:['box_jumps','pompes_claquees','tractions','box_jumps_lateraux','dips_barres','bench_sprint','skater_jumps','hollow_hold']},
+ ]},
+ {id:'s-skill', cv:'atr_pompes', ic:'🎖️', col:'var(--vio)', tag:'Skills', name:'SKILL WORK', desc:"Les progressions vers le muscle-up et l'équilibre.", variants:[
+   {n:'Route du muscle-up', d:"Tirage explosif, transition, dips : les trois briques.", e:['tractions_scapulaires','tractions_larges','tractions_rocky','muscle_up','dips_barres','rowing_inverse','hollow_hold','releves_suspendus']},
+   {n:'Équilibre & épaules', d:"ATR contre le mur, gainage et tirage vertical.", e:['atr_pompes','pompes_declinees','hollow_hold','tractions_scapulaires','dips_barres','planche','superman','hanging_pike']},
+ ]},
+ {id:'s-core', cv:'releves_suspendus', ic:'🎯', col:'var(--amb)', tag:'Core', name:'CORE SUSPENDU', desc:"Le gainage quand les pieds ne touchent plus le sol.", variants:[
+   {n:'À la barre', d:"Relevés suspendus, pikes, gorilla chin.", e:['releves_suspendus','hanging_pike','gorilla_chin','planche','hollow_hold','planche_laterale','releves_suspendus','v_ups']},
+   {n:'Mixte sol & barre', d:"Alterne suspension et travail au sol pour tenir le volume.", e:['releves_suspendus','russian_twists','hanging_pike','planche','flutter_kicks','planche_laterale','shoulder_taps','hollow_hold']},
+ ]},
+ {id:'s-hiit', cv:'box_jumps', ic:'⚡', col:'var(--hot)', tag:'HIIT', name:'HIIT OUTDOOR', desc:"Le parc comme terrain de conditionnement.", variants:[
+   {n:'Circuit parc', d:"Banc, barre et sol s'enchaînent sans pause.", e:['burpees','tractions','box_jumps','dips_barres','bench_sprint','mountain_climbers','squat_thrusts','sprawls']},
+   {n:'Corde & sauts', d:"Base corde à sauter, pics d'intensité en pliométrie.", e:['corde_a_sauter','box_jumps','corde_a_sauter','tuck_jumps','corde_a_sauter','box_jumps_lateraux','burpees','planche']},
+ ]},
+],
+g:[
+ {id:'g-push', cv:'dc_halteres', ic:'🏋️', col:'var(--hot)', tag:'Poussée', name:'PUSH DAY', desc:"Pectoraux, épaules et triceps avec charges.", variants:[
+   {n:'Haltères', d:"Amplitude libre, travail unilatéral naturel.", e:['dc_halteres','developpe_epaules','dc_incline_halteres','elevations_laterales','ecartes_halteres','extension_triceps','pompes','planche']},
+   {n:'Barre', d:"Les mouvements lourds de la force athlétique.", e:['developpe_couche','developpe_militaire','dc_serre','elevations_laterales','extension_triceps','dips_banc','pompes','hollow_hold']},
+   {n:'Élastiques', d:"Tension progressive, douce pour les articulations.", e:['elevations_elastique','skull_crusher_elastique','band_pull_apart','pompes','elevations_laterales','pompes_serrees','face_pull','planche']},
+ ]},
+ {id:'g-pull', cv:'rowing_barre', ic:'🪝', col:'var(--cool)', tag:'Tirage', name:'PULL DAY', desc:"Dos, biceps et arrière d'épaules.", variants:[
+   {n:'Haltères', d:"Rowing, shrugs et curls : volume et contrôle.", e:['rowing_halteres','curl_incline','shrugs','renegade_row','rowing_inverse','band_pull_apart','extensions_lombaires','planche']},
+   {n:'Barre', d:"Soulevé de terre et rowing barre, la base de la masse dorsale.", e:['souleve_de_terre','rowing_barre','tractions','curl_barre','shrugs','face_pull','superman','planche_laterale']},
+   {n:'Dos épais', d:"Priorité à l'épaisseur : rowing, face pull, trapèzes.", e:['rowing_barre','rowing_halteres','face_pull','shrugs','band_pull_apart','curl_incline','extensions_lombaires','releves_jambes']},
+ ]},
+ {id:'g-leg', cv:'squat_barre', ic:'🦵', col:'var(--grn)', tag:'Jambes', name:'LEG DAY', desc:"Chaîne avant et arrière, chargées.", variants:[
+   {n:'Barre', d:"Squat, soulevé roumain, hip thrust : le trio lourd.", e:['squat_barre','souleve_terre_roumain','hip_thrust_barre','front_squat','good_morning','mollets_assis','wall_sit','releves_jambes']},
+   {n:'Haltères', d:"Goblet, fentes et step-ups : plus accessible, aussi efficace.", e:['goblet_squat','fentes_halteres','squat_bulgare','souleve_terre_roumain','step_up','squat_halteres','mollets_assis','pont_fessier']},
+   {n:'Élastiques', d:"Tension continue, parfait en appartement ou en voyage.", e:['good_morning_elastique','leg_curl_elastique','adductions_elastique','squats','mollets_elastique','pont_fessier_uni','fentes_marchees','wall_sit']},
+ ]},
+ {id:'g-full', cv:'souleve_de_terre', ic:'🔥', col:'var(--amb)', tag:'Full body', name:'FULL METAL', desc:"Une séance, tout le corps, charges comprises.", variants:[
+   {n:'Haltères', d:"Six mouvements composés et deux finisseurs.", e:['goblet_squat','dc_halteres','rowing_halteres','fentes_halteres','developpe_epaules','souleve_terre_roumain','renegade_row','planche']},
+   {n:'Barre', d:"Les grands mouvements de force enchaînés.", e:['squat_barre','developpe_couche','rowing_barre','souleve_de_terre','developpe_militaire','hip_thrust_barre','curl_barre','hollow_hold']},
+   {n:'Hybride', d:"Charges et poids du corps alternés, rythme soutenu.", e:['kb_swing','pompes','goblet_squat','tractions','kb_thruster','rowing_inverse','burpees','planche']},
+ ]},
+ {id:'g-kb', cv:'kb_swing', ic:'🔔', col:'var(--vio)', tag:'Kettlebell', name:'KETTLEBELL FLOW', desc:"Balistique, gainage et cardio dans un seul outil.", variants:[
+   {n:'Flow classique', d:"Swing, goblet, thruster : le cœur du travail kettlebell.", e:['kb_swing','goblet_squat','kb_thruster','renegade_row','front_squat_kb','turkish_get_up','kb_swing','planche']},
+   {n:'Conditionnement', d:"Swings en séries longues entre des blocs de gainage.", e:['kb_swing','mountain_climbers','kb_thruster','hollow_hold','kb_swing','burpees','goblet_squat','planche_laterale']},
+ ]},
+ {id:'g-band', cv:'band_pull_apart', ic:'🎗️', col:'var(--cool)', tag:'Élastiques', name:'BAND SESSION', desc:"Tout le corps avec deux élastiques, où que tu sois.", variants:[
+   {n:'Full body', d:"Un élastique suffit pour toucher chaque groupe musculaire.", e:['band_pull_apart','good_morning_elastique','elevations_elastique','leg_curl_elastique','skull_crusher_elastique','adductions_elastique','mollets_elastique','planche']},
+   {n:'Haut du corps', d:"Épaules saines et dos solide : la séance antidouleur du bureau.", e:['band_pull_apart','face_pull','elevations_elastique','skull_crusher_elastique','pompes','rowing_inverse','superman','etir_pecs']},
+ ]},
+],
+};
+
+/* ─────────── ÉTAT ─────────── */
+const LS = 'forge.v1';
+const DEF = {mode:'h', level:1, rest:20, warmup:true, cooldown:true, sound:true, voice:true, haptic:true, anim:true, wake:true, hist:[], log:{}, tplan:null};
+const fresh = () => JSON.parse(JSON.stringify(DEF));
+let S = load();
+function load(){ try{ return Object.assign(fresh(), JSON.parse(localStorage.getItem(LS)||'{}')); }catch(e){ return fresh(); } }
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+
+const LEVELS = [{n:'Débutant', rounds:2, prep:8},{n:'Intermédiaire', rounds:3, prep:5},{n:'Confirmé', rounds:4, prep:5}];
+const FORMATS = {
+  circuit:{n:'Circuit', d:"Tous les exercices à la suite, puis on recommence."},
+  tabata:{n:'Tabata',  d:"20 s d'effort, 10 s de repos. Court et violent."},
+  emom:{n:'EMOM',      d:"Une série au début de chaque minute, le reste c'est du repos."},
+  amrap:{n:'AMRAP',    d:"Un maximum de tours dans le temps imparti."},
+};
+
+/* ─────────── OUTILS ─────────── */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+/* planFactor : volume de la semaine en cours dans un plan (1 hors plan). */
+let planFactor = 1, fromPlan = false;
+const val = e => e.cat==='mob' ? e.val[S.level] : Math.max(1, Math.round(e.val[S.level]*planFactor));
+const imgOf = (e,i=0) => e.img[i] || e.img[0] || '';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._x); t._x=setTimeout(()=>t.classList.remove('on'),1900); }
+function buzz(ms){ if(S.haptic && navigator.vibrate) try{navigator.vibrate(ms)}catch(e){} }
+
+let actx=null;
+function beep(f=880,d=.12,v=.22){
+  if(!S.sound) return;
+  try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(v,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+d);
+  }catch(e){}
+}
+const tick=()=>beep(640,.08,.18), go=()=>beep(1180,.26,.26), chime=()=>{beep(880,.12,.24);setTimeout(()=>beep(1320,.22,.24),130)};
+
+/* Coach vocal : synthèse du navigateur, silencieuse si elle n'existe pas. */
+function say(t){
+  if(!S.voice || !('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang='fr-FR'; u.rate=1.05;
+    const v = speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang)); if(v) u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function hush(){ try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} }
+
+let wl=null;
+async function keepAwake(on){
+  try{
+    if(on && S.wake && 'wakeLock' in navigator){ wl = await navigator.wakeLock.request('screen'); }
+    else if(wl){ await wl.release(); wl=null; }
+  }catch(e){}
+}
+
+/* ─────────── NAVIGATION ─────────── */
+$$('.tab').forEach(t => t.onclick = () => {
+  $$('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  $$('.view').forEach(v=>v.classList.remove('on'));
+  $('#v-'+t.dataset.v).classList.add('on');
+  window.scrollTo(0,0);
+  if(t.dataset.v==='stats') renderStats();
+  if(t.dataset.v==='lib') renderLib();
+});
+
+/* ─────────── ACCUEIL ─────────── */
+$$('#modes .mode').forEach(b => b.onclick = () => {
+  S.mode = b.dataset.m; save();
+  $$('#modes .mode').forEach(x=>x.classList.toggle('on', x.dataset.m===S.mode));
+  $('#mode-note').textContent = MODE_NOTE[S.mode];
+  renderPrograms(); renderPlan();
+});
+
+function renderPrograms(){
+  const list = PROGRAMS[S.mode];
+  $('#prog-count').textContent = list.length + ' programmes';
+  $('#pgrid').innerHTML = list.map(p => {
+    const ex = p.variants[0].e.map(id=>EX[id]).filter(Boolean);
+    const cover = (EX[p.cv] && EX[p.cv].img.length) ? EX[p.cv] : ex.find(e=>e.img.length);
+    const mins = estimate(ex.length, LEVELS[S.level].rounds);
+    return `<button class="pcard" onclick="openProgram('${p.id}')">
+      ${cover ? imgTag(cover.img[0], 'class="pcard-img"') : ''}
+      <span class="pcard-sh"></span>
+      <span class="pcard-body">
+        <span class="pbadge" style="background:color-mix(in srgb, ${p.col} 18%, transparent);color:${p.col}">${p.ic} ${esc(p.tag)}</span>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.desc)}</p>
+        <span class="pmeta">
+          <span class="pm"><b>${mins}</b> min</span>
+          <span class="pm"><b>${ex.length}</b> exos</span>
+          <span class="pm"><b>${p.variants.length}</b> variantes</span>
+        </span>
+      </span>
+      <span class="pcard-go">›</span>
+    </button>`;
+  }).join('');
+}
+function estimate(n, rounds){
+  const extra = (S.warmup?4:0)+(S.cooldown?4:0);
+  return Math.max(4, Math.round(((n*rounds)*(32+S.rest) + extra*34)/60));
+}
+
+/* ─────────── PLANS SUR PLUSIEURS SEMAINES ─────────── */
+const TPLANS = {
+ h:[
+  {id:'tp-h1', name:'FONDATIONS', weeks:4, per:3, desc:"Trois séances par semaine pour poser les bases : tout le corps, le haut, les jambes.", cycle:['h-full','h-up','h-leg']},
+  {id:'tp-h2', name:'ATHLÈTE MAISON', weeks:6, per:4, desc:"Quatre séances par semaine : haut du corps, jambes, cardio et gainage.", cycle:['h-up','h-leg','h-hiit','h-core']},
+ ],
+ s:[
+  {id:'tp-s1', name:'CAP TRACTIONS', weeks:4, per:3, desc:"Construire le tirage et la poussée à la barre, séance après séance.", cycle:['s-pull','s-push','s-full']},
+  {id:'tp-s2', name:'STREET COMPLET', weeks:6, per:4, desc:"Tirage, poussée, gainage suspendu et skills : le parc dans toutes ses dimensions.", cycle:['s-pull','s-push','s-core','s-skill']},
+ ],
+ g:[
+  {id:'tp-g1', name:'FORCE 3 JOURS', weeks:6, per:3, desc:"Poussée, tirage, jambes : le découpage classique, avec un volume qui monte.", cycle:['g-push','g-pull','g-leg']},
+  {id:'tp-g2', name:'FULL METAL', weeks:4, per:3, desc:"Trois séances complètes par semaine, entre haltères, barre et kettlebell.", cycle:['g-full','g-kb','g-full']},
+ ],
+};
+/* Volume par semaine : montée progressive, une semaine allégée pour récupérer. */
+const WEEK_F = {4:[1,1.1,1.2,.8], 6:[1,1.1,1.2,.85,1.25,1.35]};
+function findPlan(id){
+  for(const m of Object.keys(TPLANS)){ const p = TPLANS[m].find(x=>x.id===id); if(p) return {p, mode:m}; }
+  return null;
+}
+function tpSession(p, mode, n){
+  const w = Math.floor(n / p.per), k = n % p.per;
+  const prog = PROGRAMS[mode].find(x=>x.id===p.cycle[k]);
+  const v = prog.variants[(w + k) % prog.variants.length];
+  return {w, k, prog, v, f:WEEK_F[p.weeks][w]};
+}
+const weekNote = f => f < 1 ? 'semaine allégée' : f === 1 ? 'volume de base' : `+${Math.round((f-1)*100)} % de volume`;
+function renderPlan(){
+  const box = $('#tplan');
+  const act = S.tplan && findPlan(S.tplan.id);
+  if(act){
+    const {p, mode} = act, total = p.weeks * p.per, done = Math.min(S.tplan.done, total);
+    let grid = '';
+    for(let w=0; w<p.weeks; w++){
+      grid += `<div class="tpw"><span>S${w+1}</span>`;
+      for(let k=0; k<p.per; k++){ const n = w*p.per + k; grid += `<i class="${n<done?'ok':n===done?'nx':''}"></i>`; }
+      grid += '</div>';
+    }
+    if(done >= total){
+      box.innerHTML = `<div class="sec-head"><h2 class="sec">Ton plan</h2></div>
+        <div class="tpc"><span class="eyebrow">Plan terminé</span><h3>${esc(p.name)}</h3>
+        <p>${total} séances bouclées en ${p.weeks} semaines.</p><div class="tpgrid">${grid}</div>
+        <button class="btn btn-acc btn-sm" onclick="S.tplan=null;save();renderPlan()">Choisir un nouveau plan</button></div>`;
+      return;
+    }
+    const ses = tpSession(p, mode, done);
+    box.innerHTML = `<div class="sec-head"><h2 class="sec">Ton plan</h2><span class="eyebrow mut">${esc(MODE_FR[mode])}</span></div>
+      <div class="tpc"><span class="eyebrow">Semaine ${ses.w+1} / ${p.weeks} · séance ${ses.k+1} / ${p.per}</span>
+      <h3>${esc(p.name)}</h3>
+      <div class="tpgrid">${grid}</div>
+      <p><b>${esc(ses.prog.name)}</b> — ${esc(ses.v.n)} · ${weekNote(ses.f)}</p>
+      <button class="btn btn-acc" onclick="startPlanSession()">LANCER LA SÉANCE</button>
+      <button class="tpquit" id="tpquit">Abandonner le plan</button></div>`;
+    $('#tpquit').onclick = e => armConfirm(e.currentTarget, 'Abandonner — confirmer ?', () => { S.tplan=null; save(); renderPlan(); toast('Plan abandonné'); });
+    return;
+  }
+  box.innerHTML = `<div class="sec-head"><h2 class="sec">Plans sur plusieurs semaines</h2></div>
+    <div class="pgrid">${TPLANS[S.mode].map(p=>`<button class="tpc pick" onclick="startPlan('${p.id}')">
+      <span class="eyebrow">${p.weeks} semaines · ${p.per} séances / semaine</span>
+      <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><span class="tpgo">Démarrer ›</span></button>`).join('')}</div>`;
+}
+function startPlan(id){ S.tplan = {id, done:0, start:Date.now()}; save(); renderPlan(); toast('Plan démarré'); }
+function startPlanSession(){
+  const act = S.tplan && findPlan(S.tplan.id); if(!act) return;
+  const ses = tpSession(act.p, act.mode, S.tplan.done);
+  S.mode = act.mode; save();
+  curProg = ses.prog; curFormat = 'circuit';
+  launch(ses.v.e.map(id=>EX[id]).filter(Boolean), `${ses.v.n} · semaine ${ses.w+1}`, {factor:ses.f, plan:true});
+}
+
+/* ─────────── FEUILLE PROGRAMME ─────────── */
+let curProg=null, curFormat='circuit';
+function openProgram(pid){
+  curProg = PROGRAMS[S.mode].find(p=>p.id===pid);
+  curFormat = 'circuit';
+  drawProgramSheet();
+  openSheet();
+}
+function drawProgramSheet(){
+  const p = curProg;
+  const fmt = Object.entries(FORMATS).map(([k,f])=>
+    `<button class="opt ${k===curFormat?'on':''}" onclick="setFormat('${k}')">${f.n}</button>`).join('');
+  const vars = p.variants.map((v,i)=>{
+    const ex = v.e.map(id=>EX[id]).filter(Boolean);
+    const th = ex.find(e=>e.img.length);
+    return `<button class="vcard" onclick="startVariant(${i})">
+      ${th? imgTag(th.img[0], 'class="vthumb"') :`<span class="vthumb ph">${p.ic}</span>`}
+      <span class="vb">
+        <span class="vl">Version ${String.fromCharCode(65+i)}</span>
+        <h4>${esc(v.n)}</h4>
+        <p>${esc(v.d)}</p>
+      </span><span class="varrow">›</span></button>`;
+  }).join('');
+  $('#sheet').innerHTML = `<div class="grabber"></div>
+    <div class="sheet-head">
+      <div><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p></div>
+      <button class="xbtn" onclick="closeSheet()">✕</button>
+    </div>
+    <div class="optlab">Format de séance</div>
+    <div class="optrow">${fmt}</div>
+    <p class="sub" style="font-size:12px;color:var(--txt3);margin:-6px 0 16px">${esc(FORMATS[curFormat].d)}</p>
+    <div class="optlab">Variantes — mêmes muscles, exercices différents</div>
+    ${vars}
+    <button class="vcard gen" onclick="startGenerated()">
+      <span class="vthumb ph">∞</span>
+      <span class="vb"><span class="vl">Version infinie</span>
+        <h4>Variante générée</h4>
+        <p>Une séance inédite, construite à l'instant avec le même équilibre musculaire.</p>
+      </span><span class="varrow">›</span></button>`;
+}
+function setFormat(f){ curFormat=f; drawProgramSheet(); }
+function openSheet(){ $('#sheetbg').classList.add('on'); document.body.style.overflow='hidden'; }
+function closeSheet(){
+  $('#sheetbg').classList.remove('on'); document.body.style.overflow='';
+  // le mannequin 3D est unique : il retourne dans la séance si elle l'affiche, sinon il se met en veille
+  if(b3d){ if($('#run').classList.contains('on') && plan[idx] && want3D(plan[idx])) renderFig(plan[idx]); else sleep3D(); }
+}
+$('#sheetbg').onclick = e => { if(e.target.id==='sheetbg') closeSheet(); };
+
+/* ─────────── GÉNÉRATEUR ─────────── */
+let genSel = {push:true, legs:true, core:true, cardio:true, pull:false}, genMin = 20;
+function openGenerator(){ drawGenSheet(); openSheet(); }
+function drawGenSheet(){
+  const cats = ['push','pull','legs','core','cardio'];
+  const chips = cats.map(c=>`<button class="opt ${genSel[c]?'on':''}" onclick="toggleGen('${c}')">${CAT_FR[c]}</button>`).join('');
+  const mins = [10,20,30,45].map(m=>`<button class="opt ${m===genMin?'on':''}" onclick="setGenMin(${m})">${m} min</button>`).join('');
+  $('#sheet').innerHTML = `<div class="grabber"></div>
+    <div class="sheet-head">
+      <div><h3>SUR MESURE</h3><p>Mode ${esc(MODE_FR[S.mode])} · niveau ${esc(LEVELS[S.level].n.toLowerCase())}</p></div>
+      <button class="xbtn" onclick="closeSheet()">✕</button>
+    </div>
+    <div class="optlab">Durée visée</div><div class="optrow">${mins}</div>
+    <div class="optlab">Groupes à travailler</div><div class="optrow">${chips}</div>
+    <div class="optlab">Format</div>
+    <div class="optrow">${Object.entries(FORMATS).map(([k,f])=>`<button class="opt ${k===curFormat?'on':''}" onclick="curFormat='${k}';drawGenSheet()">${f.n}</button>`).join('')}</div>
+    <button class="btn btn-acc" style="margin-top:8px" onclick="startCustom()">COMPOSER LA SÉANCE</button>`;
+}
+function toggleGen(c){ genSel[c]=!genSel[c]; if(!Object.values(genSel).some(Boolean)) genSel[c]=true; drawGenSheet(); }
+function setGenMin(m){ genMin=m; drawGenSheet(); }
+function startCustom(){
+  const cats = Object.keys(genSel).filter(c=>genSel[c]);
+  const perRound = Math.max(4, Math.min(10, Math.round(genMin*60/(LEVELS[S.level].rounds*(32+S.rest)))));
+  const picks=[];
+  let i=0;
+  while(picks.length<perRound){
+    const c = cats[i % cats.length]; i++;
+    const avail = pickPool(c, S.mode).filter(e=>!picks.some(p=>p.id===e.id));
+    if(avail.length) picks.push(avail[Math.floor(Math.random()*avail.length)]);
+    else if(i>cats.length*4) break;
+  }
+  if(!picks.length){ toast('Aucun exercice disponible'); return; }
+  curProg = {name:'SÉANCE SUR MESURE', ic:'🎲'};
+  closeSheet();
+  launch(picks, 'Sur mesure');
+}
+
+/* ─────────── CONSTRUCTION DE LA SÉANCE ─────────── */
+function startVariant(i){
+  const v = curProg.variants[i];
+  const ex = v.e.map(id=>EX[id]).filter(Boolean);
+  closeSheet(); launch(ex, v.n);
+}
+function startGenerated(){
+  const mix = {};
+  curProg.variants[0].e.forEach(id => { const e=EX[id]; if(e) mix[e.cat]=(mix[e.cat]||0)+1; });
+  const out=[];
+  Object.entries(mix).forEach(([c,n])=>{
+    const p = pickPool(c, S.mode).slice().sort(()=>Math.random()-.5);
+    out.push(...p.slice(0,n));
+  });
+  if(out.length<3){ toast("Pas assez d'exercices"); return; }
+  closeSheet(); launch(out.sort(()=>Math.random()-.5), 'Variante ∞');
+}
+
+/* ─────────── MOTEUR DE SÉANCE ─────────── */
+let plan=[], idx=0, round=1, rounds=3, label='', paused=false, finished=false;
+let tTimer=null, tRest=null, tClock=null, tReady=null, tAnim=null;
+let t0=0, pausedMs=0, pauseAt=0, cnt=0, cntTot=0, restLeft=0, restTot=0, doneCount=0;
+let amrapEnd=0, amrapRounds=0;
+const C_EX = 2*Math.PI*57, C_RS = 2*Math.PI*57;
+
+function launch(exos, lbl, opts){
+  opts = opts || {};
+  planFactor = opts.factor || 1; fromPlan = !!opts.plan; doneCats = {};
+  let seq = exos.slice();
+  rounds = LEVELS[S.level].rounds;
+
+  if(curFormat==='tabata'){ rounds = 2; }
+  if(curFormat==='amrap'){ rounds = 99; amrapEnd = Date.now() + genMinFor()*60000; amrapRounds=0; }
+
+  const warm = S.warmup ? pickMob(4,'warm') : [];
+  const cool = S.cooldown ? pickMob(4,'cool') : [];
+  plan = [
+    ...warm.map(e=>({...e, _phase:'warm'})),
+    ...seq.map(e=>({...e, _phase:'work'})),
+  ];
+  coolList = cool;
+  idx=0; round=1; doneCount=0; paused=false; finished=false; pausedMs=0;
+  label = lbl;
+  t0 = Date.now();
+  clearInterval(tClock); tClock = setInterval(updClock, 500);
+  $('#run').classList.add('on');
+  document.body.style.overflow='hidden';
+  keepAwake(true);
+  buildSegs();
+  showReady();
+}
+let coolList=[], doneCats={};
+function genMinFor(){ return genMin || 20; }
+function pickMob(n, kind){
+  const all = byCat('mob');
+  const warmSet = all.filter(e=>e.id.startsWith('mob_'));
+  const coolSet = all.filter(e=>e.id.startsWith('etir_'));
+  const src = (kind==='warm' ? (warmSet.length?warmSet:all) : (coolSet.length?coolSet:all)).slice().sort(()=>Math.random()-.5);
+  return src.slice(0,n);
+}
+
+function workCount(){ return plan.filter(p=>p._phase==='work').length; }
+function buildSegs(){
+  const n = plan.length;
+  $('#segs').innerHTML = Array.from({length:Math.min(n,14)},()=>'<span class="seg"><i></i></span>').join('');
+}
+function updSegs(){
+  const segs = $$('#segs .seg'); if(!segs.length) return;
+  const total = plan.length * (curFormat==='amrap'?1:rounds);
+  const done = (round-1)*plan.length + idx;
+  const ratio = Math.min(1, done/total);
+  const fill = ratio*segs.length;
+  segs.forEach((s,i)=>{ s.querySelector('i').style.width = Math.max(0,Math.min(1, fill-i))*100+'%'; });
+}
+
+/* ---- compte à rebours ---- */
+function showReady(){
+  const e = plan[0];
+  $('#rdy-card').innerHTML = cardHTML(e, 'Premier exercice');
+  say(`Prépare-toi. Premier exercice : ${e.name}.`);
+  $('#ov-ready').classList.add('on');
+  let c = LEVELS[S.level].prep;
+  $('#rdy-n').textContent = c;
+  clearInterval(tReady);
+  tReady = setInterval(()=>{
+    if(paused) return;
+    c--;
+    if(c>0){ $('#rdy-n').textContent=c; if(c<=3){tick();buzz(28);} }
+    else { clearInterval(tReady); go(); buzz(90); $('#ov-ready').classList.remove('on'); loadEx(); }
+  },1000);
+}
+function cardHTML(e, lab){
+  const detail = e.type==='time' ? `${val(e)} secondes` : `${val(e)} répétitions`;
+  const im = (e.img.length || e.gv) ? imgTag(e.img[0] || e.gv) : `<span class="nph">${catIcon(e.cat)}</span>`;
+  return `${im}<span style="flex:1;min-width:0"><span class="nl">${esc(lab)}</span><h4>${esc(e.name)}</h4><p>${detail}</p></span>`;
+}
+const CAT_IC = {push:'💪',pull:'🪢',legs:'🦵',core:'🎯',cardio:'⚡',mob:'🧘'};
+const catIcon = c => CAT_IC[c] || '🏋️';
+
+/* ---- affichage exercice ---- */
+function loadEx(){
+  clearInterval(tTimer); clearInterval(tAnim);
+  const e = plan[idx];
+  if(!e){ endWorkout(); return; }
+
+  const phaseLab = e._phase==='warm' ? 'Échauffement'
+    : e._phase==='cool' ? 'Retour au calme'
+    : curFormat==='amrap' ? `Tour ${amrapRounds+1}`
+    : `Round ${round} / ${rounds}`;
+  $('#run-phase').textContent = `${phaseLab} · ${idx+1}/${plan.length}`;
+  $('#run-name').textContent = `${curProg?curProg.name:''} — ${label}`;
+  $('#ex-mus').textContent = e.muscles;
+  $('#ex-title').textContent = e.name;
+  $('#ex-tip').textContent = e.tip;
+  updSegs();
+
+  renderFig(e);
+
+  // objectif
+  const timed = curFormat==='tabata' || curFormat==='emom';
+  curIsTime = e.type==='time' || timed;
+  $('#repbox').style.display = curIsTime ? 'none':'block';
+  $('#tmr').style.display = curIsTime ? 'block':'none';
+  const L = S.log[e.id] || [], last = L[L.length-1];
+  curKg = null;
+  if(!curIsTime){
+    curReps = val(e);
+    if(!fromPlan && last && last.r > curReps) curReps = last.r;
+    if(isLoaded(e)) curKg = (last && last.kg != null) ? last.kg : defaultKg(e);
+    drawSteppers();
+    $('#nextbtn').textContent = 'TERMINÉ';
+    say(`${e.name}. ${curReps} répétitions.`);
+  } else {
+    let dur = val(e);
+    if(curFormat==='tabata') dur = 20;
+    if(curFormat==='emom') dur = 60;
+    if(curFormat==='emom' && e.type!=='time'){
+      $('#ex-tip').textContent = `${val(e)} répétitions, puis repos jusqu'à la fin de la minute. · ${e.tip}`;
+    }
+    startExTimer(dur);
+    $('#nextbtn').textContent = 'TERMINER';
+    say(curFormat==='emom' && e.type!=='time' ? `${e.name}. ${val(e)} répétitions dans la minute.` : `${e.name}. ${dur} secondes.`);
+  }
+  $('#loghint').textContent = (e._phase==='work' && !timed) ? logHint(e) : '';
+}
+
+/* ---- pilote 3D : mannequin anatomique en temps réel sur trois exercices ---- */
+const M3D = {pompes:'pushup', squats:'squat', tractions:'pullup'};
+let b3d = null, b3dState = 'idle', b3dP = null, figToken = 0;
+function loadScript(src){
+  return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
+}
+function ensure3D(){
+  if(b3dState === 'failed') return Promise.reject(new Error('3D indisponible'));
+  if(!b3dP){
+    b3dState = 'loading';
+    b3dP = (async () => {
+      const base = window.__threeBase || 'https://cdn.jsdelivr.net/npm/three@0.147.0/';
+      if(!window.THREE) await loadScript(base + 'build/three.min.js');
+      if(!THREE.GLTFLoader) await loadScript(base + 'examples/js/loaders/GLTFLoader.js');
+      if(!THREE.OrbitControls) await loadScript(base + 'examples/js/controls/OrbitControls.js');
+      const holder = document.createElement('div'); holder.className = 'b3dholder';
+      const api = Body3D.create(holder, 'body.wasm')   /* un fichier glTF binaire : seule l'extension change, les pages publiées ne servent pas .glb */; api.holder = holder;
+      await api.ready; b3d = api; b3dState = 'ready'; return api;
+    })().catch(e => { b3dState = 'failed'; throw e; });
+  }
+  return b3dP;
+}
+function show3D(box, key){
+  return ensure3D().then(api => { box.appendChild(api.holder); api.set(key); api.sleep(false); api.pause(false); api.resize(); return api; });
+}
+function sleep3D(){ if(b3d) b3d.sleep(true); }
+const want3D = e => !!M3D[e.id] && S.v3d !== false && b3dState !== 'failed';
+function toggle3D(){ S.v3d = S.v3d === false; save(); if(plan[idx]) renderFig(plan[idx]); }
+
+/* ---- visuel : mannequin 3D, sinon animation, sinon photos, sinon pictogramme ---- */
+const gvBroken = {};
+function renderFig(e){
+  clearInterval(tAnim);
+  const fig = $('#exfig'), i0=$('#exi0'), i1=$('#exi1'), ic=$('#exicon'), tag=$('#exfig-tag');
+  const box = $('#ex3d'), sw = $('#figsw'), token = ++figToken;
+  fig.classList.remove('noimg','gvfig','b3d');
+  sw.hidden = !M3D[e.id] || b3dState === 'failed'; sw.textContent = S.v3d === false ? 'Voir en 3D' : 'Voir en 2D';
+  if(want3D(e)){
+    fig.classList.add('b3d'); box.hidden = false;
+    ic.style.display='none'; i0.style.display=i1.style.display='none';
+    tag.style.display=''; tag.textContent='3D · fais pivoter';
+    show3D(box, M3D[e.id]).catch(() => { if(token === figToken) renderFig(e); });
+    return;
+  }
+  box.hidden = true; sleep3D();
+  if(e.gv && !gvBroken[e.id]){
+    ic.style.display='none'; tag.style.display=''; tag.textContent='© Gym visual';
+    i0.style.display=''; i1.style.display='none';
+    delete i0.dataset.fb;
+    i0.onerror = () => { gvBroken[e.id]=1; renderFig(e); };
+    i0.src = e.gv; i0.classList.add('show'); i1.classList.remove('show');
+    fig.classList.add('gvfig');
+    return;
+  }
+  if(e.img.length){
+    ic.style.display='none'; tag.style.display='';
+    i0.style.display=i1.style.display='';
+    setImg(i0, e.img[0]); setImg(i1, e.img[1] || e.img[0]);
+    i0.classList.add('show'); i1.classList.remove('show'); tag.textContent='Départ';
+    if(S.anim && e.img.length>1){
+      let f=0;
+      tAnim = setInterval(()=>{
+        if(paused) return;
+        f=1-f;
+        i0.classList.toggle('show', f===0); i1.classList.toggle('show', f===1);
+        tag.textContent = f===0 ? 'Départ' : 'Fin';
+      }, 1100);
+    }
+  } else {
+    fig.classList.add('noimg'); i0.style.display=i1.style.display='none';
+    tag.style.display='none'; ic.style.display=''; ic.textContent = catIcon(e.cat);
+  }
+}
+
+/* ---- suivi : répétitions, charges, records ---- */
+let curReps=0, curKg=null, curIsTime=false;
+const isLoaded = e => e.modes==='g' && /Barbell|Dumbbell|Kettlebell|Goblet|Deadlift|Good_Morning|Lateral_Raise|Military|Renegade/.test(e.src) && !/Band/.test(e.src);
+const defaultKg = e => /Barbell|Deadlift|Good_Morning|Military/.test(e.src) ? 20 : /Kettlebell|Goblet|Renegade/.test(e.src) ? 12 : 8;
+const kgStep = k => k >= 20 ? 2.5 : 1;
+const fmtKg = k => String(k).replace('.', ',');
+function drawSteppers(){
+  $('#repval').textContent = curReps;
+  $('#kgrow').style.display = curKg == null ? 'none' : 'flex';
+  if(curKg != null) $('#kgval').textContent = fmtKg(curKg);
+}
+function adjReps(d){ curReps = Math.max(1, curReps + d); drawSteppers(); }
+function adjKg(d){ curKg = Math.max(0, +(curKg + d*kgStep(curKg + (d<0?-0.01:0))).toFixed(1)); drawSteppers(); }
+const fmtSet = x => x.s ? `${x.s} s` : (x.kg != null ? `${x.r} × ${fmtKg(x.kg)} kg` : `${x.r} rép.`);
+function bestOf(L){
+  if(!L.length) return null;
+  if(L.some(x=>x.kg != null)) return L.filter(x=>x.kg != null).reduce((a,b)=> (b.kg > a.kg || (b.kg === a.kg && b.r > a.r)) ? b : a);
+  if(L.some(x=>x.r)) return L.filter(x=>x.r).reduce((a,b)=> b.r > a.r ? b : a);
+  return L.reduce((a,b)=> (b.s||0) > (a.s||0) ? b : a);
+}
+function logHint(e){
+  const L = S.log[e.id] || [];
+  if(!L.length) return 'Première fois : ajuste les chiffres à ce que tu réalises.';
+  const last = L[L.length-1], best = bestOf(L);
+  let t = `Dernière fois : ${fmtSet(last)} · Record : ${fmtSet(best)}`;
+  const base = e.val[S.level], two = L.slice(-2);
+  if(!fromPlan && e.type!=='time' && two.length===2 && two.every(x=>x.r >= base)){
+    t += last.kg != null ? ` · Essaie ${fmtKg(last.kg + kgStep(last.kg))} kg` : ` · Vise ${last.r + 1}`;
+  }
+  return t;
+}
+function logEx(e){
+  if(curFormat==='tabata' || curFormat==='emom') return;
+  const L = S.log[e.id] = S.log[e.id] || [];
+  if(curIsTime){
+    const s = cntTot - Math.max(cnt, 0);
+    if(s >= 5) L.push({d:Date.now(), s});
+  } else {
+    const x = {d:Date.now(), r:curReps}; if(curKg != null) x.kg = curKg;
+    L.push(x);
+  }
+  if(L.length > 60) L.splice(0, L.length - 60);
+  save();
+}
+function startExTimer(d){
+  cnt=d; cntTot=d;
+  const tm=$('#tmr'); tm.classList.remove('warn');
+  $('#tmrv').textContent=cnt; $('#tmrc').style.strokeDashoffset=0;
+  tTimer = setInterval(()=>{
+    if(paused) return;
+    cnt--;
+    if(cntTot >= 20 && cnt === Math.floor(cntTot/2)) say('Mi-parcours.');
+    $('#tmrv').textContent = Math.max(0,cnt);
+    $('#tmrc').style.strokeDashoffset = C_EX*(1-Math.max(0,cnt)/cntTot);
+    if(cnt<=5) tm.classList.add('warn');
+    if(cnt<=3 && cnt>0){ tick(); buzz(28); }
+    if(cnt<=0){ clearInterval(tTimer); go(); buzz(110); nextEx(); }
+  },1000);
+}
+
+/* ---- navigation séance ---- */
+function nextEx(skipped){
+  clearInterval(tTimer); clearInterval(tAnim);
+  const curEx = plan[idx];
+  if(skipped !== true && curEx){
+    doneCount++;
+    if(curEx._phase === 'work'){ doneCats[curEx.cat] = (doneCats[curEx.cat]||0) + 1; logEx(curEx); }
+  }
+  const last = idx+1 >= plan.length;
+
+  if(curFormat==='amrap' && last){
+    amrapRounds++;
+    if(Date.now() >= amrapEnd){ startCooldownOrEnd(); return; }
+    idx=0; showRest(); return;
+  }
+  if(!last){ idx++; showRest(); return; }
+
+  // fin d'un tour
+  if(round >= rounds){ startCooldownOrEnd(); return; }
+  round++;
+  // les rounds suivants ne refont pas l'échauffement
+  plan = plan.filter(p=>p._phase!=='warm');
+  idx = 0; buildSegs(); showRest();
+}
+function startCooldownOrEnd(){
+  if(coolList.length){
+    plan = coolList.map(e=>({...e,_phase:'cool'}));
+    coolList = [];
+    idx=0; round=1; rounds=1; curFormat='circuit';
+    buildSegs(); showRest();
+  } else endWorkout();
+}
+function showRest(){
+  const e = plan[idx]; if(!e){ endWorkout(); return; }
+  let r = S.rest;
+  if(curFormat==='tabata') r=10;
+  if(curFormat==='emom') r=0;
+  if(e._phase==='cool' || e._phase==='warm') r=Math.min(r,10);
+  if(r<=0){ loadEx(); return; }
+  $('#rest-card').innerHTML = cardHTML(e, 'Prochain exercice');
+  say(`Repos. Ensuite : ${e.name}.`);
+  $('#ov-rest').classList.add('on');
+  restTot=r; restLeft=r;
+  $('#restv').textContent=restLeft; $('#restc').style.strokeDashoffset=0;
+  clearInterval(tRest);
+  tRest = setInterval(()=>{
+    if(paused) return;
+    restLeft--;
+    $('#restv').textContent=Math.max(0,restLeft);
+    $('#restc').style.strokeDashoffset = C_RS*(1-Math.max(0,restLeft)/restTot);
+    if(restLeft<=3 && restLeft>0){ tick(); buzz(28); }
+    if(restLeft<=0) skipRest();
+  },1000);
+}
+function skipRest(){ clearInterval(tRest); $('#ov-rest').classList.remove('on'); go(); loadEx(); }
+function addRest(s){ restLeft+=s; restTot=Math.max(restTot,restLeft); $('#restv').textContent=restLeft; }
+
+/* Le guide gèle la séance sans afficher l'écran de pause,
+   qui passerait par-dessus la fiche. */
+let guideHeld=false;
+function openGuide(){
+  const e = plan[idx];
+  if(!e){ toast('Aucun exercice en cours'); return; }
+  if(!paused){ paused=true; pauseAt=Date.now(); guideHeld=true; $('#pbtn').textContent='▶'; }
+  showDetail(e.id, true);
+}
+function resumeFromGuide(){
+  closeSheet();
+  if(guideHeld){ guideHeld=false; paused=false; if(pauseAt){ pausedMs+=Date.now()-pauseAt; pauseAt=0; } $('#pbtn').textContent='❚❚'; }
+  document.body.style.overflow='hidden';
+}
+function swapEx(){
+  const cur = plan[idx];
+  let p = pool(cur.cat, S.mode).filter(e=>e.id!==cur.id && !plan.some(x=>x.id===e.id));
+  if(!p.length) p = pool(cur.cat, S.mode).filter(e=>e.id!==cur.id);
+  if(!p.length){ toast('Aucun remplaçant disponible'); return; }
+  const n = p[Math.floor(Math.random()*p.length)];
+  plan[idx] = {...n, _phase:cur._phase};
+  toast('Remplacé par ' + n.name);
+  loadEx();
+}
+
+function togglePause(){
+  paused=!paused;
+  $('#ov-pause').classList.toggle('on', paused);
+  $('#pbtn').textContent = paused ? '▶' : '❚❚';
+  if(b3d) b3d.pause(paused);
+  if(paused){ pauseAt=Date.now(); hush(); } else if(pauseAt){ pausedMs += Date.now()-pauseAt; pauseAt=0; }
+}
+function askQuit(){
+  if(doneCount===0){ hardStop(); hush(); sleep3D(); planFactor = 1; fromPlan = false; $('#run').classList.remove('on'); document.body.style.overflow=''; keepAwake(false); return; }
+  if(!paused) togglePause();
+}
+function updClock(){
+  if(paused) return;
+  const s = Math.floor((Date.now()-t0-pausedMs)/1000);
+  $('#run-clock').textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  if(curFormat==='amrap' && amrapEnd){
+    const left = Math.max(0, Math.ceil((amrapEnd-Date.now())/1000));
+    $('#run-clock').textContent = `⏳ ${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+  }
+}
+function hardStop(){ [tTimer,tRest,tClock,tReady,tAnim].forEach(clearInterval); }
+
+function endWorkout(early){
+  if(finished) return; finished=true;
+  hardStop();
+  ['#ov-rest','#ov-pause','#ov-ready'].forEach(s=>$(s).classList.remove('on'));
+  paused=false;
+  const mins = Math.max(1, Math.round((Date.now()-t0-pausedMs)/60000));
+  const entry = {d:Date.now(), m:mins, ex:doneCount, name:(curProg?curProg.name:'Séance'), v:label, mode:S.mode, early:!!early, cats:doneCats};
+  if(fromPlan && !early && S.tplan) S.tplan.done++;
+  say(early ? 'Séance arrêtée.' : 'Séance terminée. Bien joué.');
+  S.hist.unshift(entry); S.hist = S.hist.slice(0,120); save();
+  const st = computeStats();
+  $('#dn-lab').textContent = early ? 'Séance interrompue' : 'Séance terminée';
+  $('#dn-title').textContent = early ? 'DÉJÀ ÇA' : 'BIEN JOUÉ';
+  $('#dn-sub').textContent = early
+    ? `${entry.name} — chaque exercice compte. Reviens plus fort.`
+    : `${entry.name} · ${label}. ${st.streak>1?`${st.streak} jours d'affilée 🔥`:'Première pierre posée.'}`;
+  $('#dn-min').textContent = mins;
+  $('#dn-ex').textContent = doneCount;
+  $('#dn-kcal').textContent = Math.round(mins*7.5);
+  $('#dn-streak').textContent = st.streak;
+  $('#ov-done').classList.add('on');
+  chime(); buzz([60,50,120]);
+  keepAwake(false);
+}
+function closeDone(){
+  planFactor = 1; fromPlan = false; sleep3D();
+  $('#ov-done').classList.remove('on');
+  $('#run').classList.remove('on');
+  document.body.style.overflow='';
+  renderHome(); renderStats();
+}
+
+/* ─────────── BIBLIOTHÈQUE ─────────── */
+let libMode='all', libCat='all', libQ='';
+function renderLibFilters(){
+  $('#libmodes').innerHTML = [['all','Tous'],['h','🏠 Maison'],['s','🏗️ Street'],['g','🏋️ Matériel']]
+    .map(([k,n])=>`<button class="chip ${libMode===k?'on':''}" onclick="libMode='${k}';renderLib()">${n}</button>`).join('');
+  $('#libcats').innerHTML = [['all','Tout'],...Object.entries(CAT_FR)]
+    .map(([k,n])=>`<button class="chip ${libCat===k?'on':''}" onclick="libCat='${k}';renderLib()">${n}</button>`).join('');
+}
+function renderLib(){
+  renderLibFilters();
+  const q = libQ.trim().toLowerCase();
+  const list = EXERCISES.filter(e =>
+    (libMode==='all' || e.modes.includes(libMode)) &&
+    (libCat==='all' || e.cat===libCat) &&
+    (!q || e.name.toLowerCase().includes(q) || e.muscles.toLowerCase().includes(q))
+  );
+  $('#libcount').textContent = `${list.length} exercice${list.length>1?'s':''}`;
+  $('#exlist').innerHTML = list.length ? list.map(e=>`
+    <button class="exrow" onclick="showDetail('${e.id}')">
+      ${(e.img.length || e.gv)? imgTag(e.img[0] || e.gv) :`<span class="ph">${catIcon(e.cat)}</span>`}
+      <span class="eb">
+        <h4>${esc(e.name)}</h4>
+        <div class="mu">${esc(e.muscles)}</div>
+        <span class="tags">
+          <span class="tg cat-${e.cat}">${CAT_FR[e.cat]}</span>${M3D[e.id] ? '<span class="tg t3d">3D</span>' : ''}
+          ${e.modes==='hsg' ? '' : [...e.modes].map(m=>`<span class="tg">${m==='h'?'Maison':m==='s'?'Street':'Matériel'}</span>`).join('')}
+        </span>
+      </span>
+    </button>`).join('')
+    : `<p class="empty">Aucun exercice ne correspond.<br>Essaie un autre mot ou enlève un filtre.</p>`;
+}
+$('#q').oninput = e => { libQ=e.target.value; $('#qclear').style.display = libQ?'block':'none'; renderLib(); };
+$('#qclear').onclick = () => { libQ=''; $('#q').value=''; $('#qclear').style.display='none'; renderLib(); };
+
+let detAnim=null;
+function showDetail(id, fromRun){
+  const e = EX[id]; if(!e) return;
+  clearInterval(detAnim);
+  const fig = want3D(e) ? `<div class="detfig b3d" id="det3d"><span class="exfig-tag">3D · fais pivoter</span></div>`
+    : e.gv ? `<div class="detfig"><img src="${e.gv}" class="show" alt=""><span class="exfig-tag">© Gym visual</span></div>`
+    : e.img.length
+    ? `<div class="detfig">${imgTag(e.img[0], 'id="d0" class="show"')}${imgTag(e.img[1]||e.img[0], 'id="d1"')}</div>`
+    : `<div class="detfig noimg">${catIcon(e.cat)}</div>`;
+  const tgt = e.type==='time' ? 'secondes' : 'répétitions';
+  $('#sheet').innerHTML = `<div class="grabber"></div>
+    <div class="sheet-head">
+      <div><h3>${esc(e.name.toUpperCase())}</h3><p>${esc(e.muscles)}</p></div>
+      <button class="xbtn" onclick="closeSheet()">✕</button>
+    </div>
+    ${fig}
+    <div class="kv">
+      <div class="kvi"><i>Catégorie</i><b>${CAT_FR[e.cat]}</b></div>
+      <div class="kvi"><i>Objectif</i><b>${val(e)} ${tgt}</b></div>
+      <div class="kvi"><i>Terrain</i><b>${(e.modes==='hsg' ? 'Partout' : [...e.modes].map(m=>({h:'Maison',s:'Street',g:'Matériel'}[m])).join(' · '))}</b></div>
+    </div>
+    <div class="optlab">Point technique</div>
+    <p class="sub" style="margin-bottom:16px">${esc(e.tip)}</p>
+    ${(e.steps && e.steps.length) ? `<div class="optlab">Exécution</div><ol class="steps">${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+    ${fromRun?'':`<button class="btn btn-gh btn-sm" onclick="closeSheet()">Fermer</button>`}
+    ${fromRun?`<button class="btn btn-acc btn-sm" onclick="resumeFromGuide()">Reprendre la séance</button>`:''}`;
+  openSheet();
+  if(want3D(e)){
+    show3D($('#det3d'), M3D[e.id]).catch(() => { if($('#det3d')) showDetail(id, fromRun); });
+    return;
+  }
+  if(!e.gv && e.img.length>1){
+    let f=0;
+    detAnim = setInterval(()=>{ const a=$('#d0'),b=$('#d1'); if(!a||!b){clearInterval(detAnim);return;}
+      f=1-f; a.classList.toggle('show',f===0); b.classList.toggle('show',f===1); },1100);
+  }
+}
+
+/* ─────────── STATS ─────────── */
+function dayKey(ts){ const d=new Date(ts); return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); }
+function computeStats(){
+  const h=S.hist;
+  const days=[...new Set(h.map(x=>dayKey(x.d)))];
+  let streak=0;
+  const t=new Date(); t.setHours(0,0,0,0);
+  let cur=new Date(t);
+  if(!days.includes(dayKey(cur))) cur.setDate(cur.getDate()-1);
+  while(days.includes(dayKey(cur))){ streak++; cur.setDate(cur.getDate()-1); }
+  // record
+  const sorted=[...days].map(k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m,d).getTime();}).sort((a,b)=>a-b);
+  let best=0,run=0,prev=null;
+  sorted.forEach(ts=>{ if(prev!==null && ts-prev<=864e5*1.5) run++; else run=1; prev=ts; best=Math.max(best,run); });
+  const week=h.filter(x=>x.d>=new Date().setHours(0,0,0,0)-6*864e5);
+  return {total:h.length, mins:h.reduce((s,x)=>s+x.m,0), streak, best, week:week.length,
+          weekMins:week.reduce((s,x)=>s+x.m,0)};
+}
+function renderHome(){
+  const st=computeStats();
+  $('#st-streak').textContent=st.streak;
+  $('#st-min').textContent=st.weekMins;
+  $('#st-tot').textContent=st.week;
+  $('#wkdone').textContent=st.week;
+  const ratio=Math.min(1, st.week/4);
+  $('#wkring').style.strokeDashoffset = 207.3*(1-ratio);
+  const hr=new Date().getHours();
+  $('#greet').textContent = hr<12?'Bonjour — prêt ?' : hr<18?'Bon après-midi' : 'Bonsoir — dernière ligne droite';
+  $('#mode-note').textContent = MODE_NOTE[S.mode];
+  $$('#modes .mode').forEach(x=>x.classList.toggle('on', x.dataset.m===S.mode));
+  renderPrograms(); renderPlan();
+}
+function renderStats(){
+  renderMuscles(); renderRecords();
+  const st=computeStats();
+  $('#k-tot').textContent=st.total; $('#k-min').textContent=st.mins;
+  $('#k-streak').textContent=st.streak; $('#k-best').textContent=st.best;
+  const D=['D','L','M','M','J','V','S'];
+  const today=new Date(); today.setHours(0,0,0,0);
+  const buckets=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(today); d.setDate(d.getDate()-i);
+    const m=S.hist.filter(x=>dayKey(x.d)===dayKey(d.getTime())).reduce((s,x)=>s+x.m,0);
+    buckets.push({l:D[d.getDay()], m});
+  }
+  const max=Math.max(30,...buckets.map(b=>b.m));
+  $('#bars').innerHTML=buckets.map(b=>`<div class="bar ${b.m?'has':''}">
+     <div class="bf" style="height:${Math.max(3,(b.m/max)*100)}%"></div><span>${b.l}</span></div>`).join('');
+  $('#hist').innerHTML = S.hist.length ? S.hist.slice(0,25).map(x=>{
+    const d=new Date(x.d);
+    return `<div class="hrow">
+      <div class="hd"><b>${d.getDate()}</b><i>${d.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}</i></div>
+      <div class="hb"><h4>${esc(x.name)}${x.early?' · arrêtée':''}</h4><p>${esc(x.v||'')} · ${MODE_FR[x.mode]||''}</p></div>
+      <div class="hv">${x.m} min</div></div>`;
+  }).join('') : `<p class="empty">Aucune séance enregistrée.<br>Ta première s'affichera ici.</p>`;
+}
+function renderMuscles(){
+  const since = new Date().setHours(0,0,0,0) - 6*864e5, tot = {};
+  S.hist.filter(x=>x.d >= since && x.cats).forEach(x=>Object.entries(x.cats).forEach(([c,n])=>tot[c]=(tot[c]||0)+n));
+  const cats = ['push','pull','legs','core','cardio'], max = Math.max(1, ...cats.map(c=>tot[c]||0));
+  const missing = cats.filter(c=>!tot[c]).map(c=>CAT_FR[c].toLowerCase());
+  $('#musc').innerHTML = cats.map(c=>`<div class="mrow"><span>${CAT_FR[c]}</span><div class="mbar"><i class="cat-${c}" style="width:${((tot[c]||0)/max)*100}%"></i></div><b>${tot[c]||0}</b></div>`).join('')
+    + `<p class="mnote">${Object.keys(tot).length ? (missing.length ? `Pas encore travaillé cette semaine : ${missing.join(', ')}.` : 'Tous les groupes ont été travaillés cette semaine.') : 'Exercices réalisés par groupe, sur 7 jours. Rien pour l’instant.'}</p>`;
+}
+function renderRecords(){
+  const rows = Object.entries(S.log).filter(([id,L])=>EX[id] && L.length)
+    .sort((a,b)=>b[1][b[1].length-1].d - a[1][a[1].length-1].d).slice(0,15);
+  $('#recs').innerHTML = rows.length ? rows.map(([id,L])=>`<div class="hrow">
+      <div class="hb"><h4>${esc(EX[id].name)}</h4><p>Dernière fois : ${fmtSet(L[L.length-1])} · ${L.length} série${L.length>1?'s':''} notée${L.length>1?'s':''}</p></div>
+      <div class="hv">${fmtSet(bestOf(L))}</div></div>`).join('')
+    : `<p class="empty">Tes records apparaîtront ici dès la première séance.</p>`;
+}
+
+/* Les boîtes de dialogue natives sont inertes dans une page publiée :
+   la confirmation se fait sur un second clic du bouton lui-même. */
+function armConfirm(btn, label, done){
+  if(btn._armed){ clearTimeout(btn._t); btn._armed=false; btn.textContent=btn._orig; done(); return; }
+  btn._orig = btn._orig || btn.textContent;
+  btn._armed = true; btn.textContent = label;
+  btn._t = setTimeout(()=>{ btn._armed=false; btn.textContent=btn._orig; }, 4000);
+}
+$('#clearhist').onclick = e => armConfirm(e.currentTarget, 'Confirmer ?', () => {
+  S.hist=[]; save(); renderStats(); renderHome(); toast('Historique effacé');
+});
+
+/* ─────────── RÉGLAGES ─────────── */
+function renderSettings(){
+  $('#setlevel').innerHTML = LEVELS.map((l,i)=>
+    `<button class="opt ${S.level===i?'on':''}" onclick="S.level=${i};save();renderSettings();renderHome()">${l.n}</button>`).join('');
+  $('#setrest').innerHTML = [10,15,20,30,45,60].map(r=>
+    `<button class="opt ${S.rest===r?'on':''}" onclick="S.rest=${r};save();renderSettings();renderHome()">${r} s</button>`).join('');
+  $$('.sw').forEach(s=>s.classList.toggle('on', !!S[s.dataset.k]));
+}
+$$('.sw').forEach(s => s.onclick = () => { S[s.dataset.k]=!S[s.dataset.k]; save(); renderSettings(); renderHome(); });
+$('#resetall').onclick = e => armConfirm(e.currentTarget, 'Tout effacer — confirmer ?', () => {
+  S=fresh(); save(); renderSettings(); renderHome(); renderStats(); renderLib(); toast('Application réinitialisée');
+});
+
+/* ─────────── INIT ─────────── */
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden && $('#run').classList.contains('on') && !paused && !finished) togglePause(); });
+document.addEventListener('keydown', e=>{
+  if(!$('#run').classList.contains('on')) return;
+  if(e.code==='Space'){ e.preventDefault(); if($('#ov-rest').classList.contains('on')) skipRest(); else nextEx(); }
+  if(e.code==='KeyP') togglePause();
+});
+(function preload(){
+  const first = EXERCISES.filter(e=>e.img.length).slice(0,24);
+  first.forEach(e=>{ const i=new Image(); i.onerror=()=>{ i.onerror=null; i.src=REMOTE+e.img[0].replace(/^img\//,''); }; i.src=e.img[0]; });
+})();
+renderHome(); renderSettings(); renderLibFilters(); renderLib(); renderStats();
+console.log('FORGE prêt —', EXERCISES.length, 'exercices,', EXERCISES.filter(e=>e.img.length).length, 'illustrés');
+</script>
+
+</body>
+</html>

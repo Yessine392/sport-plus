@@ -1,0 +1,12 @@
+{
+  "id": "squat_pulse",
+  "name": "Squat pulsé",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Endurance",
+  "type": "time",
+  "val": [25, 40, 60],
+  "tip": "Reste en bas et pulse de quelques centimètres seulement.",
+  "img": [],
+  "src": ""
+}

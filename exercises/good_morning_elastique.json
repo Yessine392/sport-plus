@@ -1,0 +1,24 @@
+{
+  "id": "good_morning_elastique",
+  "name": "Good morning élastique",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Ischios",
+  "type": "reps",
+  "val": [12, 18, 25],
+  "tip": "Charnière de hanche, dos plat du début à la fin.",
+  "img": [
+    "img/Band_Good_Morning/0.jpg",
+    "img/Band_Good_Morning/1.jpg"
+  ],
+  "src": "Band_Good_Morning",
+  "gv": "gv/1009.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et place l'élastique autour de tes chevilles.",
+    "Tiens l'élastique des deux mains devant tes cuisses, les paumes tournées vers ton corps.",
+    "En gardant le dos droit et ta sangle abdominale gainée, bascule au niveau des hanches et abaisse lentement le haut de ton corps vers le sol.",
+    "En descendant, pousse tes hanches vers l'arrière et laisse tes genoux fléchir légèrement.",
+    "Abaisse l'élastique vers le sol, en ressentant un étirement dans tes ischio-jambiers.",
+    "Marque une pause en bas, puis contracte tes fessiers et tes ischio-jambiers pour relever le haut de ton corps jusqu'à la position de départ."
+  ]
+}

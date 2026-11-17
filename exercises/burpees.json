@@ -1,0 +1,21 @@
+{
+  "id": "burpees",
+  "name": "Burpees",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Full body · Cardio",
+  "type": "reps",
+  "val": [6, 10, 18],
+  "tip": "La régularité bat la vitesse : trouve un rythme tenable.",
+  "img": [],
+  "src": "",
+  "gv": "gv/1160.webp",
+  "steps": [
+    "Commence en position debout, les pieds écartés à la largeur des épaules.",
+    "Abaisse ton corps en position de squat en fléchissant tes genoux et en plaçant tes mains sur le sol devant toi.",
+    "Renvoie tes pieds vers l'arrière en position de pompe.",
+    "Effectue une pompe, en gardant ton corps aligné.",
+    "Ramène tes pieds en sautant en position de squat.",
+    "Saute vers le haut de manière explosive, en tendant les bras au-dessus de ta tête."
+  ]
+}

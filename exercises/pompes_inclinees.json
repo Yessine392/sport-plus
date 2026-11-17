@@ -1,0 +1,67 @@
+{
+  "id": "pompes_inclinees",
+  "name": "Pompes inclinées",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Pectoraux",
+  "type": "reps",
+  "val": [10, 18, 28],
+  "tip": "Mains sur une table : plus le support est haut, plus c'est accessible.",
+  "img": [
+    "img/Incline_Push-Up/0.jpg",
+    "img/Incline_Push-Up/1.jpg"
+  ],
+  "src": "Incline_Push-Up",
+  "gv": "gv/0493.webp",
+  "steps": [
+    "Place tes mains sur une surface surélevée, comme un banc ou une marche, légèrement plus écartées que la largeur des épaules.",
+    "Étends tes jambes derrière toi, en appui sur la pointe des pieds, en formant une ligne droite de ta tête à tes talons.",
+    "Abaisse ta poitrine vers la surface surélevée en fléchissant les coudes, en gardant ton corps aligné.",
+    "Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."
+  ],
+  "move3d": {
+    "prim": [
+      "chest"
+    ],
+    "sec": [
+      "triceps",
+      "delts",
+      "abs",
+      "serratus"
+    ],
+    "cam": [2.7, 1, 2.5],
+    "look": [0, 0.27, 0.8],
+    "floor": 0.78,
+    "dur": 2.6,
+    "root": {
+      "mode": "pivot",
+      "height": [0.915, 0.6]
+    },
+    "rot": {
+      "neck": [-24, 0, 0],
+      "head": [-10, 0, 0]
+    },
+    "ik": [
+      {
+        "limb": "arm",
+        "from": "start",
+        "to": [0.255, -0.45, 0.06],
+        "pole": [0.75, 0.25, -1]
+      }
+    ],
+    "flat": [
+      "toe"
+    ],
+    "hand": {
+      "fingers": [0.12, -0.12, 1],
+      "palm": [0, -1, -0.1]
+    },
+    "props": [
+      {
+        "size": [1, 0.4, 0.5],
+        "from": "start",
+        "at": [0, 0.2]
+      }
+    ]
+  }
+}

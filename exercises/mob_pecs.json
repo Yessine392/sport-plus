@@ -1,0 +1,24 @@
+{
+  "id": "mob_pecs",
+  "name": "Ouverture de poitrine",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Pectoraux · Épaules",
+  "type": "time",
+  "val": [25, 30, 35],
+  "tip": "Grands cercles de bras, de plus en plus amples.",
+  "img": [
+    "img/Dynamic_Chest_Stretch/0.jpg",
+    "img/Dynamic_Chest_Stretch/1.jpg"
+  ],
+  "src": "Dynamic_Chest_Stretch",
+  "gv": "gv/1167.webp",
+  "steps": [
+    "Tiens-toi bien droit, les pieds écartés à la largeur des épaules.",
+    "Étends les bras droit sur les côtés, parallèles au sol.",
+    "Ramène lentement tes bras vers l'avant, en les croisant devant ton corps.",
+    "Sens l'étirement dans les muscles de ta poitrine.",
+    "Maintiens l'étirement pendant 10 à 30 secondes.",
+    "Reviens à la position de départ et répète le nombre de répétitions souhaité."
+  ]
+}

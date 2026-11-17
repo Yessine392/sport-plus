@@ -1,0 +1,23 @@
+{
+  "id": "rowing_halteres",
+  "name": "Rowing haltères",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Dos · Biceps",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "tip": "Dos plat, tire les coudes vers les hanches.",
+  "img": [
+    "img/Bent_Over_Two-Dumbbell_Row/0.jpg",
+    "img/Bent_Over_Two-Dumbbell_Row/1.jpg"
+  ],
+  "src": "Bent_Over_Two-Dumbbell_Row",
+  "gv": "gv/0293.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules, les genoux légèrement fléchis, et tiens un haltère dans chaque main, paumes tournées vers ton corps.",
+    "Penche-toi vers l'avant au niveau des hanches en gardant ton dos droit et ta sangle abdominale gainée.",
+    "Laisse tes bras pendre droit vers le bas en direction du sol, les coudes légèrement fléchis.",
+    "Tire les haltères vers ta poitrine en contractant tes omoplates l'une vers l'autre.",
+    "Marque une pause en haut, puis abaisse lentement les haltères pour revenir à la position de départ."
+  ]
+}

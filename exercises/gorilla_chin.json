@@ -1,0 +1,23 @@
+{
+  "id": "gorilla_chin",
+  "name": "Gorilla chin crunch",
+  "cat": "core",
+  "modes": "sg",
+  "muscles": "Abdos · Dorsaux",
+  "type": "reps",
+  "val": [4, 8, 14],
+  "tip": "Traction et relevé de genoux en même temps.",
+  "img": [
+    "img/Gorilla_Chin_Crunch/0.jpg",
+    "img/Gorilla_Chin_Crunch/1.jpg"
+  ],
+  "src": "Gorilla_Chin_Crunch",
+  "gv": "gv/0467.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et les genoux légèrement fléchis.",
+    "Saisis une barre de traction avec une prise en pronation, un peu plus large que la largeur des épaules.",
+    "Suspends-toi à la barre, les bras complètement étendus et les paumes tournées vers l'extérieur.",
+    "Gaine ta sangle abdominale et tire ton corps vers la barre, en amenant ton menton au-dessus de la barre.",
+    "Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."
+  ]
+}

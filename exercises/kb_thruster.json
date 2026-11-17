@@ -1,0 +1,23 @@
+{
+  "id": "kb_thruster",
+  "name": "Kettlebell thruster",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Full body",
+  "type": "reps",
+  "val": [8, 12, 18],
+  "tip": "Squat et développé en un seul mouvement fluide.",
+  "img": [
+    "img/Kettlebell_Thruster/0.jpg",
+    "img/Kettlebell_Thruster/1.jpg"
+  ],
+  "src": "Kettlebell_Thruster",
+  "gv": "gv/0550.webp",
+  "steps": [
+    "Commence debout, les pieds écartés à la largeur des épaules, en tenant un kettlebell devant ta poitrine à deux mains, les paumes tournées l'une vers l'autre.",
+    "Descends en position de squat en fléchissant tes genoux et en poussant tes hanches vers l'arrière, en gardant ta poitrine relevée et ton dos droit.",
+    "Une fois au bas du squat, pousse explosivement sur tes talons pour te relever tout en poussant simultanément le kettlebell au-dessus de ta tête.",
+    "Verrouille tes bras en haut du mouvement, en étendant complètement tes coudes.",
+    "Abaisse le kettlebell jusqu'à la position de départ en inversant le mouvement, en fléchissant tes coudes et en ramenant le poids à ta poitrine."
+  ]
+}

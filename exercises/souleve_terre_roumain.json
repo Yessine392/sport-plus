@@ -1,0 +1,24 @@
+{
+  "id": "souleve_terre_roumain",
+  "name": "Soulevé de terre roumain",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Ischios · Fessiers",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "tip": "Le mouvement vient des hanches, pas du dos. Jambes semi-tendues.",
+  "img": [
+    "img/Romanian_Deadlift/0.jpg",
+    "img/Romanian_Deadlift/1.jpg"
+  ],
+  "src": "Romanian_Deadlift",
+  "gv": "gv/0085.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et les orteils pointés vers l'avant.",
+    "Tiens la barre en prise pronation, les mains un peu plus écartées que la largeur des épaules.",
+    "Fléchis les hanches en gardant ton dos droit et tes genoux légèrement fléchis.",
+    "Abaisse la barre vers le sol, en la gardant près de ton corps.",
+    "Sens l'étirement dans tes ischio-jambiers en abaissant la barre.",
+    "Une fois que tu ressens un étirement dans tes ischio-jambiers, pousse tes hanches vers l'avant et redresse-toi."
+  ]
+}

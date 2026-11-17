@@ -1,0 +1,22 @@
+{
+  "id": "etir_nuque",
+  "name": "Étirement nuque",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Nuque · Trapèzes",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Sans forcer : le poids de la tête suffit.",
+  "img": [
+    "img/Chin_To_Chest_Stretch/0.jpg",
+    "img/Chin_To_Chest_Stretch/1.jpg"
+  ],
+  "src": "Chin_To_Chest_Stretch",
+  "gv": "gv/1403.webp",
+  "steps": [
+    "Tiens-toi debout ou assis bien droit, les épaules détendues.",
+    "Incline la tête d'un côté, en amenant ton oreille vers ton épaule.",
+    "Maintiens l'étirement pendant 15 à 30 secondes.",
+    "Effectue 2 à 4 séries de chaque côté."
+  ]
+}

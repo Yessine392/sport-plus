@@ -1,0 +1,23 @@
+{
+  "id": "fentes_croisees",
+  "name": "Fentes arrière croisées",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Fessiers · Stabilité",
+  "type": "reps",
+  "val": [8, 14, 20],
+  "tip": "Le pied arrière croise derrière : excellent pour le moyen fessier.",
+  "img": [
+    "img/Crossover_Reverse_Lunge/0.jpg",
+    "img/Crossover_Reverse_Lunge/1.jpg"
+  ],
+  "src": "Crossover_Reverse_Lunge",
+  "gv": "gv/3769.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules.",
+    "Fais un pas en diagonale derrière et en travers de ton corps avec le pied droit, en le croisant derrière ta jambe gauche.",
+    "Fléchis les deux genoux comme si tu faisais une révérence, en abaissant ton corps vers le sol.",
+    "Garde le torse droit et le poids sur le pied avant.",
+    "Pousse à travers ton pied avant pour revenir à la position de départ."
+  ]
+}

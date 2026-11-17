@@ -1,0 +1,15 @@
+{
+  "id": "superman",
+  "name": "Superman",
+  "cat": "pull",
+  "modes": "hsg",
+  "muscles": "Lombaires · Dos",
+  "type": "reps",
+  "val": [10, 15, 25],
+  "tip": "Pause d'une seconde en haut, regard vers le sol.",
+  "img": [
+    "img/Superman/0.jpg",
+    "img/Superman/1.jpg"
+  ],
+  "src": "Superman"
+}

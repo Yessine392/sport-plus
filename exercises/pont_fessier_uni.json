@@ -1,0 +1,22 @@
+{
+  "id": "pont_fessier_uni",
+  "name": "Pont fessier 1 jambe",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Fessiers · Unilatéral",
+  "type": "reps",
+  "val": [8, 12, 18],
+  "tip": "Bassin parfaitement horizontal, ne penche pas d'un côté.",
+  "img": [
+    "img/Single_Leg_Glute_Bridge/0.jpg",
+    "img/Single_Leg_Glute_Bridge/1.jpg"
+  ],
+  "src": "Single_Leg_Glute_Bridge",
+  "gv": "gv/3645.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.",
+    "Étends une jambe droit devant toi.",
+    "Contracte tes fessiers et soulève tes hanches du sol, en formant une ligne droite de tes genoux à tes épaules.",
+    "Maintiens un moment en haut, puis abaisse lentement tes hanches jusqu'à la position de départ."
+  ]
+}

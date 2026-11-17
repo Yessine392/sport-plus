@@ -1,0 +1,67 @@
+{
+  "id": "squats",
+  "name": "Squats",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [12, 20, 30],
+  "tip": "Genoux dans l'axe des orteils, poids réparti sur tout le pied.",
+  "img": [
+    "img/Bodyweight_Squat/0.jpg",
+    "img/Bodyweight_Squat/1.jpg"
+  ],
+  "src": "Bodyweight_Squat",
+  "gv": "gv/3119.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules, les orteils légèrement tournés vers l'extérieur.",
+    "Abaisse ton corps en fléchissant tes genoux et en poussant tes hanches vers l'arrière comme si tu t'asseyais sur une chaise.",
+    "Garde la poitrine relevée et le dos droit tout au long du mouvement.",
+    "Descends jusqu'à ce que tes cuisses soient parallèles au sol ou aussi bas que tu le peux confortablement.",
+    "Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."
+  ],
+  "move3d": {
+    "prim": [
+      "quads",
+      "glutes"
+    ],
+    "sec": [
+      "hams",
+      "adductors",
+      "lowerback",
+      "calves"
+    ],
+    "cam": [2.5, 1.3, 3.9],
+    "look": [0, 0.84, 0.03],
+    "dur": 3,
+    "root": {
+      "mode": "offset",
+      "move": [[0, -0.015, 0], [0, -0.4, -0.2]]
+    },
+    "rot": {
+      "root": [[0, 0, 0], [34, 0, 0]],
+      "spine": [[0, 0, 0], [-7, 0, 0]],
+      "chest": [[0, 0, 0], [-5, 0, 0]],
+      "neck": [[0, 0, 0], [-14, 0, 0]],
+      "head": [[0, 0, 0], [-6, 0, 0]]
+    },
+    "ik": [
+      {
+        "limb": "leg",
+        "from": "rest",
+        "to": [0.085, 0, 0],
+        "pole": [0.42, 0, 1]
+      },
+      {
+        "limb": "arm",
+        "from": "joint",
+        "to": [[0.07, -0.505, 0.05], [-0.03, -0.03, 0.5]],
+        "pole": [[0.25, 0, -1], [0.25, -1, 0]]
+      }
+    ],
+    "flat": [
+      "foot",
+      "toe"
+    ]
+  }
+}

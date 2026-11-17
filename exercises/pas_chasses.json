@@ -1,0 +1,12 @@
+{
+  "id": "pas_chasses",
+  "name": "Pas chassés",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio · Latéral",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Reste en position basse, comme un défenseur de basket.",
+  "img": [],
+  "src": ""
+}

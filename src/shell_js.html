@@ -1,0 +1,997 @@
+<script>
+/* ═══════════════════════════════════════════════════════════
+   FORGE — moteur
+   Données exercices : free-exercise-db (Unlicense / domaine public)
+   ═══════════════════════════════════════════════════════════ */
+const EX = {}; EXERCISES.forEach(e => EX[e.id] = e);
+const byCat = c => EXERCISES.filter(e => e.cat === c);
+const pool = (cat, mode) => EXERCISES.filter(e => e.cat === cat && e.modes.includes(mode));
+/* Le mode matériel contient aussi tout le poids du corps : on privilégie
+   les mouvements chargés quand on compose une séance pour ce terrain. */
+function pickPool(cat, mode){
+  const all = pool(cat, mode);
+  if(mode !== 'g') return all;
+  const loaded = all.filter(e => e.modes === 'g');
+  return loaded.length >= 3 ? loaded : all;
+}
+
+/* Les images sont publiées avec la page (chemins relatifs). Si la page est
+   ouverte comme fichier isolé, sans le dossier img/, on retombe sur le dépôt
+   d'origine. */
+const REMOTE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+function imgFallback(el){
+  if(el.dataset.fb) return;          // une seule tentative
+  el.dataset.fb = '1';
+  el.src = REMOTE + el.getAttribute('src').replace(/^img\//, '');
+}
+window.imgFallback = imgFallback;
+const imgTag = (src, attrs='') => `<img src="${src}" onerror="imgFallback(this)" alt="" loading="lazy" ${attrs}>`;
+function setImg(el, src){ delete el.dataset.fb; el.onerror = () => imgFallback(el); el.src = src; }
+
+const CAT_FR = {push:'Poussée', pull:'Tirage', legs:'Jambes', core:'Gainage', cardio:'Cardio', mob:'Mobilité'};
+const MODE_FR = {h:'Maison', s:'Street workout', g:'Avec matériel'};
+const MODE_NOTE = {
+  h:"Zéro matériel. Juste un sol, parfois une chaise.",
+  s:"Barre de traction, barres parallèles, banc, muret.",
+  g:"Haltères, kettlebell, barre, élastiques."
+};
+
+/* ─────────── PROGRAMMES ─────────── */
+const PROGRAMS = {
+h:[
+ {id:'h-full', cv:'pompes', ic:'🔥', col:'var(--hot)', tag:'Full body', name:'FULL BURN', desc:"Tout le corps en une séance. La référence pour mesurer tes progrès.", variants:[
+   {n:'Les classiques', d:"Les fondamentaux du poids du corps, rien de superflu.", e:['pompes','squats','mountain_climbers','fentes_marchees','burpees','dips_banc','planche','russian_twists']},
+   {n:'Tension lente', d:"Tempo et isométrie plutôt que vitesse : le muscle sous tension.", e:['pompes_diamant','wall_sit','plank_jacks','pont_fessier','sprawls','pompes_inclinees','hollow_hold','dead_bug']},
+   {n:'Athlétique', d:"Déplacements, unilatéral et coordination. Le corps qui bouge.", e:['pompe_planche_lat','squat_bulgare','bear_crawl','fentes_croisees','squat_thrusts','rowing_inverse','shoulder_taps','v_ups']},
+ ]},
+ {id:'h-up', cv:'dips_banc', ic:'💪', col:'var(--cool)', tag:'Haut du corps', name:'UPPER POWER', desc:"Pectoraux, épaules, triceps et dos sous tous les angles.", variants:[
+   {n:'Volume pectoraux', d:"Toutes les variantes de pompes pour saturer la poitrine.", e:['pompes','pompes_declinees','pompes_larges','dips_banc','pompes_serrees','superman','pompes_inclinees','shoulder_taps']},
+   {n:'Force & tirage', d:"Tempo lent, unilatéral et rowing pour équilibrer le dos.", e:['pompes_un_bras','rowing_inverse','pompes_diamant','atr_pompes','dips_banc','extensions_lombaires','pompes_horloge','planche']},
+   {n:'Épaules & puissance', d:"Deltoïdes et explosivité : ATR, claquées, pompes décalées.", e:['pompes_claquees','atr_pompes','pompes_declinees','pompes_prise_inversee','rowing_inverse','superman','pompe_planche_lat','bear_crawl']},
+ ]},
+ {id:'h-leg', cv:'squats', ic:'🦵', col:'var(--grn)', tag:'Bas du corps', name:'LEG DAY', desc:"Quadriceps, fessiers, ischios, mollets. Tu sentiras les escaliers.", variants:[
+   {n:'Bilatéral', d:"Squats et fentes sur deux jambes, plus du volume fessiers.", e:['squats','fentes_marchees','pont_fessier','squat_pulse','elevations_laterales_jambe','jump_squats','nordic_curl','wall_sit']},
+   {n:'Unilatéral', d:"Une jambe à la fois : plus dur, plus complet, meilleur équilibre.", e:['squat_bulgare','step_up','pont_fessier_uni','fentes_croisees','pistol_assiste','kickback_fessier','elevations_laterales_jambe','wall_sit']},
+   {n:'Pliométrique', d:"Sauts, réceptions et isométrie : puissance et endurance.", e:['jump_squats','tuck_jumps','skater_jumps','pistol_assiste','fentes_marchees','squat_pulse','nordic_curl','wall_sit']},
+ ]},
+ {id:'h-core', cv:'planche', ic:'🎯', col:'var(--vio)', tag:'Core', name:'CORE CRUSHER', desc:"Abdos, obliques et gainage profond. Le centre de tout.", variants:[
+   {n:'Gainage & contrôle', d:"Isométrie et anti-mouvement : la base d'un tronc solide.", e:['planche','russian_twists','releves_jambes','dead_bug','planche_laterale','hollow_hold','v_ups','shoulder_taps']},
+   {n:'Dynamique au sol', d:"Flexions complètes et bas des abdos, doux pour les épaules.", e:['sit_ups','flutter_kicks','crunch_inverse','crunch_croise','frog_sit_ups','crunch_obliques','crunchs','superman']},
+   {n:'Core + cardio', d:"Le gainage en mouvement : le cœur monte, la sangle encaisse.", e:['hollow_hold','mountain_climbers','plank_jacks','v_ups','shoulder_taps','russian_twists','bear_crawl','planche']},
+ ]},
+ {id:'h-hiit', cv:'corde_a_sauter', ic:'⚡', col:'var(--amb)', tag:'HIIT', name:'HIIT INFERNO', desc:"Intensité maximale, récupération minimale. Cardio pur.", variants:[
+   {n:'Classic HIIT', d:"Les incontournables du cardio maison.", e:['jumping_jacks','burpees','high_knees','skater_jumps','mountain_climbers','squat_thrusts','sprawls','plank_jacks']},
+   {n:'Footwork', d:"Appuis, vitesse de pieds et boxe : moins d'impact, autant de sueur.", e:['corde_a_sauter','pas_chasses','talons_fesses','shadow_boxing','squat_thrusts','bear_crawl','high_knees','mountain_climbers']},
+   {n:'Inferno', d:"La plus dure : sauts groupés, burpees, aucun répit.", e:['tuck_jumps','burpees','pas_chasses','jump_squats','bear_crawl','high_knees','plank_jacks','sprawls']},
+ ]},
+ {id:'h-exp', cv:'jump_squats', ic:'🚀', col:'var(--hot)', tag:'Explosivité', name:'POWER JUMP', desc:"Pliométrie et puissance : sauts, pompes claquées, vitesse.", variants:[
+   {n:'Puissance brute', d:"Sauts verticaux et pompes explosives, peu de reps mais à fond.", e:['jump_squats','pompes_claquees','tuck_jumps','skater_jumps','burpees','high_knees','bear_crawl','v_ups']},
+   {n:'Multi-directionnel', d:"Puissance latérale et horizontale, pas seulement vers le haut.", e:['skater_jumps','pompes_claquees','pas_chasses','squat_thrusts','step_up','fentes_croisees','hollow_hold','sprawls']},
+ ]},
+],
+s:[
+ {id:'s-pull', cv:'tractions', ic:'🪢', col:'var(--cool)', tag:'Dos · Biceps', name:'TRACTION CITY', desc:"Tout ce qu'une barre fixe peut faire pour ton dos.", variants:[
+   {n:'Volume tractions', d:"Toutes les prises, du scapulaire à la prise large.", e:['tractions_scapulaires','tractions','tractions_supination','tractions_neutres','rowing_inverse','tractions_larges','superman','releves_suspendus']},
+   {n:'Progression assistée', d:"Pour construire tes premières tractions proprement.", e:['tractions_scapulaires','tractions_elastique','rowing_inverse','tractions_supination','tractions_elastique','extensions_lombaires','rowing_inverse','planche']},
+   {n:'Dos lourd', d:"Peu de répétitions, prises difficiles, repos plus longs.", e:['tractions_larges','tractions_rocky','traction_un_bras','tractions','gorilla_chin','rowing_inverse','releves_suspendus','superman']},
+ ]},
+ {id:'s-push', cv:'dips_barres', ic:'🤸', col:'var(--hot)', tag:'Pecs · Triceps', name:'PUSH PARK', desc:"Dips, pompes et ATR : la poussée version extérieur.", variants:[
+   {n:'Dips & pompes', d:"Le duo classique du parc, décliné sur tous les angles.", e:['dips_barres','pompes','dips_pectoraux','pompes_declinees','dips_banc','pompes_serrees','atr_pompes','planche']},
+   {n:'Instable', d:"Anneaux et suspension : les stabilisateurs prennent cher.", e:['pompes_suspendues','dips_anneaux','pompes_un_bras','dips_barres','pompes_claquees','rowing_inverse','shoulder_taps','hollow_hold']},
+   {n:'Épaules', d:"Vertical push : la route vers le handstand push-up.", e:['atr_pompes','pompes_declinees','dips_barres','pompes','tractions_scapulaires','superman','pompes_serrees','planche']},
+ ]},
+ {id:'s-full', cv:'muscle_up', ic:'🏗️', col:'var(--grn)', tag:'Full body', name:'FULL BAR', desc:"Pousser, tirer, sauter : la séance complète au parc.", variants:[
+   {n:'Push / Pull / Legs', d:"Un bloc par schéma moteur, le circuit le plus équilibré.", e:['tractions','dips_barres','squats','rowing_inverse','pompes','jump_squats','releves_suspendus','burpees']},
+   {n:'Grind', d:"Volume élevé, enchaînements serrés, mental requis.", e:['tractions_supination','pompes_declinees','pistol_assiste','dips_barres','box_jumps','rowing_inverse','hanging_pike','sprawls']},
+   {n:'Explosif', d:"Sauts sur banc, pompes claquées, tractions dynamiques.", e:['box_jumps','pompes_claquees','tractions','box_jumps_lateraux','dips_barres','bench_sprint','skater_jumps','hollow_hold']},
+ ]},
+ {id:'s-skill', cv:'atr_pompes', ic:'🎖️', col:'var(--vio)', tag:'Skills', name:'SKILL WORK', desc:"Les progressions vers le muscle-up et l'équilibre.", variants:[
+   {n:'Route du muscle-up', d:"Tirage explosif, transition, dips : les trois briques.", e:['tractions_scapulaires','tractions_larges','tractions_rocky','muscle_up','dips_barres','rowing_inverse','hollow_hold','releves_suspendus']},
+   {n:'Équilibre & épaules', d:"ATR contre le mur, gainage et tirage vertical.", e:['atr_pompes','pompes_declinees','hollow_hold','tractions_scapulaires','dips_barres','planche','superman','hanging_pike']},
+ ]},
+ {id:'s-core', cv:'releves_suspendus', ic:'🎯', col:'var(--amb)', tag:'Core', name:'CORE SUSPENDU', desc:"Le gainage quand les pieds ne touchent plus le sol.", variants:[
+   {n:'À la barre', d:"Relevés suspendus, pikes, gorilla chin.", e:['releves_suspendus','hanging_pike','gorilla_chin','planche','hollow_hold','planche_laterale','releves_suspendus','v_ups']},
+   {n:'Mixte sol & barre', d:"Alterne suspension et travail au sol pour tenir le volume.", e:['releves_suspendus','russian_twists','hanging_pike','planche','flutter_kicks','planche_laterale','shoulder_taps','hollow_hold']},
+ ]},
+ {id:'s-hiit', cv:'box_jumps', ic:'⚡', col:'var(--hot)', tag:'HIIT', name:'HIIT OUTDOOR', desc:"Le parc comme terrain de conditionnement.", variants:[
+   {n:'Circuit parc', d:"Banc, barre et sol s'enchaînent sans pause.", e:['burpees','tractions','box_jumps','dips_barres','bench_sprint','mountain_climbers','squat_thrusts','sprawls']},
+   {n:'Corde & sauts', d:"Base corde à sauter, pics d'intensité en pliométrie.", e:['corde_a_sauter','box_jumps','corde_a_sauter','tuck_jumps','corde_a_sauter','box_jumps_lateraux','burpees','planche']},
+ ]},
+],
+g:[
+ {id:'g-push', cv:'dc_halteres', ic:'🏋️', col:'var(--hot)', tag:'Poussée', name:'PUSH DAY', desc:"Pectoraux, épaules et triceps avec charges.", variants:[
+   {n:'Haltères', d:"Amplitude libre, travail unilatéral naturel.", e:['dc_halteres','developpe_epaules','dc_incline_halteres','elevations_laterales','ecartes_halteres','extension_triceps','pompes','planche']},
+   {n:'Barre', d:"Les mouvements lourds de la force athlétique.", e:['developpe_couche','developpe_militaire','dc_serre','elevations_laterales','extension_triceps','dips_banc','pompes','hollow_hold']},
+   {n:'Élastiques', d:"Tension progressive, douce pour les articulations.", e:['elevations_elastique','skull_crusher_elastique','band_pull_apart','pompes','elevations_laterales','pompes_serrees','face_pull','planche']},
+ ]},
+ {id:'g-pull', cv:'rowing_barre', ic:'🪝', col:'var(--cool)', tag:'Tirage', name:'PULL DAY', desc:"Dos, biceps et arrière d'épaules.", variants:[
+   {n:'Haltères', d:"Rowing, shrugs et curls : volume et contrôle.", e:['rowing_halteres','curl_incline','shrugs','renegade_row','rowing_inverse','band_pull_apart','extensions_lombaires','planche']},
+   {n:'Barre', d:"Soulevé de terre et rowing barre, la base de la masse dorsale.", e:['souleve_de_terre','rowing_barre','tractions','curl_barre','shrugs','face_pull','superman','planche_laterale']},
+   {n:'Dos épais', d:"Priorité à l'épaisseur : rowing, face pull, trapèzes.", e:['rowing_barre','rowing_halteres','face_pull','shrugs','band_pull_apart','curl_incline','extensions_lombaires','releves_jambes']},
+ ]},
+ {id:'g-leg', cv:'squat_barre', ic:'🦵', col:'var(--grn)', tag:'Jambes', name:'LEG DAY', desc:"Chaîne avant et arrière, chargées.", variants:[
+   {n:'Barre', d:"Squat, soulevé roumain, hip thrust : le trio lourd.", e:['squat_barre','souleve_terre_roumain','hip_thrust_barre','front_squat','good_morning','mollets_assis','wall_sit','releves_jambes']},
+   {n:'Haltères', d:"Goblet, fentes et step-ups : plus accessible, aussi efficace.", e:['goblet_squat','fentes_halteres','squat_bulgare','souleve_terre_roumain','step_up','squat_halteres','mollets_assis','pont_fessier']},
+   {n:'Élastiques', d:"Tension continue, parfait en appartement ou en voyage.", e:['good_morning_elastique','leg_curl_elastique','adductions_elastique','squats','mollets_elastique','pont_fessier_uni','fentes_marchees','wall_sit']},
+ ]},
+ {id:'g-full', cv:'souleve_de_terre', ic:'🔥', col:'var(--amb)', tag:'Full body', name:'FULL METAL', desc:"Une séance, tout le corps, charges comprises.", variants:[
+   {n:'Haltères', d:"Six mouvements composés et deux finisseurs.", e:['goblet_squat','dc_halteres','rowing_halteres','fentes_halteres','developpe_epaules','souleve_terre_roumain','renegade_row','planche']},
+   {n:'Barre', d:"Les grands mouvements de force enchaînés.", e:['squat_barre','developpe_couche','rowing_barre','souleve_de_terre','developpe_militaire','hip_thrust_barre','curl_barre','hollow_hold']},
+   {n:'Hybride', d:"Charges et poids du corps alternés, rythme soutenu.", e:['kb_swing','pompes','goblet_squat','tractions','kb_thruster','rowing_inverse','burpees','planche']},
+ ]},
+ {id:'g-kb', cv:'kb_swing', ic:'🔔', col:'var(--vio)', tag:'Kettlebell', name:'KETTLEBELL FLOW', desc:"Balistique, gainage et cardio dans un seul outil.", variants:[
+   {n:'Flow classique', d:"Swing, goblet, thruster : le cœur du travail kettlebell.", e:['kb_swing','goblet_squat','kb_thruster','renegade_row','front_squat_kb','turkish_get_up','kb_swing','planche']},
+   {n:'Conditionnement', d:"Swings en séries longues entre des blocs de gainage.", e:['kb_swing','mountain_climbers','kb_thruster','hollow_hold','kb_swing','burpees','goblet_squat','planche_laterale']},
+ ]},
+ {id:'g-band', cv:'band_pull_apart', ic:'🎗️', col:'var(--cool)', tag:'Élastiques', name:'BAND SESSION', desc:"Tout le corps avec deux élastiques, où que tu sois.", variants:[
+   {n:'Full body', d:"Un élastique suffit pour toucher chaque groupe musculaire.", e:['band_pull_apart','good_morning_elastique','elevations_elastique','leg_curl_elastique','skull_crusher_elastique','adductions_elastique','mollets_elastique','planche']},
+   {n:'Haut du corps', d:"Épaules saines et dos solide : la séance antidouleur du bureau.", e:['band_pull_apart','face_pull','elevations_elastique','skull_crusher_elastique','pompes','rowing_inverse','superman','etir_pecs']},
+ ]},
+],
+};
+
+/* ─────────── ÉTAT ─────────── */
+const LS = 'forge.v1';
+const DEF = {mode:'h', level:1, rest:20, warmup:true, cooldown:true, sound:true, voice:true, haptic:true, anim:true, wake:true, hist:[], log:{}, tplan:null};
+const fresh = () => JSON.parse(JSON.stringify(DEF));
+let S = load();
+function load(){ try{ return Object.assign(fresh(), JSON.parse(localStorage.getItem(LS)||'{}')); }catch(e){ return fresh(); } }
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+
+const LEVELS = [{n:'Débutant', rounds:2, prep:8},{n:'Intermédiaire', rounds:3, prep:5},{n:'Confirmé', rounds:4, prep:5}];
+const FORMATS = {
+  circuit:{n:'Circuit', d:"Tous les exercices à la suite, puis on recommence."},
+  tabata:{n:'Tabata',  d:"20 s d'effort, 10 s de repos. Court et violent."},
+  emom:{n:'EMOM',      d:"Une série au début de chaque minute, le reste c'est du repos."},
+  amrap:{n:'AMRAP',    d:"Un maximum de tours dans le temps imparti."},
+};
+
+/* ─────────── OUTILS ─────────── */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+/* planFactor : volume de la semaine en cours dans un plan (1 hors plan). */
+let planFactor = 1, fromPlan = false;
+const val = e => e.cat==='mob' ? e.val[S.level] : Math.max(1, Math.round(e.val[S.level]*planFactor));
+const imgOf = (e,i=0) => e.img[i] || e.img[0] || '';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._x); t._x=setTimeout(()=>t.classList.remove('on'),1900); }
+function buzz(ms){ if(S.haptic && navigator.vibrate) try{navigator.vibrate(ms)}catch(e){} }
+
+let actx=null;
+function beep(f=880,d=.12,v=.22){
+  if(!S.sound) return;
+  try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(v,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+d);
+  }catch(e){}
+}
+const tick=()=>beep(640,.08,.18), go=()=>beep(1180,.26,.26), chime=()=>{beep(880,.12,.24);setTimeout(()=>beep(1320,.22,.24),130)};
+
+/* Coach vocal : synthèse du navigateur, silencieuse si elle n'existe pas. */
+function say(t){
+  if(!S.voice || !('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang='fr-FR'; u.rate=1.05;
+    const v = speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang)); if(v) u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function hush(){ try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} }
+
+let wl=null;
+async function keepAwake(on){
+  try{
+    if(on && S.wake && 'wakeLock' in navigator){ wl = await navigator.wakeLock.request('screen'); }
+    else if(wl){ await wl.release(); wl=null; }
+  }catch(e){}
+}
+
+/* ─────────── NAVIGATION ─────────── */
+$$('.tab').forEach(t => t.onclick = () => {
+  $$('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  $$('.view').forEach(v=>v.classList.remove('on'));
+  $('#v-'+t.dataset.v).classList.add('on');
+  window.scrollTo(0,0);
+  if(t.dataset.v==='stats') renderStats();
+  if(t.dataset.v==='lib') renderLib();
+});
+
+/* ─────────── ACCUEIL ─────────── */
+$$('#modes .mode').forEach(b => b.onclick = () => {
+  S.mode = b.dataset.m; save();
+  $$('#modes .mode').forEach(x=>x.classList.toggle('on', x.dataset.m===S.mode));
+  $('#mode-note').textContent = MODE_NOTE[S.mode];
+  renderPrograms(); renderPlan();
+});
+
+function renderPrograms(){
+  const list = PROGRAMS[S.mode];
+  $('#prog-count').textContent = list.length + ' programmes';
+  $('#pgrid').innerHTML = list.map(p => {
+    const ex = p.variants[0].e.map(id=>EX[id]).filter(Boolean);
+    const cover = (EX[p.cv] && EX[p.cv].img.length) ? EX[p.cv] : ex.find(e=>e.img.length);
+    const mins = estimate(ex.length, LEVELS[S.level].rounds);
+    return `<button class="pcard" onclick="openProgram('${p.id}')">
+      ${cover ? imgTag(cover.img[0], 'class="pcard-img"') : ''}
+      <span class="pcard-sh"></span>
+      <span class="pcard-body">
+        <span class="pbadge" style="background:color-mix(in srgb, ${p.col} 18%, transparent);color:${p.col}">${p.ic} ${esc(p.tag)}</span>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.desc)}</p>
+        <span class="pmeta">
+          <span class="pm"><b>${mins}</b> min</span>
+          <span class="pm"><b>${ex.length}</b> exos</span>
+          <span class="pm"><b>${p.variants.length}</b> variantes</span>
+        </span>
+      </span>
+      <span class="pcard-go">›</span>
+    </button>`;
+  }).join('');
+}
+function estimate(n, rounds){
+  const extra = (S.warmup?4:0)+(S.cooldown?4:0);
+  return Math.max(4, Math.round(((n*rounds)*(32+S.rest) + extra*34)/60));
+}
+
+/* ─────────── PLANS SUR PLUSIEURS SEMAINES ─────────── */
+const TPLANS = {
+ h:[
+  {id:'tp-h1', name:'FONDATIONS', weeks:4, per:3, desc:"Trois séances par semaine pour poser les bases : tout le corps, le haut, les jambes.", cycle:['h-full','h-up','h-leg']},
+  {id:'tp-h2', name:'ATHLÈTE MAISON', weeks:6, per:4, desc:"Quatre séances par semaine : haut du corps, jambes, cardio et gainage.", cycle:['h-up','h-leg','h-hiit','h-core']},
+ ],
+ s:[
+  {id:'tp-s1', name:'CAP TRACTIONS', weeks:4, per:3, desc:"Construire le tirage et la poussée à la barre, séance après séance.", cycle:['s-pull','s-push','s-full']},
+  {id:'tp-s2', name:'STREET COMPLET', weeks:6, per:4, desc:"Tirage, poussée, gainage suspendu et skills : le parc dans toutes ses dimensions.", cycle:['s-pull','s-push','s-core','s-skill']},
+ ],
+ g:[
+  {id:'tp-g1', name:'FORCE 3 JOURS', weeks:6, per:3, desc:"Poussée, tirage, jambes : le découpage classique, avec un volume qui monte.", cycle:['g-push','g-pull','g-leg']},
+  {id:'tp-g2', name:'FULL METAL', weeks:4, per:3, desc:"Trois séances complètes par semaine, entre haltères, barre et kettlebell.", cycle:['g-full','g-kb','g-full']},
+ ],
+};
+/* Volume par semaine : montée progressive, une semaine allégée pour récupérer. */
+const WEEK_F = {4:[1,1.1,1.2,.8], 6:[1,1.1,1.2,.85,1.25,1.35]};
+function findPlan(id){
+  for(const m of Object.keys(TPLANS)){ const p = TPLANS[m].find(x=>x.id===id); if(p) return {p, mode:m}; }
+  return null;
+}
+function tpSession(p, mode, n){
+  const w = Math.floor(n / p.per), k = n % p.per;
+  const prog = PROGRAMS[mode].find(x=>x.id===p.cycle[k]);
+  const v = prog.variants[(w + k) % prog.variants.length];
+  return {w, k, prog, v, f:WEEK_F[p.weeks][w]};
+}
+const weekNote = f => f < 1 ? 'semaine allégée' : f === 1 ? 'volume de base' : `+${Math.round((f-1)*100)} % de volume`;
+function renderPlan(){
+  const box = $('#tplan');
+  const act = S.tplan && findPlan(S.tplan.id);
+  if(act){
+    const {p, mode} = act, total = p.weeks * p.per, done = Math.min(S.tplan.done, total);
+    let grid = '';
+    for(let w=0; w<p.weeks; w++){
+      grid += `<div class="tpw"><span>S${w+1}</span>`;
+      for(let k=0; k<p.per; k++){ const n = w*p.per + k; grid += `<i class="${n<done?'ok':n===done?'nx':''}"></i>`; }
+      grid += '</div>';
+    }
+    if(done >= total){
+      box.innerHTML = `<div class="sec-head"><h2 class="sec">Ton plan</h2></div>
+        <div class="tpc"><span class="eyebrow">Plan terminé</span><h3>${esc(p.name)}</h3>
+        <p>${total} séances bouclées en ${p.weeks} semaines.</p><div class="tpgrid">${grid}</div>
+        <button class="btn btn-acc btn-sm" onclick="S.tplan=null;save();renderPlan()">Choisir un nouveau plan</button></div>`;
+      return;
+    }
+    const ses = tpSession(p, mode, done);
+    box.innerHTML = `<div class="sec-head"><h2 class="sec">Ton plan</h2><span class="eyebrow mut">${esc(MODE_FR[mode])}</span></div>
+      <div class="tpc"><span class="eyebrow">Semaine ${ses.w+1} / ${p.weeks} · séance ${ses.k+1} / ${p.per}</span>
+      <h3>${esc(p.name)}</h3>
+      <div class="tpgrid">${grid}</div>
+      <p><b>${esc(ses.prog.name)}</b> — ${esc(ses.v.n)} · ${weekNote(ses.f)}</p>
+      <button class="btn btn-acc" onclick="startPlanSession()">LANCER LA SÉANCE</button>
+      <button class="tpquit" id="tpquit">Abandonner le plan</button></div>`;
+    $('#tpquit').onclick = e => armConfirm(e.currentTarget, 'Abandonner — confirmer ?', () => { S.tplan=null; save(); renderPlan(); toast('Plan abandonné'); });
+    return;
+  }
+  box.innerHTML = `<div class="sec-head"><h2 class="sec">Plans sur plusieurs semaines</h2></div>
+    <div class="pgrid">${TPLANS[S.mode].map(p=>`<button class="tpc pick" onclick="startPlan('${p.id}')">
+      <span class="eyebrow">${p.weeks} semaines · ${p.per} séances / semaine</span>
+      <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><span class="tpgo">Démarrer ›</span></button>`).join('')}</div>`;
+}
+function startPlan(id){ S.tplan = {id, done:0, start:Date.now()}; save(); renderPlan(); toast('Plan démarré'); }
+function startPlanSession(){
+  const act = S.tplan && findPlan(S.tplan.id); if(!act) return;
+  const ses = tpSession(act.p, act.mode, S.tplan.done);
+  S.mode = act.mode; save();
+  curProg = ses.prog; curFormat = 'circuit';
+  launch(ses.v.e.map(id=>EX[id]).filter(Boolean), `${ses.v.n} · semaine ${ses.w+1}`, {factor:ses.f, plan:true});
+}
+
+/* ─────────── FEUILLE PROGRAMME ─────────── */
+let curProg=null, curFormat='circuit';
+function openProgram(pid){
+  curProg = PROGRAMS[S.mode].find(p=>p.id===pid);
+  curFormat = 'circuit';
+  drawProgramSheet();
+  openSheet();
+}
+function drawProgramSheet(){
+  const p = curProg;
+  const fmt = Object.entries(FORMATS).map(([k,f])=>
+    `<button class="opt ${k===curFormat?'on':''}" onclick="setFormat('${k}')">${f.n}</button>`).join('');
+  const vars = p.variants.map((v,i)=>{
+    const ex = v.e.map(id=>EX[id]).filter(Boolean);
+    const th = ex.find(e=>e.img.length);
+    return `<button class="vcard" onclick="startVariant(${i})">
+      ${th? imgTag(th.img[0], 'class="vthumb"') :`<span class="vthumb ph">${p.ic}</span>`}
+      <span class="vb">
+        <span class="vl">Version ${String.fromCharCode(65+i)}</span>
+        <h4>${esc(v.n)}</h4>
+        <p>${esc(v.d)}</p>
+      </span><span class="varrow">›</span></button>`;
+  }).join('');
+  $('#sheet').innerHTML = `<div class="grabber"></div>
+    <div class="sheet-head">
+      <div><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p></div>
+      <button class="xbtn" onclick="closeSheet()">✕</button>
+    </div>
+    <div class="optlab">Format de séance</div>
+    <div class="optrow">${fmt}</div>
+    <p class="sub" style="font-size:12px;color:var(--txt3);margin:-6px 0 16px">${esc(FORMATS[curFormat].d)}</p>
+    <div class="optlab">Variantes — mêmes muscles, exercices différents</div>
+    ${vars}
+    <button class="vcard gen" onclick="startGenerated()">
+      <span class="vthumb ph">∞</span>
+      <span class="vb"><span class="vl">Version infinie</span>
+        <h4>Variante générée</h4>
+        <p>Une séance inédite, construite à l'instant avec le même équilibre musculaire.</p>
+      </span><span class="varrow">›</span></button>`;
+}
+function setFormat(f){ curFormat=f; drawProgramSheet(); }
+function openSheet(){ $('#sheetbg').classList.add('on'); document.body.style.overflow='hidden'; }
+function closeSheet(){
+  $('#sheetbg').classList.remove('on'); document.body.style.overflow='';
+  // le mannequin 3D est unique : il retourne dans la séance si elle l'affiche, sinon il se met en veille
+  if(b3d){ if($('#run').classList.contains('on') && plan[idx] && want3D(plan[idx])) renderFig(plan[idx]); else sleep3D(); }
+}
+$('#sheetbg').onclick = e => { if(e.target.id==='sheetbg') closeSheet(); };
+
+/* ─────────── GÉNÉRATEUR ─────────── */
+let genSel = {push:true, legs:true, core:true, cardio:true, pull:false}, genMin = 20;
+function openGenerator(){ drawGenSheet(); openSheet(); }
+function drawGenSheet(){
+  const cats = ['push','pull','legs','core','cardio'];
+  const chips = cats.map(c=>`<button class="opt ${genSel[c]?'on':''}" onclick="toggleGen('${c}')">${CAT_FR[c]}</button>`).join('');
+  const mins = [10,20,30,45].map(m=>`<button class="opt ${m===genMin?'on':''}" onclick="setGenMin(${m})">${m} min</button>`).join('');
+  $('#sheet').innerHTML = `<div class="grabber"></div>
+    <div class="sheet-head">
+      <div><h3>SUR MESURE</h3><p>Mode ${esc(MODE_FR[S.mode])} · niveau ${esc(LEVELS[S.level].n.toLowerCase())}</p></div>
+      <button class="xbtn" onclick="closeSheet()">✕</button>
+    </div>
+    <div class="optlab">Durée visée</div><div class="optrow">${mins}</div>
+    <div class="optlab">Groupes à travailler</div><div class="optrow">${chips}</div>
+    <div class="optlab">Format</div>
+    <div class="optrow">${Object.entries(FORMATS).map(([k,f])=>`<button class="opt ${k===curFormat?'on':''}" onclick="curFormat='${k}';drawGenSheet()">${f.n}</button>`).join('')}</div>
+    <button class="btn btn-acc" style="margin-top:8px" onclick="startCustom()">COMPOSER LA SÉANCE</button>`;
+}
+function toggleGen(c){ genSel[c]=!genSel[c]; if(!Object.values(genSel).some(Boolean)) genSel[c]=true; drawGenSheet(); }
+function setGenMin(m){ genMin=m; drawGenSheet(); }
+function startCustom(){
+  const cats = Object.keys(genSel).filter(c=>genSel[c]);
+  const perRound = Math.max(4, Math.min(10, Math.round(genMin*60/(LEVELS[S.level].rounds*(32+S.rest)))));
+  const picks=[];
+  let i=0;
+  while(picks.length<perRound){
+    const c = cats[i % cats.length]; i++;
+    const avail = pickPool(c, S.mode).filter(e=>!picks.some(p=>p.id===e.id));
+    if(avail.length) picks.push(avail[Math.floor(Math.random()*avail.length)]);
+    else if(i>cats.length*4) break;
+  }
+  if(!picks.length){ toast('Aucun exercice disponible'); return; }
+  curProg = {name:'SÉANCE SUR MESURE', ic:'🎲'};
+  closeSheet();
+  launch(picks, 'Sur mesure');
+}
+
+/* ─────────── CONSTRUCTION DE LA SÉANCE ─────────── */
+function startVariant(i){
+  const v = curProg.variants[i];
+  const ex = v.e.map(id=>EX[id]).filter(Boolean);
+  closeSheet(); launch(ex, v.n);
+}
+function startGenerated(){
+  const mix = {};
+  curProg.variants[0].e.forEach(id => { const e=EX[id]; if(e) mix[e.cat]=(mix[e.cat]||0)+1; });
+  const out=[];
+  Object.entries(mix).forEach(([c,n])=>{
+    const p = pickPool(c, S.mode).slice().sort(()=>Math.random()-.5);
+    out.push(...p.slice(0,n));
+  });
+  if(out.length<3){ toast("Pas assez d'exercices"); return; }
+  closeSheet(); launch(out.sort(()=>Math.random()-.5), 'Variante ∞');
+}
+
+/* ─────────── MOTEUR DE SÉANCE ─────────── */
+let plan=[], idx=0, round=1, rounds=3, label='', paused=false, finished=false;
+let tTimer=null, tRest=null, tClock=null, tReady=null, tAnim=null;
+let t0=0, pausedMs=0, pauseAt=0, cnt=0, cntTot=0, restLeft=0, restTot=0, doneCount=0;
+let amrapEnd=0, amrapRounds=0;
+const C_EX = 2*Math.PI*57, C_RS = 2*Math.PI*57;
+
+function launch(exos, lbl, opts){
+  opts = opts || {};
+  planFactor = opts.factor || 1; fromPlan = !!opts.plan; doneCats = {};
+  let seq = exos.slice();
+  rounds = LEVELS[S.level].rounds;
+
+  if(curFormat==='tabata'){ rounds = 2; }
+  if(curFormat==='amrap'){ rounds = 99; amrapEnd = Date.now() + genMinFor()*60000; amrapRounds=0; }
+
+  const warm = S.warmup ? pickMob(4,'warm') : [];
+  const cool = S.cooldown ? pickMob(4,'cool') : [];
+  plan = [
+    ...warm.map(e=>({...e, _phase:'warm'})),
+    ...seq.map(e=>({...e, _phase:'work'})),
+  ];
+  coolList = cool;
+  idx=0; round=1; doneCount=0; paused=false; finished=false; pausedMs=0;
+  label = lbl;
+  t0 = Date.now();
+  clearInterval(tClock); tClock = setInterval(updClock, 500);
+  $('#run').classList.add('on');
+  document.body.style.overflow='hidden';
+  keepAwake(true);
+  buildSegs();
+  showReady();
+}
+let coolList=[], doneCats={};
+function genMinFor(){ return genMin || 20; }
+function pickMob(n, kind){
+  const all = byCat('mob');
+  const warmSet = all.filter(e=>e.id.startsWith('mob_'));
+  const coolSet = all.filter(e=>e.id.startsWith('etir_'));
+  const src = (kind==='warm' ? (warmSet.length?warmSet:all) : (coolSet.length?coolSet:all)).slice().sort(()=>Math.random()-.5);
+  return src.slice(0,n);
+}
+
+function workCount(){ return plan.filter(p=>p._phase==='work').length; }
+function buildSegs(){
+  const n = plan.length;
+  $('#segs').innerHTML = Array.from({length:Math.min(n,14)},()=>'<span class="seg"><i></i></span>').join('');
+}
+function updSegs(){
+  const segs = $$('#segs .seg'); if(!segs.length) return;
+  const total = plan.length * (curFormat==='amrap'?1:rounds);
+  const done = (round-1)*plan.length + idx;
+  const ratio = Math.min(1, done/total);
+  const fill = ratio*segs.length;
+  segs.forEach((s,i)=>{ s.querySelector('i').style.width = Math.max(0,Math.min(1, fill-i))*100+'%'; });
+}
+
+/* ---- compte à rebours ---- */
+function showReady(){
+  const e = plan[0];
+  $('#rdy-card').innerHTML = cardHTML(e, 'Premier exercice');
+  say(`Prépare-toi. Premier exercice : ${e.name}.`);
+  $('#ov-ready').classList.add('on');
+  let c = LEVELS[S.level].prep;
+  $('#rdy-n').textContent = c;
+  clearInterval(tReady);
+  tReady = setInterval(()=>{
+    if(paused) return;
+    c--;
+    if(c>0){ $('#rdy-n').textContent=c; if(c<=3){tick();buzz(28);} }
+    else { clearInterval(tReady); go(); buzz(90); $('#ov-ready').classList.remove('on'); loadEx(); }
+  },1000);
+}
+function cardHTML(e, lab){
+  const detail = e.type==='time' ? `${val(e)} secondes` : `${val(e)} répétitions`;
+  const im = (e.img.length || e.gv) ? imgTag(e.img[0] || e.gv) : `<span class="nph">${catIcon(e.cat)}</span>`;
+  return `${im}<span style="flex:1;min-width:0"><span class="nl">${esc(lab)}</span><h4>${esc(e.name)}</h4><p>${detail}</p></span>`;
+}
+const CAT_IC = {push:'💪',pull:'🪢',legs:'🦵',core:'🎯',cardio:'⚡',mob:'🧘'};
+const catIcon = c => CAT_IC[c] || '🏋️';
+
+/* ---- affichage exercice ---- */
+function loadEx(){
+  clearInterval(tTimer); clearInterval(tAnim);
+  const e = plan[idx];
+  if(!e){ endWorkout(); return; }
+
+  const phaseLab = e._phase==='warm' ? 'Échauffement'
+    : e._phase==='cool' ? 'Retour au calme'
+    : curFormat==='amrap' ? `Tour ${amrapRounds+1}`
+    : `Round ${round} / ${rounds}`;
+  $('#run-phase').textContent = `${phaseLab} · ${idx+1}/${plan.length}`;
+  $('#run-name').textContent = `${curProg?curProg.name:''} — ${label}`;
+  $('#ex-mus').textContent = e.muscles;
+  $('#ex-title').textContent = e.name;
+  $('#ex-tip').textContent = e.tip;
+  updSegs();
+
+  renderFig(e);
+
+  // objectif
+  const timed = curFormat==='tabata' || curFormat==='emom';
+  curIsTime = e.type==='time' || timed;
+  $('#repbox').style.display = curIsTime ? 'none':'block';
+  $('#tmr').style.display = curIsTime ? 'block':'none';
+  const L = S.log[e.id] || [], last = L[L.length-1];
+  curKg = null;
+  if(!curIsTime){
+    curReps = val(e);
+    if(!fromPlan && last && last.r > curReps) curReps = last.r;
+    if(isLoaded(e)) curKg = (last && last.kg != null) ? last.kg : defaultKg(e);
+    drawSteppers();
+    $('#nextbtn').textContent = 'TERMINÉ';
+    say(`${e.name}. ${curReps} répétitions.`);
+  } else {
+    let dur = val(e);
+    if(curFormat==='tabata') dur = 20;
+    if(curFormat==='emom') dur = 60;
+    if(curFormat==='emom' && e.type!=='time'){
+      $('#ex-tip').textContent = `${val(e)} répétitions, puis repos jusqu'à la fin de la minute. · ${e.tip}`;
+    }
+    startExTimer(dur);
+    $('#nextbtn').textContent = 'TERMINER';
+    say(curFormat==='emom' && e.type!=='time' ? `${e.name}. ${val(e)} répétitions dans la minute.` : `${e.name}. ${dur} secondes.`);
+  }
+  $('#loghint').textContent = (e._phase==='work' && !timed) ? logHint(e) : '';
+}
+
+/* ---- pilote 3D : mannequin anatomique en temps réel sur trois exercices ---- */
+const M3D = {}; EXERCISES.forEach(e => { if(e.move3d){ Body3D.MOVES[e.id] = e.move3d; M3D[e.id] = e.id; } });
+let b3d = null, b3dState = 'idle', b3dP = null, figToken = 0;
+function loadScript(src){
+  return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
+}
+function ensure3D(){
+  if(b3dState === 'failed') return Promise.reject(new Error('3D indisponible'));
+  if(!b3dP){
+    b3dState = 'loading';
+    b3dP = (async () => {
+      const base = window.__threeBase || 'https://cdn.jsdelivr.net/npm/three@0.147.0/';
+      if(!window.THREE) await loadScript(base + 'build/three.min.js');
+      if(!THREE.GLTFLoader) await loadScript(base + 'examples/js/loaders/GLTFLoader.js');
+      if(!THREE.OrbitControls) await loadScript(base + 'examples/js/controls/OrbitControls.js');
+      const holder = document.createElement('div'); holder.className = 'b3dholder';
+      const api = Body3D.create(holder, 'body.wasm')   /* un fichier glTF binaire : seule l'extension change, les pages publiées ne servent pas .glb */; api.holder = holder;
+      await api.ready; b3d = api; b3dState = 'ready'; return api;
+    })().catch(e => { b3dState = 'failed'; throw e; });
+  }
+  return b3dP;
+}
+function show3D(box, key){
+  return ensure3D().then(api => { box.appendChild(api.holder); api.set(key); api.sleep(false); api.pause(false); api.resize(); return api; });
+}
+function sleep3D(){ if(b3d) b3d.sleep(true); }
+const want3D = e => !!M3D[e.id] && S.v3d !== false && b3dState !== 'failed';
+function toggle3D(){ S.v3d = S.v3d === false; save(); if(plan[idx]) renderFig(plan[idx]); }
+
+/* ---- visuel : mannequin 3D, sinon animation, sinon photos, sinon pictogramme ---- */
+const gvBroken = {};
+function renderFig(e){
+  clearInterval(tAnim);
+  const fig = $('#exfig'), i0=$('#exi0'), i1=$('#exi1'), ic=$('#exicon'), tag=$('#exfig-tag');
+  const box = $('#ex3d'), sw = $('#figsw'), token = ++figToken;
+  fig.classList.remove('noimg','gvfig','b3d');
+  sw.hidden = !M3D[e.id] || b3dState === 'failed'; sw.textContent = S.v3d === false ? 'Voir en 3D' : 'Voir en 2D';
+  if(want3D(e)){
+    fig.classList.add('b3d'); box.hidden = false;
+    ic.style.display='none'; i0.style.display=i1.style.display='none';
+    tag.style.display=''; tag.textContent='3D · fais pivoter';
+    show3D(box, M3D[e.id]).catch(() => { if(token === figToken) renderFig(e); });
+    return;
+  }
+  box.hidden = true; sleep3D();
+  if(e.gv && !gvBroken[e.id]){
+    ic.style.display='none'; tag.style.display=''; tag.textContent='© Gym visual';
+    i0.style.display=''; i1.style.display='none';
+    delete i0.dataset.fb;
+    i0.onerror = () => { gvBroken[e.id]=1; renderFig(e); };
+    i0.src = e.gv; i0.classList.add('show'); i1.classList.remove('show');
+    fig.classList.add('gvfig');
+    return;
+  }
+  if(e.img.length){
+    ic.style.display='none'; tag.style.display='';
+    i0.style.display=i1.style.display='';
+    setImg(i0, e.img[0]); setImg(i1, e.img[1] || e.img[0]);
+    i0.classList.add('show'); i1.classList.remove('show'); tag.textContent='Départ';
+    if(S.anim && e.img.length>1){
+      let f=0;
+      tAnim = setInterval(()=>{
+        if(paused) return;
+        f=1-f;
+        i0.classList.toggle('show', f===0); i1.classList.toggle('show', f===1);
+        tag.textContent = f===0 ? 'Départ' : 'Fin';
+      }, 1100);
+    }
+  } else {
+    fig.classList.add('noimg'); i0.style.display=i1.style.display='none';
+    tag.style.display='none'; ic.style.display=''; ic.textContent = catIcon(e.cat);
+  }
+}
+
+/* ---- suivi : répétitions, charges, records ---- */
+let curReps=0, curKg=null, curIsTime=false;
+const isLoaded = e => e.modes==='g' && /Barbell|Dumbbell|Kettlebell|Goblet|Deadlift|Good_Morning|Lateral_Raise|Military|Renegade/.test(e.src) && !/Band/.test(e.src);
+const defaultKg = e => /Barbell|Deadlift|Good_Morning|Military/.test(e.src) ? 20 : /Kettlebell|Goblet|Renegade/.test(e.src) ? 12 : 8;
+const kgStep = k => k >= 20 ? 2.5 : 1;
+const fmtKg = k => String(k).replace('.', ',');
+function drawSteppers(){
+  $('#repval').textContent = curReps;
+  $('#kgrow').style.display = curKg == null ? 'none' : 'flex';
+  if(curKg != null) $('#kgval').textContent = fmtKg(curKg);
+}
+function adjReps(d){ curReps = Math.max(1, curReps + d); drawSteppers(); }
+function adjKg(d){ curKg = Math.max(0, +(curKg + d*kgStep(curKg + (d<0?-0.01:0))).toFixed(1)); drawSteppers(); }
+const fmtSet = x => x.s ? `${x.s} s` : (x.kg != null ? `${x.r} × ${fmtKg(x.kg)} kg` : `${x.r} rép.`);
+function bestOf(L){
+  if(!L.length) return null;
+  if(L.some(x=>x.kg != null)) return L.filter(x=>x.kg != null).reduce((a,b)=> (b.kg > a.kg || (b.kg === a.kg && b.r > a.r)) ? b : a);
+  if(L.some(x=>x.r)) return L.filter(x=>x.r).reduce((a,b)=> b.r > a.r ? b : a);
+  return L.reduce((a,b)=> (b.s||0) > (a.s||0) ? b : a);
+}
+function logHint(e){
+  const L = S.log[e.id] || [];
+  if(!L.length) return 'Première fois : ajuste les chiffres à ce que tu réalises.';
+  const last = L[L.length-1], best = bestOf(L);
+  let t = `Dernière fois : ${fmtSet(last)} · Record : ${fmtSet(best)}`;
+  const base = e.val[S.level], two = L.slice(-2);
+  if(!fromPlan && e.type!=='time' && two.length===2 && two.every(x=>x.r >= base)){
+    t += last.kg != null ? ` · Essaie ${fmtKg(last.kg + kgStep(last.kg))} kg` : ` · Vise ${last.r + 1}`;
+  }
+  return t;
+}
+function logEx(e){
+  if(curFormat==='tabata' || curFormat==='emom') return;
+  const L = S.log[e.id] = S.log[e.id] || [];
+  if(curIsTime){
+    const s = cntTot - Math.max(cnt, 0);
+    if(s >= 5) L.push({d:Date.now(), s});
+  } else {
+    const x = {d:Date.now(), r:curReps}; if(curKg != null) x.kg = curKg;
+    L.push(x);
+  }
+  if(L.length > 60) L.splice(0, L.length - 60);
+  save();
+}
+function startExTimer(d){
+  cnt=d; cntTot=d;
+  const tm=$('#tmr'); tm.classList.remove('warn');
+  $('#tmrv').textContent=cnt; $('#tmrc').style.strokeDashoffset=0;
+  tTimer = setInterval(()=>{
+    if(paused) return;
+    cnt--;
+    if(cntTot >= 20 && cnt === Math.floor(cntTot/2)) say('Mi-parcours.');
+    $('#tmrv').textContent = Math.max(0,cnt);
+    $('#tmrc').style.strokeDashoffset = C_EX*(1-Math.max(0,cnt)/cntTot);
+    if(cnt<=5) tm.classList.add('warn');
+    if(cnt<=3 && cnt>0){ tick(); buzz(28); }
+    if(cnt<=0){ clearInterval(tTimer); go(); buzz(110); nextEx(); }
+  },1000);
+}
+
+/* ---- navigation séance ---- */
+function nextEx(skipped){
+  clearInterval(tTimer); clearInterval(tAnim);
+  const curEx = plan[idx];
+  if(skipped !== true && curEx){
+    doneCount++;
+    if(curEx._phase === 'work'){ doneCats[curEx.cat] = (doneCats[curEx.cat]||0) + 1; logEx(curEx); }
+  }
+  const last = idx+1 >= plan.length;
+
+  if(curFormat==='amrap' && last){
+    amrapRounds++;
+    if(Date.now() >= amrapEnd){ startCooldownOrEnd(); return; }
+    idx=0; showRest(); return;
+  }
+  if(!last){ idx++; showRest(); return; }
+
+  // fin d'un tour
+  if(round >= rounds){ startCooldownOrEnd(); return; }
+  round++;
+  // les rounds suivants ne refont pas l'échauffement
+  plan = plan.filter(p=>p._phase!=='warm');
+  idx = 0; buildSegs(); showRest();
+}
+function startCooldownOrEnd(){
+  if(coolList.length){
+    plan = coolList.map(e=>({...e,_phase:'cool'}));
+    coolList = [];
+    idx=0; round=1; rounds=1; curFormat='circuit';
+    buildSegs(); showRest();
+  } else endWorkout();
+}
+function showRest(){
+  const e = plan[idx]; if(!e){ endWorkout(); return; }
+  let r = S.rest;
+  if(curFormat==='tabata') r=10;
+  if(curFormat==='emom') r=0;
+  if(e._phase==='cool' || e._phase==='warm') r=Math.min(r,10);
+  if(r<=0){ loadEx(); return; }
+  $('#rest-card').innerHTML = cardHTML(e, 'Prochain exercice');
+  say(`Repos. Ensuite : ${e.name}.`);
+  $('#ov-rest').classList.add('on');
+  restTot=r; restLeft=r;
+  $('#restv').textContent=restLeft; $('#restc').style.strokeDashoffset=0;
+  clearInterval(tRest);
+  tRest = setInterval(()=>{
+    if(paused) return;
+    restLeft--;
+    $('#restv').textContent=Math.max(0,restLeft);
+    $('#restc').style.strokeDashoffset = C_RS*(1-Math.max(0,restLeft)/restTot);
+    if(restLeft<=3 && restLeft>0){ tick(); buzz(28); }
+    if(restLeft<=0) skipRest();
+  },1000);
+}
+function skipRest(){ clearInterval(tRest); $('#ov-rest').classList.remove('on'); go(); loadEx(); }
+function addRest(s){ restLeft+=s; restTot=Math.max(restTot,restLeft); $('#restv').textContent=restLeft; }
+
+/* Le guide gèle la séance sans afficher l'écran de pause,
+   qui passerait par-dessus la fiche. */
+let guideHeld=false;
+function openGuide(){
+  const e = plan[idx];
+  if(!e){ toast('Aucun exercice en cours'); return; }
+  if(!paused){ paused=true; pauseAt=Date.now(); guideHeld=true; $('#pbtn').textContent='▶'; }
+  showDetail(e.id, true);
+}
+function resumeFromGuide(){
+  closeSheet();
+  if(guideHeld){ guideHeld=false; paused=false; if(pauseAt){ pausedMs+=Date.now()-pauseAt; pauseAt=0; } $('#pbtn').textContent='❚❚'; }
+  document.body.style.overflow='hidden';
+}
+function swapEx(){
+  const cur = plan[idx];
+  let p = pool(cur.cat, S.mode).filter(e=>e.id!==cur.id && !plan.some(x=>x.id===e.id));
+  if(!p.length) p = pool(cur.cat, S.mode).filter(e=>e.id!==cur.id);
+  if(!p.length){ toast('Aucun remplaçant disponible'); return; }
+  const n = p[Math.floor(Math.random()*p.length)];
+  plan[idx] = {...n, _phase:cur._phase};
+  toast('Remplacé par ' + n.name);
+  loadEx();
+}
+
+function togglePause(){
+  paused=!paused;
+  $('#ov-pause').classList.toggle('on', paused);
+  $('#pbtn').textContent = paused ? '▶' : '❚❚';
+  if(b3d) b3d.pause(paused);
+  if(paused){ pauseAt=Date.now(); hush(); } else if(pauseAt){ pausedMs += Date.now()-pauseAt; pauseAt=0; }
+}
+function askQuit(){
+  if(doneCount===0){ hardStop(); hush(); sleep3D(); planFactor = 1; fromPlan = false; $('#run').classList.remove('on'); document.body.style.overflow=''; keepAwake(false); return; }
+  if(!paused) togglePause();
+}
+function updClock(){
+  if(paused) return;
+  const s = Math.floor((Date.now()-t0-pausedMs)/1000);
+  $('#run-clock').textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  if(curFormat==='amrap' && amrapEnd){
+    const left = Math.max(0, Math.ceil((amrapEnd-Date.now())/1000));
+    $('#run-clock').textContent = `⏳ ${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+  }
+}
+function hardStop(){ [tTimer,tRest,tClock,tReady,tAnim].forEach(clearInterval); }
+
+function endWorkout(early){
+  if(finished) return; finished=true;
+  hardStop();
+  ['#ov-rest','#ov-pause','#ov-ready'].forEach(s=>$(s).classList.remove('on'));
+  paused=false;
+  const mins = Math.max(1, Math.round((Date.now()-t0-pausedMs)/60000));
+  const entry = {d:Date.now(), m:mins, ex:doneCount, name:(curProg?curProg.name:'Séance'), v:label, mode:S.mode, early:!!early, cats:doneCats};
+  if(fromPlan && !early && S.tplan) S.tplan.done++;
+  say(early ? 'Séance arrêtée.' : 'Séance terminée. Bien joué.');
+  S.hist.unshift(entry); S.hist = S.hist.slice(0,120); save();
+  const st = computeStats();
+  $('#dn-lab').textContent = early ? 'Séance interrompue' : 'Séance terminée';
+  $('#dn-title').textContent = early ? 'DÉJÀ ÇA' : 'BIEN JOUÉ';
+  $('#dn-sub').textContent = early
+    ? `${entry.name} — chaque exercice compte. Reviens plus fort.`
+    : `${entry.name} · ${label}. ${st.streak>1?`${st.streak} jours d'affilée 🔥`:'Première pierre posée.'}`;
+  $('#dn-min').textContent = mins;
+  $('#dn-ex').textContent = doneCount;
+  $('#dn-kcal').textContent = Math.round(mins*7.5);
+  $('#dn-streak').textContent = st.streak;
+  $('#ov-done').classList.add('on');
+  chime(); buzz([60,50,120]);
+  keepAwake(false);
+}
+function closeDone(){
+  planFactor = 1; fromPlan = false; sleep3D();
+  $('#ov-done').classList.remove('on');
+  $('#run').classList.remove('on');
+  document.body.style.overflow='';
+  renderHome(); renderStats();
+}
+
+/* ─────────── BIBLIOTHÈQUE ─────────── */
+let libMode='all', libCat='all', libQ='';
+function renderLibFilters(){
+  $('#libmodes').innerHTML = [['all','Tous'],['h','🏠 Maison'],['s','🏗️ Street'],['g','🏋️ Matériel']]
+    .map(([k,n])=>`<button class="chip ${libMode===k?'on':''}" onclick="libMode='${k}';renderLib()">${n}</button>`).join('');
+  $('#libcats').innerHTML = [['all','Tout'],...Object.entries(CAT_FR)]
+    .map(([k,n])=>`<button class="chip ${libCat===k?'on':''}" onclick="libCat='${k}';renderLib()">${n}</button>`).join('');
+}
+function renderLib(){
+  renderLibFilters();
+  const q = libQ.trim().toLowerCase();
+  const list = EXERCISES.filter(e =>
+    (libMode==='all' || e.modes.includes(libMode)) &&
+    (libCat==='all' || e.cat===libCat) &&
+    (!q || e.name.toLowerCase().includes(q) || e.muscles.toLowerCase().includes(q))
+  );
+  $('#libcount').textContent = `${list.length} exercice${list.length>1?'s':''}`;
+  $('#exlist').innerHTML = list.length ? list.map(e=>`
+    <button class="exrow" onclick="showDetail('${e.id}')">
+      ${(e.img.length || e.gv)? imgTag(e.img[0] || e.gv) :`<span class="ph">${catIcon(e.cat)}</span>`}
+      <span class="eb">
+        <h4>${esc(e.name)}</h4>
+        <div class="mu">${esc(e.muscles)}</div>
+        <span class="tags">
+          <span class="tg cat-${e.cat}">${CAT_FR[e.cat]}</span>${M3D[e.id] ? '<span class="tg t3d">3D</span>' : ''}
+          ${e.modes==='hsg' ? '' : [...e.modes].map(m=>`<span class="tg">${m==='h'?'Maison':m==='s'?'Street':'Matériel'}</span>`).join('')}
+        </span>
+      </span>
+    </button>`).join('')
+    : `<p class="empty">Aucun exercice ne correspond.<br>Essaie un autre mot ou enlève un filtre.</p>`;
+}
+$('#q').oninput = e => { libQ=e.target.value; $('#qclear').style.display = libQ?'block':'none'; renderLib(); };
+$('#qclear').onclick = () => { libQ=''; $('#q').value=''; $('#qclear').style.display='none'; renderLib(); };
+
+let detAnim=null;
+function showDetail(id, fromRun){
+  const e = EX[id]; if(!e) return;
+  clearInterval(detAnim);
+  const fig = want3D(e) ? `<div class="detfig b3d" id="det3d"><span class="exfig-tag">3D · fais pivoter</span></div>`
+    : e.gv ? `<div class="detfig"><img src="${e.gv}" class="show" alt=""><span class="exfig-tag">© Gym visual</span></div>`
+    : e.img.length
+    ? `<div class="detfig">${imgTag(e.img[0], 'id="d0" class="show"')}${imgTag(e.img[1]||e.img[0], 'id="d1"')}</div>`
+    : `<div class="detfig noimg">${catIcon(e.cat)}</div>`;
+  const tgt = e.type==='time' ? 'secondes' : 'répétitions';
+  $('#sheet').innerHTML = `<div class="grabber"></div>
+    <div class="sheet-head">
+      <div><h3>${esc(e.name.toUpperCase())}</h3><p>${esc(e.muscles)}</p></div>
+      <button class="xbtn" onclick="closeSheet()">✕</button>
+    </div>
+    ${fig}
+    <div class="kv">
+      <div class="kvi"><i>Catégorie</i><b>${CAT_FR[e.cat]}</b></div>
+      <div class="kvi"><i>Objectif</i><b>${val(e)} ${tgt}</b></div>
+      <div class="kvi"><i>Terrain</i><b>${(e.modes==='hsg' ? 'Partout' : [...e.modes].map(m=>({h:'Maison',s:'Street',g:'Matériel'}[m])).join(' · '))}</b></div>
+    </div>
+    <div class="optlab">Point technique</div>
+    <p class="sub" style="margin-bottom:16px">${esc(e.tip)}</p>
+    ${(e.steps && e.steps.length) ? `<div class="optlab">Exécution</div><ol class="steps">${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+    ${fromRun?'':`<button class="btn btn-gh btn-sm" onclick="closeSheet()">Fermer</button>`}
+    ${fromRun?`<button class="btn btn-acc btn-sm" onclick="resumeFromGuide()">Reprendre la séance</button>`:''}`;
+  openSheet();
+  if(want3D(e)){
+    show3D($('#det3d'), M3D[e.id]).catch(() => { if($('#det3d')) showDetail(id, fromRun); });
+    return;
+  }
+  if(!e.gv && e.img.length>1){
+    let f=0;
+    detAnim = setInterval(()=>{ const a=$('#d0'),b=$('#d1'); if(!a||!b){clearInterval(detAnim);return;}
+      f=1-f; a.classList.toggle('show',f===0); b.classList.toggle('show',f===1); },1100);
+  }
+}
+
+/* ─────────── STATS ─────────── */
+function dayKey(ts){ const d=new Date(ts); return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); }
+function computeStats(){
+  const h=S.hist;
+  const days=[...new Set(h.map(x=>dayKey(x.d)))];
+  let streak=0;
+  const t=new Date(); t.setHours(0,0,0,0);
+  let cur=new Date(t);
+  if(!days.includes(dayKey(cur))) cur.setDate(cur.getDate()-1);
+  while(days.includes(dayKey(cur))){ streak++; cur.setDate(cur.getDate()-1); }
+  // record
+  const sorted=[...days].map(k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m,d).getTime();}).sort((a,b)=>a-b);
+  let best=0,run=0,prev=null;
+  sorted.forEach(ts=>{ if(prev!==null && ts-prev<=864e5*1.5) run++; else run=1; prev=ts; best=Math.max(best,run); });
+  const week=h.filter(x=>x.d>=new Date().setHours(0,0,0,0)-6*864e5);
+  return {total:h.length, mins:h.reduce((s,x)=>s+x.m,0), streak, best, week:week.length,
+          weekMins:week.reduce((s,x)=>s+x.m,0)};
+}
+function renderHome(){
+  const st=computeStats();
+  $('#st-streak').textContent=st.streak;
+  $('#st-min').textContent=st.weekMins;
+  $('#st-tot').textContent=st.week;
+  $('#wkdone').textContent=st.week;
+  const ratio=Math.min(1, st.week/4);
+  $('#wkring').style.strokeDashoffset = 207.3*(1-ratio);
+  const hr=new Date().getHours();
+  $('#greet').textContent = hr<12?'Bonjour — prêt ?' : hr<18?'Bon après-midi' : 'Bonsoir — dernière ligne droite';
+  $('#mode-note').textContent = MODE_NOTE[S.mode];
+  $$('#modes .mode').forEach(x=>x.classList.toggle('on', x.dataset.m===S.mode));
+  renderPrograms(); renderPlan();
+}
+function renderStats(){
+  renderMuscles(); renderRecords();
+  const st=computeStats();
+  $('#k-tot').textContent=st.total; $('#k-min').textContent=st.mins;
+  $('#k-streak').textContent=st.streak; $('#k-best').textContent=st.best;
+  const D=['D','L','M','M','J','V','S'];
+  const today=new Date(); today.setHours(0,0,0,0);
+  const buckets=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(today); d.setDate(d.getDate()-i);
+    const m=S.hist.filter(x=>dayKey(x.d)===dayKey(d.getTime())).reduce((s,x)=>s+x.m,0);
+    buckets.push({l:D[d.getDay()], m});
+  }
+  const max=Math.max(30,...buckets.map(b=>b.m));
+  $('#bars').innerHTML=buckets.map(b=>`<div class="bar ${b.m?'has':''}">
+     <div class="bf" style="height:${Math.max(3,(b.m/max)*100)}%"></div><span>${b.l}</span></div>`).join('');
+  $('#hist').innerHTML = S.hist.length ? S.hist.slice(0,25).map(x=>{
+    const d=new Date(x.d);
+    return `<div class="hrow">
+      <div class="hd"><b>${d.getDate()}</b><i>${d.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}</i></div>
+      <div class="hb"><h4>${esc(x.name)}${x.early?' · arrêtée':''}</h4><p>${esc(x.v||'')} · ${MODE_FR[x.mode]||''}</p></div>
+      <div class="hv">${x.m} min</div></div>`;
+  }).join('') : `<p class="empty">Aucune séance enregistrée.<br>Ta première s'affichera ici.</p>`;
+}
+function renderMuscles(){
+  const since = new Date().setHours(0,0,0,0) - 6*864e5, tot = {};
+  S.hist.filter(x=>x.d >= since && x.cats).forEach(x=>Object.entries(x.cats).forEach(([c,n])=>tot[c]=(tot[c]||0)+n));
+  const cats = ['push','pull','legs','core','cardio'], max = Math.max(1, ...cats.map(c=>tot[c]||0));
+  const missing = cats.filter(c=>!tot[c]).map(c=>CAT_FR[c].toLowerCase());
+  $('#musc').innerHTML = cats.map(c=>`<div class="mrow"><span>${CAT_FR[c]}</span><div class="mbar"><i class="cat-${c}" style="width:${((tot[c]||0)/max)*100}%"></i></div><b>${tot[c]||0}</b></div>`).join('')
+    + `<p class="mnote">${Object.keys(tot).length ? (missing.length ? `Pas encore travaillé cette semaine : ${missing.join(', ')}.` : 'Tous les groupes ont été travaillés cette semaine.') : 'Exercices réalisés par groupe, sur 7 jours. Rien pour l’instant.'}</p>`;
+}
+function renderRecords(){
+  const rows = Object.entries(S.log).filter(([id,L])=>EX[id] && L.length)
+    .sort((a,b)=>b[1][b[1].length-1].d - a[1][a[1].length-1].d).slice(0,15);
+  $('#recs').innerHTML = rows.length ? rows.map(([id,L])=>`<div class="hrow">
+      <div class="hb"><h4>${esc(EX[id].name)}</h4><p>Dernière fois : ${fmtSet(L[L.length-1])} · ${L.length} série${L.length>1?'s':''} notée${L.length>1?'s':''}</p></div>
+      <div class="hv">${fmtSet(bestOf(L))}</div></div>`).join('')
+    : `<p class="empty">Tes records apparaîtront ici dès la première séance.</p>`;
+}
+
+/* Les boîtes de dialogue natives sont inertes dans une page publiée :
+   la confirmation se fait sur un second clic du bouton lui-même. */
+function armConfirm(btn, label, done){
+  if(btn._armed){ clearTimeout(btn._t); btn._armed=false; btn.textContent=btn._orig; done(); return; }
+  btn._orig = btn._orig || btn.textContent;
+  btn._armed = true; btn.textContent = label;
+  btn._t = setTimeout(()=>{ btn._armed=false; btn.textContent=btn._orig; }, 4000);
+}
+$('#clearhist').onclick = e => armConfirm(e.currentTarget, 'Confirmer ?', () => {
+  S.hist=[]; save(); renderStats(); renderHome(); toast('Historique effacé');
+});
+
+/* ─────────── RÉGLAGES ─────────── */
+function renderSettings(){
+  $('#setlevel').innerHTML = LEVELS.map((l,i)=>
+    `<button class="opt ${S.level===i?'on':''}" onclick="S.level=${i};save();renderSettings();renderHome()">${l.n}</button>`).join('');
+  $('#setrest').innerHTML = [10,15,20,30,45,60].map(r=>
+    `<button class="opt ${S.rest===r?'on':''}" onclick="S.rest=${r};save();renderSettings();renderHome()">${r} s</button>`).join('');
+  $$('.sw').forEach(s=>s.classList.toggle('on', !!S[s.dataset.k]));
+}
+$$('.sw').forEach(s => s.onclick = () => { S[s.dataset.k]=!S[s.dataset.k]; save(); renderSettings(); renderHome(); });
+$('#resetall').onclick = e => armConfirm(e.currentTarget, 'Tout effacer — confirmer ?', () => {
+  S=fresh(); save(); renderSettings(); renderHome(); renderStats(); renderLib(); toast('Application réinitialisée');
+});
+
+/* ─────────── INIT ─────────── */
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden && $('#run').classList.contains('on') && !paused && !finished) togglePause(); });
+document.addEventListener('keydown', e=>{
+  if(!$('#run').classList.contains('on')) return;
+  if(e.code==='Space'){ e.preventDefault(); if($('#ov-rest').classList.contains('on')) skipRest(); else nextEx(); }
+  if(e.code==='KeyP') togglePause();
+});
+(function preload(){
+  const first = EXERCISES.filter(e=>e.img.length).slice(0,24);
+  first.forEach(e=>{ const i=new Image(); i.onerror=()=>{ i.onerror=null; i.src=REMOTE+e.img[0].replace(/^img\//,''); }; i.src=e.img[0]; });
+})();
+renderHome(); renderSettings(); renderLibFilters(); renderLib(); renderStats();
+console.log('FORGE prêt —', EXERCISES.length, 'exercices,', EXERCISES.filter(e=>e.img.length).length, 'illustrés');
+</script>

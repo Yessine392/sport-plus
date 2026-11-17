@@ -1,0 +1,15 @@
+{
+  "id": "box_jump_avant",
+  "name": "Box jump avant",
+  "cat": "legs",
+  "modes": "sg",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [6, 10, 16],
+  "tip": "Atterris en squat, jamais jambes tendues.",
+  "img": [
+    "img/Front_Box_Jump/0.jpg",
+    "img/Front_Box_Jump/1.jpg"
+  ],
+  "src": "Front_Box_Jump"
+}

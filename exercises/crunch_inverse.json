@@ -1,0 +1,22 @@
+{
+  "id": "crunch_inverse",
+  "name": "Crunch inversé",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Bas des abdos",
+  "type": "reps",
+  "val": [10, 16, 25],
+  "tip": "Enroule le bassin vers le haut, ce ne sont pas les jambes qui tirent.",
+  "img": [
+    "img/Reverse_Crunch/0.jpg",
+    "img/Reverse_Crunch/1.jpg"
+  ],
+  "src": "Reverse_Crunch",
+  "gv": "gv/0872.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les bras tendus le long du corps.",
+    "Fléchis les genoux et décolle les pieds du sol en amenant tes cuisses perpendiculaires au sol.",
+    "Contracte tes abdominaux et enroule tes hanches en les décollant du sol, en ramenant tes genoux vers ta poitrine.",
+    "Marque une pause en haut, puis abaisse lentement tes hanches pour revenir à la position de départ."
+  ]
+}

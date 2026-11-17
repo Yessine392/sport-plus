@@ -1,0 +1,237 @@
+<div class="app">
+
+  <!-- ══════════ ACCUEIL ══════════ -->
+  <section class="view on" id="v-home">
+    <span class="eyebrow" id="greet">Prêt à t'entraîner</span>
+    <h1 class="page">FORGE</h1>
+    <p class="sub">129 exercices, dont 105 animés avec les muscles sollicités. Trois terrains : chez toi, au parc, en salle.</p>
+
+    <div class="modes" id="modes">
+      <button class="mode on" data-m="h"><span class="mi">🏠</span><span class="mn">Maison</span></button>
+      <button class="mode" data-m="s"><span class="mi">🏗️</span><span class="mn">Street</span></button>
+      <button class="mode" data-m="g"><span class="mi">🏋️</span><span class="mn">Matériel</span></button>
+    </div>
+    <p class="mode-note" id="mode-note"></p>
+
+    <div class="hero">
+      <div class="hero-row">
+        <div class="ring-wrap">
+          <svg width="76" height="76" viewBox="0 0 76 76">
+            <circle cx="38" cy="38" r="33" fill="none" stroke="#242932" stroke-width="6"/>
+            <circle id="wkring" cx="38" cy="38" r="33" fill="none" stroke="#D7FF3E" stroke-width="6"
+                    stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3"
+                    style="transition:stroke-dashoffset .8s cubic-bezier(.3,.8,.3,1)"/>
+          </svg>
+          <div class="rv"><b id="wkdone">0</b><i>/ 4 sem.</i></div>
+        </div>
+        <div style="flex:1">
+          <div class="eyebrow mut">Cette semaine</div>
+          <div class="hero-stats">
+            <div class="hs"><b id="st-streak">0</b><i>🔥 Série</i></div>
+            <div class="hs"><b id="st-min">0</b><i>Minutes</i></div>
+            <div class="hs"><b id="st-tot">0</b><i>Séances</i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tplan"></div>
+
+    <div class="sec-head">
+      <h2 class="sec">Programmes</h2>
+      <span class="eyebrow mut" id="prog-count"></span>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+
+    <div class="sec-head"><h2 class="sec">Sur mesure</h2></div>
+    <button class="gencard" onclick="openGenerator()">
+      <span class="gi">🎲</span>
+      <span style="flex:1">
+        <h4>Générer une séance</h4>
+        <p>Choisis la durée et les groupes musculaires, l'app compose le reste.</p>
+      </span>
+      <span style="color:var(--txt3);font-size:18px">›</span>
+    </button>
+
+    <p class="note">Visuels et données issus de <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> — domaine public (Unlicense). Animations © Gym visual — gymvisual.com, pour un usage personnel. Mannequin 3D : Écorché (Charleeh), BodyParts3D, Z-Anatomy — CC BY-SA 4.0. Cette app ne remplace pas un coach : en cas de douleur, arrête-toi.</p>
+  </section>
+
+  <!-- ══════════ EXPLORER ══════════ -->
+  <section class="view" id="v-lib">
+    <span class="eyebrow">Bibliothèque</span>
+    <h1 class="page">EXPLORER</h1>
+    <div class="search">
+      <span style="color:var(--txt3)">🔍</span>
+      <input id="q" type="search" placeholder="Pompes, traction, fessiers…" autocomplete="off">
+      <button id="qclear" style="color:var(--txt3);display:none;font-size:15px">✕</button>
+    </div>
+    <div class="chips" id="libmodes"></div>
+    <div class="chips" id="libcats" style="margin-top:7px"></div>
+    <p class="eyebrow mut" id="libcount" style="margin:14px 2px 0"></p>
+    <div class="exlist" id="exlist"></div>
+  </section>
+
+  <!-- ══════════ STATS ══════════ -->
+  <section class="view" id="v-stats">
+    <span class="eyebrow">Progression</span>
+    <h1 class="page">STATS</h1>
+    <div class="statgrid">
+      <div class="stat acc"><b id="k-tot">0</b><i>Séances totales</i></div>
+      <div class="stat"><b id="k-min">0</b><i>Minutes cumulées</i></div>
+      <div class="stat"><b id="k-streak">0</b><i>Série actuelle 🔥</i></div>
+      <div class="stat"><b id="k-best">0</b><i>Record de série</i></div>
+    </div>
+    <div class="sec-head"><h2 class="sec">7 derniers jours</h2><span class="eyebrow mut">Minutes</span></div>
+    <div class="bars" id="bars"></div>
+    <div class="sec-head"><h2 class="sec">Groupes travaillés</h2><span class="eyebrow mut">7 jours</span></div>
+    <div id="musc"></div>
+    <div class="sec-head"><h2 class="sec">Records</h2></div>
+    <div class="hist" id="recs"></div>
+    <div class="sec-head"><h2 class="sec">Historique</h2><button id="clearhist">Effacer</button></div>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <!-- ══════════ RÉGLAGES ══════════ -->
+  <section class="view" id="v-set">
+    <span class="eyebrow">Préférences</span>
+    <h1 class="page">RÉGLAGES</h1>
+
+    <div class="sec-head"><h2 class="sec">Niveau</h2></div>
+    <div class="optrow" id="setlevel"></div>
+
+    <div class="sec-head"><h2 class="sec">Séance</h2></div>
+    <div class="tog"><div><div class="tl">Échauffement</div><div class="td">Ajoute 4 mouvements de mobilité au début</div></div><div class="sw on" data-k="warmup"></div></div>
+    <div class="tog"><div><div class="tl">Étirements</div><div class="td">Ajoute 4 étirements à la fin</div></div><div class="sw on" data-k="cooldown"></div></div>
+    <div class="tog"><div><div class="tl">Signaux sonores</div><div class="td">Bips de décompte et de transition</div></div><div class="sw on" data-k="sound"></div></div>
+    <div class="tog"><div><div class="tl">Coach vocal</div><div class="td">Annonce l'exercice, l'objectif et le repos à voix haute</div></div><div class="sw on" data-k="voice"></div></div>
+    <div class="tog"><div><div class="tl">Vibrations</div><div class="td">Retour haptique sur mobile</div></div><div class="sw on" data-k="haptic"></div></div>
+    <div class="tog"><div><div class="tl">Visuels animés</div><div class="td">Alterne départ et fin sur les exercices en photo</div></div><div class="sw on" data-k="anim"></div></div>
+    <div class="tog"><div><div class="tl">Écran toujours allumé</div><div class="td">Empêche la mise en veille pendant la séance</div></div><div class="sw on" data-k="wake"></div></div>
+
+    <div class="sec-head"><h2 class="sec">Repos entre exercices</h2></div>
+    <div class="optrow" id="setrest"></div>
+
+    <p class="note">Tes données restent sur cet appareil (stockage local du navigateur). Aucun compte, aucun envoi.</p>
+    <button class="btn btn-gh btn-sm" style="margin-top:14px" id="resetall">Réinitialiser l'application</button>
+  </section>
+
+  <!-- ══════════ TABBAR ══════════ -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab on" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6.5 6.5h2v11h-2zM15.5 6.5h2v11h-2zM8.5 12h7M3.5 9.5v5M20.5 9.5v5" stroke-linecap="round"/></svg><span>Séance</span></button>
+    <button class="tab" data-v="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7" stroke-linecap="round"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><span>Explorer</span></button>
+    <button class="tab" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round"/></svg><span>Stats</span></button>
+    <button class="tab" data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1v.2a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00-1.1-2.7H3a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1h.2a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Réglages</span></button>
+  </nav>
+</div>
+
+<!-- ══════════ FEUILLE VARIANTES / DÉTAIL ══════════ -->
+<div class="sheet-bg" id="sheetbg"><div class="sheet" id="sheet"></div></div>
+
+<!-- ══════════ SÉANCE ══════════ -->
+<div id="run">
+  <div class="run-top">
+    <div class="run-meta">
+      <div class="r1" id="run-phase">Exercice 1 / 8</div>
+      <div class="r2" id="run-name">—</div>
+    </div>
+    <div class="run-ctl">
+      <span class="clock" id="run-clock">00:00</span>
+      <button class="icbtn" onclick="togglePause()" id="pbtn">❚❚</button>
+      <button class="icbtn" onclick="askQuit()">✕</button>
+    </div>
+  </div>
+  <div class="segs" id="segs"></div>
+
+  <div class="run-main">
+    <figure class="exfig" id="exfig">
+      <span class="exfig-tag" id="exfig-tag">Départ</span>
+      <img id="exi0" alt=""><img id="exi1" alt="">
+      <div id="ex3d" hidden></div>
+      <button class="figsw" id="figsw" onclick="toggle3D()" hidden>Voir en 2D</button>
+      <span class="bigicon" id="exicon" style="display:none">💪</span>
+    </figure>
+
+    <div class="exinfo">
+      <div class="m" id="ex-mus">—</div>
+      <h2 id="ex-title">—</h2>
+      <p class="tip" id="ex-tip">—</p>
+    </div>
+
+    <div class="target">
+      <div class="repbox" id="repbox">
+        <div class="stp"><button class="stb" onclick="adjReps(-1)" aria-label="Une répétition de moins">−</button><div><b id="repval">15</b><i id="replab">Répétitions</i></div><button class="stb" onclick="adjReps(1)" aria-label="Une répétition de plus">+</button></div>
+        <div class="stp kg" id="kgrow"><button class="stb" onclick="adjKg(-1)" aria-label="Moins de charge">−</button><div><b id="kgval">10</b><i>kg</i></div><button class="stb" onclick="adjKg(1)" aria-label="Plus de charge">+</button></div>
+      </div>
+      <div class="tmr" id="tmr" style="display:none">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <circle class="bgc" cx="64" cy="64" r="57"/>
+          <circle class="fgc" id="tmrc" cx="64" cy="64" r="57" stroke-dasharray="358.1" stroke-dashoffset="0"/>
+        </svg>
+        <div class="tv" id="tmrv">30</div>
+      </div>
+    </div>
+    <p class="loghint" id="loghint"></p>
+  </div>
+
+  <div class="run-bot">
+    <button class="btn btn-acc" id="nextbtn" onclick="nextEx()">TERMINÉ</button>
+    <div class="row">
+      <button class="btn btn-gh btn-sm" onclick="nextEx(true)">Passer</button>
+      <button class="btn btn-gh btn-sm" onclick="swapEx()">Remplacer</button>
+      <button class="btn btn-gh btn-sm" onclick="openGuide()">Guide</button>
+    </div>
+  </div>
+</div>
+
+<!-- COMPTE À REBOURS -->
+<div class="ovl" id="ov-ready">
+  <div class="ol">Prépare-toi</div>
+  <div class="bignum" id="rdy-n">5</div>
+  <div class="nextcard" id="rdy-card"></div>
+</div>
+
+<!-- REPOS -->
+<div class="ovl" id="ov-rest">
+  <div class="ol">Récupération</div>
+  <div class="ot">REPOS</div>
+  <div class="tmr" style="margin-bottom:18px">
+    <svg width="128" height="128" viewBox="0 0 128 128">
+      <circle class="bgc" cx="64" cy="64" r="57"/>
+      <circle class="fgc" id="restc" cx="64" cy="64" r="57" stroke-dasharray="358.1" stroke-dashoffset="0"/>
+    </svg>
+    <div class="tv" id="restv">20</div>
+  </div>
+  <div class="nextcard" id="rest-card"></div>
+  <div class="acts">
+    <button class="btn btn-acc btn-sm" onclick="skipRest()">Passer le repos</button>
+    <button class="btn btn-gh btn-sm" onclick="addRest(15)">+ 15 secondes</button>
+  </div>
+</div>
+
+<!-- PAUSE -->
+<div class="ovl" id="ov-pause">
+  <div class="ol">Séance suspendue</div>
+  <div class="ot">PAUSE</div>
+  <div class="acts">
+    <button class="btn btn-acc" onclick="togglePause()">REPRENDRE</button>
+    <button class="btn btn-gh btn-sm" onclick="endWorkout(true)">Terminer la séance</button>
+  </div>
+</div>
+
+<!-- FIN -->
+<div class="ovl" id="ov-done">
+  <div class="ol" id="dn-lab">Séance terminée</div>
+  <div class="ot" id="dn-title">BIEN JOUÉ</div>
+  <p class="sub" id="dn-sub" style="max-width:300px;margin-bottom:24px"></p>
+  <div class="statgrid" style="width:100%;max-width:330px;margin:0">
+    <div class="stat acc"><b id="dn-min">0</b><i>Minutes</i></div>
+    <div class="stat"><b id="dn-ex">0</b><i>Exercices</i></div>
+    <div class="stat"><b id="dn-kcal">0</b><i>≈ Kcal</i></div>
+    <div class="stat"><b id="dn-streak">0</b><i>Série 🔥</i></div>
+  </div>
+  <div class="acts">
+    <button class="btn btn-acc" onclick="closeDone()">TERMINER</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>

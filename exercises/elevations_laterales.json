@@ -1,0 +1,22 @@
+{
+  "id": "elevations_laterales",
+  "name": "Élévations latérales",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Deltoïdes latéraux",
+  "type": "reps",
+  "val": [10, 15, 20],
+  "tip": "Monte jusqu'à l'horizontale, pas plus haut. Mène par le coude.",
+  "img": [
+    "img/Side_Lateral_Raise/0.jpg",
+    "img/Side_Lateral_Raise/1.jpg"
+  ],
+  "src": "Side_Lateral_Raise",
+  "gv": "gv/0334.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et tiens un haltère dans chaque main, paumes tournées vers ton corps.",
+    "Garde le dos droit et gaine ta sangle abdominale.",
+    "Lève tes bras sur les côtés jusqu'à ce qu'ils soient parallèles au sol, en gardant une légère flexion dans tes coudes.",
+    "Marque une pause en haut, puis abaisse lentement tes bras pour revenir à la position de départ."
+  ]
+}

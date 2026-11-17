@@ -1,0 +1,15 @@
+{
+  "id": "box_jumps_lateraux",
+  "name": "Box jumps latéraux",
+  "cat": "legs",
+  "modes": "sg",
+  "muscles": "Explosivité latérale",
+  "type": "reps",
+  "val": [6, 10, 16],
+  "tip": "Travaille la puissance de côté, souvent négligée.",
+  "img": [
+    "img/Lateral_Box_Jump/0.jpg",
+    "img/Lateral_Box_Jump/1.jpg"
+  ],
+  "src": "Lateral_Box_Jump"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sprawls",
+  "name": "Sprawls",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Full body",
+  "type": "reps",
+  "val": [8, 12, 18],
+  "tip": "Burpee sans pompe ni saut : le cardio sans l'usure.",
+  "img": [],
+  "src": ""
+}

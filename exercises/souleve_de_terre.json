@@ -1,0 +1,23 @@
+{
+  "id": "souleve_de_terre",
+  "name": "Soulevé de terre",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Chaîne postérieure",
+  "type": "reps",
+  "val": [5, 8, 12],
+  "tip": "Barre au-dessus du milieu du pied, dos neutre, pousse le sol.",
+  "img": [
+    "img/Barbell_Deadlift/0.jpg",
+    "img/Barbell_Deadlift/1.jpg"
+  ],
+  "src": "Barbell_Deadlift",
+  "gv": "gv/0032.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et la barre au sol devant toi.",
+    "Fléchis les genoux et bascule au niveau des hanches pour abaisser ton torse et saisir la barre en prise pronation, les mains légèrement plus écartées que la largeur des épaules.",
+    "Garde le dos droit et la poitrine relevée pendant que tu pousses sur tes talons pour soulever la barre du sol, en étendant tes hanches et tes genoux.",
+    "En te redressant, contracte tes fessiers et garde ta sangle abdominale gainée.",
+    "Abaisse la barre jusqu'au sol en fléchissant les hanches et les genoux, en gardant ton dos droit."
+  ]
+}

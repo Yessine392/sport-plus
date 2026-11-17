@@ -1,0 +1,15 @@
+{
+  "id": "elevations_elastique",
+  "name": "Élévations élastique",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Deltoïdes",
+  "type": "reps",
+  "val": [12, 18, 25],
+  "tip": "Tension constante : l'élastique durcit en fin de mouvement.",
+  "img": [
+    "img/Lateral_Raise_-_With_Bands/0.jpg",
+    "img/Lateral_Raise_-_With_Bands/1.jpg"
+  ],
+  "src": "Lateral_Raise_-_With_Bands"
+}

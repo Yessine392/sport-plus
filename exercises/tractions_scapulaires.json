@@ -1,0 +1,22 @@
+{
+  "id": "tractions_scapulaires",
+  "name": "Tractions scapulaires",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Trapèzes · Omoplates",
+  "type": "reps",
+  "val": [6, 10, 15],
+  "tip": "Bras tendus : seules les omoplates bougent. Base de toute traction.",
+  "img": [
+    "img/Scapular_Pull-Up/0.jpg",
+    "img/Scapular_Pull-Up/1.jpg"
+  ],
+  "src": "Scapular_Pull-Up",
+  "gv": "gv/0688.webp",
+  "steps": [
+    "Commence suspendu à une barre de traction, les paumes tournées vers l'extérieur et les bras complètement tendus.",
+    "Rétracte tes omoplates en les tirant vers le bas et vers l'arrière.",
+    "Sollicite les muscles de ton dos et tire ton corps vers la barre, en te concentrant sur le rapprochement de tes omoplates.",
+    "Marque une pause en haut du mouvement, puis abaisse lentement ton corps pour revenir à la position de départ."
+  ]
+}

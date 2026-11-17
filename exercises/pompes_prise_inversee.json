@@ -1,0 +1,61 @@
+{
+  "id": "pompes_prise_inversee",
+  "name": "Pompes prise inversée",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Pectoraux bas · Biceps",
+  "type": "reps",
+  "val": [6, 10, 16],
+  "tip": "Doigts vers toi : va doucement, les poignets doivent s'habituer.",
+  "img": [
+    "img/Incline_Push-Up_Reverse_Grip/0.jpg",
+    "img/Incline_Push-Up_Reverse_Grip/1.jpg"
+  ],
+  "src": "Incline_Push-Up_Reverse_Grip",
+  "gv": "gv/0494.webp",
+  "steps": [
+    "Place tes mains sur le bord d'un banc ou d'une surface surélevée, légèrement plus écartées que la largeur des épaules.",
+    "Étends tes jambes derrière toi, en appui sur la pointe des pieds, en formant une ligne droite de ta tête à tes talons.",
+    "Abaisse ta poitrine vers le banc en fléchissant les coudes, en les gardant près de tes flancs.",
+    "Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."
+  ],
+  "move3d": {
+    "prim": [
+      "chest",
+      "biceps"
+    ],
+    "sec": [
+      "delts",
+      "triceps",
+      "abs",
+      "forearms"
+    ],
+    "cam": [2.7, 1, 2.5],
+    "look": [0, 0.27, 0.8],
+    "floor": 0.78,
+    "dur": 2.6,
+    "root": {
+      "mode": "pivot",
+      "height": [0.5, 0.19]
+    },
+    "rot": {
+      "neck": [-24, 0, 0],
+      "head": [-10, 0, 0]
+    },
+    "ik": [
+      {
+        "limb": "arm",
+        "from": "start",
+        "to": [0.27, -0.435, -0.12],
+        "pole": [0.5, 0.25, -1]
+      }
+    ],
+    "flat": [
+      "toe"
+    ],
+    "hand": {
+      "fingers": [0.25, -0.12, -1],
+      "palm": [0, -1, 0.1]
+    }
+  }
+}

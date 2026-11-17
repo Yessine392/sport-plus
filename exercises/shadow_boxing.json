@@ -1,0 +1,12 @@
+{
+  "id": "shadow_boxing",
+  "name": "Shadow boxing",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio · Épaules",
+  "type": "time",
+  "val": [30, 50, 80],
+  "tip": "Mains hautes, la puissance vient de la rotation des hanches.",
+  "img": [],
+  "src": ""
+}

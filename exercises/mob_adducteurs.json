@@ -1,0 +1,24 @@
+{
+  "id": "mob_adducteurs",
+  "name": "Ouverture des hanches",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Adducteurs · Dos",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Respire profondément, relâche à chaque expiration.",
+  "img": [
+    "img/Groin_and_Back_Stretch/0.jpg",
+    "img/Groin_and_Back_Stretch/1.jpg"
+  ],
+  "src": "Groin_and_Back_Stretch",
+  "gv": "gv/1494.webp",
+  "steps": [
+    "Assieds-toi au sol, les jambes tendues devant toi.",
+    "Fléchis tes genoux et joins les plantes de tes pieds en laissant tes genoux tomber sur les côtés.",
+    "Tiens tes chevilles ou tes pieds avec tes mains.",
+    "Assieds-toi bien droit et allonge ta colonne vertébrale.",
+    "Appuie doucement tes genoux vers le sol, en sentant un étirement dans l'intérieur de tes cuisses.",
+    "Maintiens cette position pendant quelques respirations."
+  ]
+}

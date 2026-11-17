@@ -1,0 +1,23 @@
+{
+  "id": "renegade_row",
+  "name": "Renegade row",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Dos · Gainage",
+  "type": "reps",
+  "val": [6, 12, 18],
+  "tip": "Pieds très écartés pour empêcher le bassin de tourner.",
+  "img": [
+    "img/Alternating_Renegade_Row/0.jpg",
+    "img/Alternating_Renegade_Row/1.jpg"
+  ],
+  "src": "Alternating_Renegade_Row",
+  "gv": "gv/0521.webp",
+  "steps": [
+    "Commence en position de planche haute, les mains agrippant les kettlebells et les pieds écartés à la largeur des hanches.",
+    "Gaine ta sangle abdominale et garde ton corps en ligne droite de la tête aux talons.",
+    "Tire un kettlebell vers ta poitrine, en gardant ton coude près de ton corps.",
+    "Abaisse le kettlebell jusqu'à la position de départ et répète avec l'autre bras.",
+    "Continue à alterner les bras pour le nombre de répétitions souhaité."
+  ]
+}

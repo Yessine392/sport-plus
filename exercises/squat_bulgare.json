@@ -1,0 +1,22 @@
+{
+  "id": "squat_bulgare",
+  "name": "Squat bulgare",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [6, 12, 18],
+  "tip": "Pied arrière sur une chaise. Le roi du bas du corps à la maison.",
+  "img": [
+    "img/Split_Squat_with_Dumbbells/0.jpg",
+    "img/Split_Squat_with_Dumbbells/1.jpg"
+  ],
+  "src": "Split_Squat_with_Dumbbells",
+  "gv": "gv/0410.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules, en tenant un haltère dans chaque main.",
+    "Fais un pas en avant avec un pied et positionne tes pieds de sorte que le pied avant soit à plat sur le sol et le pied arrière surélevé sur un banc ou une marche.",
+    "Abaisse ton corps en fléchissant ton genou et ta hanche avant, en gardant ton genou arrière légèrement fléchi et ton talon arrière décollé du sol.",
+    "Continue à descendre jusqu'à ce que ta cuisse avant soit parallèle au sol, puis pousse sur ton talon avant pour revenir à la position de départ."
+  ]
+}

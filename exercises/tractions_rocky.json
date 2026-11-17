@@ -1,0 +1,23 @@
+{
+  "id": "tractions_rocky",
+  "name": "Tractions Rocky",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dorsaux",
+  "type": "reps",
+  "val": [2, 4, 8],
+  "tip": "Alterne nuque et poitrine à chaque répétition.",
+  "img": [
+    "img/Rocky_Pull-Ups_Pulldowns/0.jpg",
+    "img/Rocky_Pull-Ups_Pulldowns/1.jpg"
+  ],
+  "src": "Rocky_Pull-Ups_Pulldowns",
+  "gv": "gv/0678.webp",
+  "steps": [
+    "Tiens-toi devant une barre de traction, les pieds écartés à la largeur des épaules.",
+    "Lève les bras et saisis la barre en prise pronation, un peu plus large que la largeur des épaules.",
+    "Suspends-toi à la barre, les bras complètement étendus et le corps droit.",
+    "Sollicite les muscles de ton dos et tire ton corps vers la barre, en menant avec ta poitrine.",
+    "Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."
+  ]
+}

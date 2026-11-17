@@ -1,0 +1,22 @@
+{
+  "id": "atr_pompes",
+  "name": "Pompes ATR",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Épaules",
+  "type": "reps",
+  "val": [2, 5, 10],
+  "tip": "Contre un mur. Descends seulement ce que tu peux remonter.",
+  "img": [
+    "img/Handstand_Push-Ups/0.jpg",
+    "img/Handstand_Push-Ups/1.jpg"
+  ],
+  "src": "Handstand_Push-Ups",
+  "gv": "gv/0471.webp",
+  "steps": [
+    "Trouve un mur et tourne-lui le dos, en te tenant à quelques pas.",
+    "Place tes mains au sol écartées à la largeur des épaules et lance tes pieds contre le mur, pour arriver en position d'équilibre sur les mains.",
+    "Plie tes coudes et abaisse ta tête vers le sol en gardant ton corps aligné.",
+    "Pousse à travers tes mains et étends tes bras pour revenir à la position de départ."
+  ]
+}

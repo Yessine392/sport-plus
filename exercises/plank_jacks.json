@@ -1,0 +1,12 @@
+{
+  "id": "plank_jacks",
+  "name": "Plank jacks",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio · Gainage",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Le buste reste parfaitement immobile.",
+  "img": [],
+  "src": ""
+}

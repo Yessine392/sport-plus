@@ -1,0 +1,22 @@
+{
+  "id": "releves_jambes",
+  "name": "Relevés de jambes",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Bas des abdos",
+  "type": "reps",
+  "val": [8, 14, 22],
+  "tip": "Plaque le bas du dos au sol tout du long.",
+  "img": [
+    "img/Flat_Bench_Lying_Leg_Raise/0.jpg",
+    "img/Flat_Bench_Lying_Leg_Raise/1.jpg"
+  ],
+  "src": "Flat_Bench_Lying_Leg_Raise",
+  "gv": "gv/0620.webp",
+  "steps": [
+    "Allonge-toi à plat sur un banc plat, le dos plaqué contre lui.",
+    "Place tes mains sous tes fessiers pour te soutenir.",
+    "Garde les jambes tendues et serrées, et lève-les vers le plafond.",
+    "Marque une pause en haut, puis abaisse lentement tes jambes pour revenir à la position de départ."
+  ]
+}

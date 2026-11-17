@@ -1,0 +1,22 @@
+{
+  "id": "extensions_lombaires",
+  "name": "Extensions lombaires",
+  "cat": "pull",
+  "modes": "hsg",
+  "muscles": "Lombaires",
+  "type": "reps",
+  "val": [10, 16, 24],
+  "tip": "Au sol ou sur un lit, remonte sans à-coups.",
+  "img": [
+    "img/Hyperextensions_With_No_Hyperextension_Bench/0.jpg",
+    "img/Hyperextensions_With_No_Hyperextension_Bench/1.jpg"
+  ],
+  "src": "Hyperextensions_With_No_Hyperextension_Bench",
+  "gv": "gv/0489.webp",
+  "steps": [
+    "Règle le banc à lombaires de sorte que le haut de tes cuisses repose sur le coussin et que tes pieds soient bien fixés.",
+    "Croise tes bras sur ta poitrine ou place tes mains derrière ta tête.",
+    "Abaisse le haut de ton corps vers le sol tout en gardant le dos droit.",
+    "Marque une pause en bas, puis relève le haut de ton corps jusqu'à ce qu'il soit aligné avec tes jambes."
+  ]
+}

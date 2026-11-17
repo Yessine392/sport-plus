@@ -1,0 +1,23 @@
+{
+  "id": "front_squat_kb",
+  "name": "Front squat kettlebells",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Quadriceps",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "tip": "Coudes hauts, poids en position rack sur les épaules.",
+  "img": [
+    "img/Front_Squats_With_Two_Kettlebells/0.jpg",
+    "img/Front_Squats_With_Two_Kettlebells/1.jpg"
+  ],
+  "src": "Front_Squats_With_Two_Kettlebells",
+  "gv": "gv/0533.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules, les orteils légèrement tournés vers l'extérieur.",
+    "Tiens le kettlebell des deux mains devant ta poitrine, près de ton corps.",
+    "Gaine ta sangle abdominale et garde ta poitrine relevée pendant que tu abaisses tes hanches vers le bas et l'arrière, comme si tu t'asseyais sur une chaise.",
+    "Descends jusqu'à ce que tes cuisses soient parallèles au sol, ou aussi bas que tu peux confortablement aller.",
+    "Pousse sur tes talons pour te relever, en contractant tes fessiers en haut."
+  ]
+}

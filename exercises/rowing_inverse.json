@@ -1,0 +1,24 @@
+{
+  "id": "rowing_inverse",
+  "name": "Rowing inversé",
+  "cat": "pull",
+  "modes": "hsg",
+  "muscles": "Dos · Biceps",
+  "type": "reps",
+  "val": [6, 12, 20],
+  "tip": "Sous une table ou une barre basse. Corps gainé en planche.",
+  "img": [
+    "img/Inverted_Row/0.jpg",
+    "img/Inverted_Row/1.jpg"
+  ],
+  "src": "Inverted_Row",
+  "gv": "gv/0499.webp",
+  "steps": [
+    "Installe une barre à hauteur de taille ou utilise un entraîneur en suspension.",
+    "Tiens-toi face à la barre ou au sangle de suspension, les pieds écartés à la largeur des épaules.",
+    "Saisis la barre ou les poignées avec une prise en pronation, un peu plus large que la largeur des épaules.",
+    "Penche-toi en arrière, en gardant le corps droit et les talons au sol.",
+    "Tire ta poitrine vers la barre ou les poignées en contractant tes omoplates l'une vers l'autre.",
+    "Marque une pause en haut, puis abaisse-toi lentement pour revenir à la position de départ."
+  ]
+}

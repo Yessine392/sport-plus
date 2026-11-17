@@ -1,0 +1,12 @@
+{
+  "id": "wall_sit",
+  "name": "Chaise murale",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Isométrie",
+  "type": "time",
+  "val": [30, 50, 80],
+  "tip": "Cuisses parallèles au sol, et surtout pas les mains dessus.",
+  "img": [],
+  "src": ""
+}

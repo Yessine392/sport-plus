@@ -1,0 +1,22 @@
+{
+  "id": "developpe_epaules",
+  "name": "Développé épaules",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Épaules",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "tip": "Ne cambre pas : les côtes restent basses, le ventre serré.",
+  "img": [
+    "img/Dumbbell_Shoulder_Press/0.jpg",
+    "img/Dumbbell_Shoulder_Press/1.jpg"
+  ],
+  "src": "Dumbbell_Shoulder_Press",
+  "gv": "gv/0405.webp",
+  "steps": [
+    "Assieds-toi sur un banc avec un haltère dans chaque main, posés sur tes cuisses.",
+    "Lève les haltères à hauteur des épaules, paumes tournées vers l'avant.",
+    "Pousse les haltères vers le haut jusqu'à ce que tes bras soient complètement tendus au-dessus de ta tête.",
+    "Marque une pause en haut, puis abaisse lentement les haltères à hauteur des épaules."
+  ]
+}

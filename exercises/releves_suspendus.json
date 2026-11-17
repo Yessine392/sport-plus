@@ -1,0 +1,22 @@
+{
+  "id": "releves_suspendus",
+  "name": "Relevés de jambes suspendus",
+  "cat": "core",
+  "modes": "sg",
+  "muscles": "Abdominaux · Grip",
+  "type": "reps",
+  "val": [5, 10, 16],
+  "tip": "Ne balance pas : contrôle la descente autant que la montée.",
+  "img": [
+    "img/Hanging_Leg_Raise/0.jpg",
+    "img/Hanging_Leg_Raise/1.jpg"
+  ],
+  "src": "Hanging_Leg_Raise",
+  "gv": "gv/0472.webp",
+  "steps": [
+    "Suspends-toi à une barre de traction, les bras complètement étendus et les paumes tournées vers l'extérieur.",
+    "Gaine ta sangle abdominale et lève tes jambes devant toi, en les gardant droites.",
+    "Continue à soulever jusqu'à ce que tes jambes soient parallèles au sol ou aussi haut que tu peux confortablement aller.",
+    "Marque une pause en haut, puis abaisse lentement tes jambes pour revenir à la position de départ."
+  ]
+}

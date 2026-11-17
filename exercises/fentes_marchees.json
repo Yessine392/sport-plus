@@ -1,0 +1,23 @@
+{
+  "id": "fentes_marchees",
+  "name": "Fentes marchées",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [10, 16, 24],
+  "tip": "Grand pas : le genou avant reste au-dessus de la cheville.",
+  "img": [
+    "img/Bodyweight_Walking_Lunge/0.jpg",
+    "img/Bodyweight_Walking_Lunge/1.jpg"
+  ],
+  "src": "Bodyweight_Walking_Lunge",
+  "gv": "gv/1460.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules.",
+    "Fais un pas en avant avec la jambe droite, en abaissant ton corps en position de fente.",
+    "Garde le torse droit et le genou avant aligné avec la cheville.",
+    "Pousse sur ton pied droit et amène ton pied gauche vers l'avant, en te plaçant en position de fente avec ta jambe gauche.",
+    "Continue à alterner les jambes et à avancer en maintenant un rythme contrôlé et régulier."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "mob_hanches",
+  "name": "Iron cross",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Hanches · Lombaires",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Allongé, bascule les jambes d'un côté à l'autre en contrôle.",
+  "img": [
+    "img/Iron_Crosses_stretch/0.jpg",
+    "img/Iron_Crosses_stretch/1.jpg"
+  ],
+  "src": "Iron_Crosses_stretch",
+  "gv": "gv/1419.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les bras tendus sur les côtés.",
+    "Lève tes jambes vers le plafond en les gardant tendues.",
+    "Abaisse lentement tes jambes d'un côté, en cherchant à toucher le sol avec tes pieds.",
+    "Maintiens l'étirement pendant quelques secondes, puis ramène tes jambes à la position de départ.",
+    "Continue à alterner les côtés pour le nombre de répétitions souhaité."
+  ]
+}

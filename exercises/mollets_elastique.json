@@ -1,0 +1,22 @@
+{
+  "id": "mollets_elastique",
+  "name": "Mollets à l'élastique",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Mollets",
+  "type": "reps",
+  "val": [18, 26, 40],
+  "tip": "Tempo lent, 2 secondes à la descente.",
+  "img": [
+    "img/Calf_Raises_-_With_Bands/0.jpg",
+    "img/Calf_Raises_-_With_Bands/1.jpg"
+  ],
+  "src": "Calf_Raises_-_With_Bands",
+  "gv": "gv/1369.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et place un élastique sous tes deux pieds.",
+    "Tiens les extrémités de l'élastique avec tes mains pour la stabilité.",
+    "Lève tes talons du sol aussi haut que possible en utilisant tes mollets.",
+    "Marque une pause en haut, puis abaisse lentement tes talons pour revenir à la position de départ."
+  ]
+}

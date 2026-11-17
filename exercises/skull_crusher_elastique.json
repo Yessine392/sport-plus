@@ -1,0 +1,15 @@
+{
+  "id": "skull_crusher_elastique",
+  "name": "Skull crusher élastique",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Triceps",
+  "type": "reps",
+  "val": [12, 18, 25],
+  "tip": "Seuls les avant-bras bougent, les coudes restent figés.",
+  "img": [
+    "img/Band_Skull_Crusher/0.jpg",
+    "img/Band_Skull_Crusher/1.jpg"
+  ],
+  "src": "Band_Skull_Crusher"
+}

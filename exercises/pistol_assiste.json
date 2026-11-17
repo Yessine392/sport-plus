@@ -1,0 +1,24 @@
+{
+  "id": "pistol_assiste",
+  "name": "Pistol assisté",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Équilibre",
+  "type": "reps",
+  "val": [3, 6, 10],
+  "tip": "Tiens-toi à une porte. Descends en 3 secondes.",
+  "img": [
+    "img/Smith_Machine_Pistol_Squat/0.jpg",
+    "img/Smith_Machine_Pistol_Squat/1.jpg"
+  ],
+  "src": "Smith_Machine_Pistol_Squat",
+  "gv": "gv/1759.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et les bras tendus devant toi.",
+    "Décolle ton pied droit du sol et étends-le vers l'avant.",
+    "Abaisse lentement ton corps en fléchissant ton genou gauche et en poussant tes hanches vers l'arrière.",
+    "Garde la poitrine relevée et le dos droit pendant que tu descends.",
+    "Descends jusqu'à ce que ta cuisse gauche soit parallèle au sol, ou aussi bas que tu peux confortablement aller.",
+    "Marque une pause en bas, puis pousse sur ton talon gauche pour revenir à la position de départ."
+  ]
+}

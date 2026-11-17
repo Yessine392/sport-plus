@@ -1,0 +1,22 @@
+{
+  "id": "hanging_pike",
+  "name": "Hanging pike",
+  "cat": "core",
+  "modes": "sg",
+  "muscles": "Abdominaux",
+  "type": "reps",
+  "val": [3, 7, 12],
+  "tip": "Jambes tendues jusqu'à la barre. Objectif toe-to-bar.",
+  "img": [
+    "img/Hanging_Pike/0.jpg",
+    "img/Hanging_Pike/1.jpg"
+  ],
+  "src": "Hanging_Pike",
+  "gv": "gv/0473.webp",
+  "steps": [
+    "Suspends-toi à une barre de traction, les bras complètement étendus et les paumes tournées vers l'extérieur.",
+    "Gaine ta sangle abdominale et lève tes jambes vers la barre, en les gardant droites.",
+    "Continue à soulever jusqu'à ce que ton corps forme un « V », les jambes parallèles au sol.",
+    "Maintiens la position un moment, puis abaisse lentement tes jambes jusqu'à la position de départ."
+  ]
+}

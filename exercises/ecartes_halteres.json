@@ -1,0 +1,22 @@
+{
+  "id": "ecartes_halteres",
+  "name": "Écartés haltères",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Pectoraux",
+  "type": "reps",
+  "val": [10, 14, 18],
+  "tip": "Coudes légèrement fléchis et figés : c'est un arc de cercle.",
+  "img": [
+    "img/Dumbbell_Flyes/0.jpg",
+    "img/Dumbbell_Flyes/1.jpg"
+  ],
+  "src": "Dumbbell_Flyes",
+  "gv": "gv/0308.webp",
+  "steps": [
+    "Allonge-toi à plat sur un banc avec un haltère dans chaque main, les paumes se faisant face.",
+    "Étends les bras droit au-dessus de la poitrine, avec une légère flexion dans les coudes.",
+    "En gardant une légère flexion des coudes, abaisse les bras sur les côtés en un large arc jusqu'à ressentir un étirement dans la poitrine.",
+    "Marque une pause, puis inverse le mouvement et ramène les haltères vers le haut jusqu'à la position de départ."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "russian_twists",
+  "name": "Russian twists",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Obliques",
+  "type": "reps",
+  "val": [16, 26, 40],
+  "tip": "Tourne les épaules, pas seulement les bras.",
+  "img": [
+    "img/Russian_Twist/0.jpg",
+    "img/Russian_Twist/1.jpg"
+  ],
+  "src": "Russian_Twist",
+  "gv": "gv/0687.webp",
+  "steps": [
+    "Assieds-toi au sol, les genoux fléchis et les pieds à plat sur le sol.",
+    "Penche-toi légèrement en arrière en gardant le dos droit et la sangle abdominale gainée.",
+    "Joins tes mains devant ta poitrine ou tiens un poids si tu le souhaites.",
+    "Décolle tes pieds du sol, en équilibre sur tes ischions.",
+    "Fais pivoter ton torse vers la droite, en amenant tes mains ou le poids vers le côté droit de ton corps.",
+    "Marque une pause, puis fais pivoter ton torse vers la gauche, en amenant tes mains ou le poids vers le côté gauche de ton corps."
+  ]
+}

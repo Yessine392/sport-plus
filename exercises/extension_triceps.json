@@ -1,0 +1,23 @@
+{
+  "id": "extension_triceps",
+  "name": "Extension triceps nuque",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Triceps",
+  "type": "reps",
+  "val": [10, 14, 18],
+  "tip": "Le coude reste haut et immobile près de l'oreille.",
+  "img": [
+    "img/Dumbbell_One-Arm_Triceps_Extension/0.jpg",
+    "img/Dumbbell_One-Arm_Triceps_Extension/1.jpg"
+  ],
+  "src": "Dumbbell_One-Arm_Triceps_Extension",
+  "gv": "gv/0423.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules, en tenant un haltère d'une main.",
+    "Lève l'haltère au-dessus de ta tête en tendant complètement ton bras.",
+    "Garde le haut du bras près de la tête et perpendiculaire au sol.",
+    "Abaisse lentement l'haltère derrière ta tête, en fléchissant le coude.",
+    "Marque une pause, puis ramène l'haltère à la position de départ."
+  ]
+}

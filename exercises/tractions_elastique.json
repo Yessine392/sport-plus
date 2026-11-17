@@ -1,0 +1,23 @@
+{
+  "id": "tractions_elastique",
+  "name": "Tractions à l'élastique",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dorsaux",
+  "type": "reps",
+  "val": [5, 10, 15],
+  "tip": "L'élastique aide en bas, là où c'est le plus dur.",
+  "img": [
+    "img/Band_Assisted_Pull-Up/0.jpg",
+    "img/Band_Assisted_Pull-Up/1.jpg"
+  ],
+  "src": "Band_Assisted_Pull-Up",
+  "gv": "gv/0970.webp",
+  "steps": [
+    "Fixe l'élastique à une barre de traction ou à un point d'ancrage solide.",
+    "Monte sur l'élastique et saisis la barre les paumes tournées vers l'extérieur, les mains un peu plus écartées que la largeur des épaules.",
+    "Suspends-toi, les bras complètement étendus, en gardant la sangle abdominale gainée et les épaules basses et en arrière.",
+    "Tire ton corps vers le haut en direction de la barre en contractant tes omoplates l'une vers l'autre et en entraînant tes coudes vers le bas en direction de tes hanches.",
+    "Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre, puis abaisse-toi lentement jusqu'à la position de départ."
+  ]
+}

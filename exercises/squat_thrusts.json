@@ -1,0 +1,12 @@
+{
+  "id": "squat_thrusts",
+  "name": "Squat thrusts",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Full body",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Reste bas : ne te redresses pas entre les répétitions.",
+  "img": [],
+  "src": ""
+}

@@ -1,0 +1,15 @@
+{
+  "id": "bench_sprint",
+  "name": "Bench sprint",
+  "cat": "legs",
+  "modes": "sg",
+  "muscles": "Cardio · Quadriceps",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Alterne les pieds sur un banc, le plus vite possible.",
+  "img": [
+    "img/Bench_Sprint/0.jpg",
+    "img/Bench_Sprint/1.jpg"
+  ],
+  "src": "Bench_Sprint"
+}

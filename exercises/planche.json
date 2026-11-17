@@ -1,0 +1,15 @@
+{
+  "id": "planche",
+  "name": "Planche",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Gainage complet",
+  "type": "time",
+  "val": [25, 45, 80],
+  "tip": "Serre ventre et fessiers : le bassin ne monte ni ne tombe.",
+  "img": [
+    "img/Plank/0.jpg",
+    "img/Plank/1.jpg"
+  ],
+  "src": "Plank"
+}

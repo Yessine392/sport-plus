@@ -1,0 +1,23 @@
+{
+  "id": "curl_barre",
+  "name": "Curl barre",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Biceps",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "tip": "Coudes collés au corps, pas de balancier du buste.",
+  "img": [
+    "img/Barbell_Curl/0.jpg",
+    "img/Barbell_Curl/1.jpg"
+  ],
+  "src": "Barbell_Curl",
+  "gv": "gv/0031.webp",
+  "steps": [
+    "Tiens-toi bien droit, les pieds écartés à la largeur des épaules, et tiens une barre en prise supination, les paumes tournées vers l'avant.",
+    "Garde tes coudes près de ton torse et expire pendant que tu enroules les poids en contractant tes biceps.",
+    "Continue à lever la barre jusqu'à ce que tes biceps soient complètement contractés et que la barre soit à hauteur d'épaule.",
+    "Maintiens la position contractée pendant une brève pause en contractant tes biceps.",
+    "Inspire pendant que tu commences lentement à abaisser la barre jusqu'à la position de départ."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "hollow_hold",
+  "name": "Hollow hold",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Gainage profond",
+  "type": "time",
+  "val": [15, 28, 45],
+  "tip": "Le gainage des gymnastes : bas du dos plaqué, position banane.",
+  "img": [],
+  "src": ""
+}

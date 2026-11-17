@@ -1,0 +1,23 @@
+{
+  "id": "dc_incline_halteres",
+  "name": "Développé incliné haltères",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Haut des pectoraux",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "tip": "Banc à 30° : au-delà, ce sont les épaules qui travaillent.",
+  "img": [
+    "img/Incline_Dumbbell_Bench_With_Palms_Facing_In/0.jpg",
+    "img/Incline_Dumbbell_Bench_With_Palms_Facing_In/1.jpg"
+  ],
+  "src": "Incline_Dumbbell_Bench_With_Palms_Facing_In",
+  "gv": "gv/0314.webp",
+  "steps": [
+    "Installe un banc incliné à un angle de 45 degrés.",
+    "Assieds-toi sur le banc, les pieds à plat sur le sol et le dos pressé fermement contre le banc.",
+    "Tiens un haltère dans chaque main, les paumes tournées vers l'avant, et lève-les à hauteur des épaules.",
+    "Abaisse lentement les haltères vers les côtés de ta poitrine, en gardant tes coudes à un angle de 90 degrés.",
+    "Repousse les haltères vers le haut jusqu'à la position de départ en tendant complètement tes bras."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "mountain_climbers",
+  "name": "Mountain climbers",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio · Gainage",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Épaules au-dessus des mains, bassin bas et stable.",
+  "img": [
+    "img/Mountain_Climbers/0.jpg",
+    "img/Mountain_Climbers/1.jpg"
+  ],
+  "src": "Mountain_Climbers",
+  "gv": "gv/0630.webp",
+  "steps": [
+    "Commence en position de planche haute, les mains directement sous les épaules et le corps bien aligné.",
+    "Gaine ta sangle abdominale et amène ton genou droit vers ta poitrine, puis change rapidement et amène ton genou gauche vers ta poitrine.",
+    "Continue à alterner les jambes dans un mouvement de course en gardant tes hanches basses et ta sangle abdominale gainée.",
+    "Maintiens un rythme régulier et respire de façon régulière pendant tout l'exercice."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "leg_curl_elastique",
+  "name": "Leg curl élastique",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Ischios",
+  "type": "reps",
+  "val": [12, 18, 25],
+  "tip": "Amène le talon vers la fesse sans bouger la cuisse.",
+  "img": [
+    "img/Seated_Band_Hamstring_Curl/0.jpg",
+    "img/Seated_Band_Hamstring_Curl/1.jpg"
+  ],
+  "src": "Seated_Band_Hamstring_Curl"
+}

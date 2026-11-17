@@ -1,0 +1,24 @@
+{
+  "id": "etir_pecs",
+  "name": "Étirement pectoraux",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Pectoraux",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Avant-bras contre un montant de porte, tourne le buste.",
+  "img": [
+    "img/Chest_And_Front_Of_Shoulder_Stretch/0.jpg",
+    "img/Chest_And_Front_Of_Shoulder_Stretch/1.jpg"
+  ],
+  "src": "Chest_And_Front_Of_Shoulder_Stretch",
+  "gv": "gv/1271.webp",
+  "steps": [
+    "Tiens-toi bien droit, les pieds écartés à la largeur des épaules.",
+    "Étends les bras droit devant toi à hauteur d'épaules.",
+    "Croise tes bras devant ton corps, le bras droit par-dessus le bras gauche.",
+    "Entrelace tes doigts et presse tes paumes l'une contre l'autre.",
+    "Resserre doucement tes omoplates et pousse tes mains vers l'avant, en sentant un étirement dans ta poitrine et à l'avant de tes épaules.",
+    "Maintiens l'étirement pendant 20 à 30 secondes, puis relâche."
+  ]
+}

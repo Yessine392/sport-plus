@@ -1,0 +1,22 @@
+{
+  "id": "pompes_claquees",
+  "name": "Pompes claquées",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Explosivité",
+  "type": "reps",
+  "val": [4, 8, 14],
+  "tip": "Amortis en fléchissant les coudes à la réception.",
+  "img": [
+    "img/Plyo_Push-up/0.jpg",
+    "img/Plyo_Push-up/1.jpg"
+  ],
+  "src": "Plyo_Push-up",
+  "gv": "gv/1273.webp",
+  "steps": [
+    "Commence en position de planche haute, les mains un peu plus écartées que la largeur des épaules.",
+    "Abaisse ton corps vers le sol en fléchissant les coudes, en gardant ta sangle abdominale gainée.",
+    "Pousse à travers tes paumes de manière explosive pour propulser ton corps hors du sol.",
+    "En plein saut, tape des mains avant de retomber dans la position de départ."
+  ]
+}

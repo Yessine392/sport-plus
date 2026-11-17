@@ -1,0 +1,23 @@
+{
+  "id": "pont_fessier",
+  "name": "Pont fessier",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Fessiers · Ischios",
+  "type": "reps",
+  "val": [15, 22, 30],
+  "tip": "Pause d'une seconde en haut, serre fort les fessiers.",
+  "img": [
+    "img/Butt_Lift_Bridge/0.jpg",
+    "img/Butt_Lift_Bridge/1.jpg"
+  ],
+  "src": "Butt_Lift_Bridge",
+  "gv": "gv/3013.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.",
+    "Place tes bras le long de ton corps, les paumes tournées vers le bas.",
+    "Contracte tes fessiers et ta sangle abdominale, puis soulève tes hanches du sol jusqu'à ce que ton corps forme une ligne droite de tes genoux à tes épaules.",
+    "Marque une pause en haut, en contractant tes fessiers.",
+    "Abaisse lentement tes hanches vers la position de départ."
+  ]
+}

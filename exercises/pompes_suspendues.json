@@ -1,0 +1,23 @@
+{
+  "id": "pompes_suspendues",
+  "name": "Pompes en suspension",
+  "cat": "push",
+  "modes": "sg",
+  "muscles": "Pectoraux · Gainage",
+  "type": "reps",
+  "val": [5, 10, 18],
+  "tip": "Anneaux ou TRX : plus instable, donc plus de gainage.",
+  "img": [
+    "img/Suspended_Push-Up/0.jpg",
+    "img/Suspended_Push-Up/1.jpg"
+  ],
+  "src": "Suspended_Push-Up",
+  "gv": "gv/0806.webp",
+  "steps": [
+    "Trouve un appareil de suspension et règle-le à une hauteur appropriée.",
+    "Tiens-toi dos au point d'ancrage et tiens les poignées en prise pronation.",
+    "Avance les pieds en penchant ton corps en avant jusqu'à ce que ton poids soit soutenu par la sangle de suspension.",
+    "Garde ton corps bien aligné de la tête aux talons, gaine ta sangle abdominale et abaisse ta poitrine vers les poignées.",
+    "Pousse avec ta poitrine et tes bras pour revenir à la position de départ."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dips_banc",
+  "name": "Dips sur banc",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Triceps",
+  "type": "reps",
+  "val": [8, 14, 22],
+  "tip": "Dos près de la chaise, épaules basses et loin des oreilles.",
+  "img": [
+    "img/Bench_Dips/0.jpg",
+    "img/Bench_Dips/1.jpg"
+  ],
+  "src": "Bench_Dips",
+  "gv": "gv/0129.webp",
+  "steps": [
+    "Assieds-toi au bord d'un banc ou d'une chaise, les mains agrippant le bord à côté de tes hanches.",
+    "Fais glisser tes fesses hors du banc et tends tes jambes devant toi, en gardant les talons au sol.",
+    "Plie tes coudes et abaisse ton corps vers le sol en gardant ton dos près du banc.",
+    "Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ."
+  ]
+}

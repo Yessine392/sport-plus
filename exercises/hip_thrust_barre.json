@@ -1,0 +1,23 @@
+{
+  "id": "hip_thrust_barre",
+  "name": "Hip thrust barre",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Fessiers",
+  "type": "reps",
+  "val": [10, 15, 20],
+  "tip": "Menton rentré, pause d'une seconde en extension complète.",
+  "img": [
+    "img/Barbell_Hip_Thrust/0.jpg",
+    "img/Barbell_Hip_Thrust/1.jpg"
+  ],
+  "src": "Barbell_Hip_Thrust",
+  "gv": "gv/1409.webp",
+  "steps": [
+    "Commence allongé sur le dos sur le sol, les genoux fléchis et les pieds à plat sur le sol.",
+    "Place une barre sur tes hanches, en la tenant fermement des deux mains.",
+    "Contracte tes fessiers et tes muscles abdominaux, puis soulève tes hanches du sol jusqu'à ce que ton corps forme une ligne droite de tes genoux à tes épaules.",
+    "Marque une pause en haut, en contractant tes fessiers.",
+    "Abaisse lentement tes hanches vers la position de départ."
+  ]
+}

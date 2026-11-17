@@ -1,0 +1,24 @@
+{
+  "id": "squat_barre",
+  "name": "Squat barre",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [6, 10, 15],
+  "tip": "Brace le tronc avant de descendre, genoux vers l'extérieur.",
+  "img": [
+    "img/Barbell_Squat/0.jpg",
+    "img/Barbell_Squat/1.jpg"
+  ],
+  "src": "Barbell_Squat",
+  "gv": "gv/0043.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules, les orteils légèrement tournés vers l'extérieur.",
+    "Tiens la barre en travers du haut de ton dos, en la faisant reposer sur tes trapèzes ou tes deltoïdes postérieurs.",
+    "Gaine ta sangle abdominale et garde ta poitrine relevée pendant que tu commences à abaisser ton corps.",
+    "Fléchis les genoux et les hanches en poussant tes hanches vers l'arrière et vers le bas comme si tu t'asseyais sur une chaise.",
+    "Descends jusqu'à ce que tes cuisses soient parallèles au sol ou légèrement en dessous.",
+    "Garde les genoux alignés avec les orteils et le poids dans les talons."
+  ]
+}

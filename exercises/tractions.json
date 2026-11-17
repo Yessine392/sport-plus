@@ -1,0 +1,67 @@
+{
+  "id": "tractions",
+  "name": "Tractions",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dorsaux · Biceps",
+  "type": "reps",
+  "val": [3, 8, 15],
+  "tip": "Démarre en tirant les omoplates vers le bas, pas avec les bras.",
+  "img": [
+    "img/Pullups/0.jpg",
+    "img/Pullups/1.jpg"
+  ],
+  "src": "Pullups",
+  "gv": "gv/0652.webp",
+  "steps": [
+    "Suspends-toi à une barre de traction, les paumes tournées vers l'extérieur et les bras complètement étendus.",
+    "Gaine ta sangle abdominale et resserre tes omoplates.",
+    "Tire ton corps vers le haut en direction de la barre en fléchissant tes coudes et en amenant ta poitrine vers la barre.",
+    "Marque une pause en haut du mouvement, puis abaisse lentement ton corps jusqu'à la position de départ."
+  ],
+  "move3d": {
+    "prim": [
+      "lats",
+      "biceps"
+    ],
+    "sec": [
+      "upperback",
+      "traps",
+      "forearms",
+      "delts"
+    ],
+    "cam": [-2.9, 1.7, -4.7],
+    "look": [0, 1.32, 0],
+    "dur": 3,
+    "bar": 2.22,
+    "root": {
+      "mode": "hang",
+      "grip": 0.3,
+      "top": 0.2,
+      "z": [0, -0.02]
+    },
+    "rot": {
+      "root": [[-4, 0, 0], [-9, 0, 0]],
+      "spine": [[3, 0, 0], [-4, 0, 0]],
+      "chest": [[2, 0, 0], [-8, 0, 0]],
+      "neck": [[4, 0, 0], [-16, 0, 0]],
+      "head": [[0, 0, 0], [-8, 0, 0]],
+      "clav": [[0, 0, 30], [0, -8, 6]],
+      "thigh": [[-8, 0, 0], [-14, 0, 0]],
+      "shin": [[12, 0, 0], [20, 0, 0]],
+      "foot": [32, 0, 0]
+    },
+    "ik": [
+      {
+        "limb": "arm",
+        "from": "bar",
+        "to": [0.3, -0.035, 0],
+        "pole": [[1, -0.35, 0.45], [1, -0.35, 0.2]]
+      }
+    ],
+    "hand": {
+      "fingers": [0, 1, 0.25],
+      "palm": [0, -0.2, 1]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "etir_mollets",
+  "name": "Étirement mollets",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Mollets",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Talon bien ancré au sol, jambe arrière tendue.",
+  "img": [
+    "img/Calf_Stretch_Hands_Against_Wall/0.jpg",
+    "img/Calf_Stretch_Hands_Against_Wall/1.jpg"
+  ],
+  "src": "Calf_Stretch_Hands_Against_Wall",
+  "gv": "gv/1377.webp",
+  "steps": [
+    "Tiens-toi face à un mur, les pieds écartés à la largeur des hanches.",
+    "Place tes mains contre le mur à hauteur des épaules.",
+    "Recule le pied droit, en gardant le talon au sol et la jambe tendue.",
+    "Fléchis ton genou gauche et penche-toi vers l'avant en gardant ta jambe arrière tendue et ton talon au sol.",
+    "Maintiens l'étirement pendant 20 à 30 secondes.",
+    "Change de jambe et répète l'étirement."
+  ]
+}

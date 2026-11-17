@@ -1,0 +1,24 @@
+{
+  "id": "kb_swing",
+  "name": "Kettlebell swing",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Chaîne postérieure · Cardio",
+  "type": "reps",
+  "val": [12, 20, 30],
+  "tip": "C'est une poussée de hanches, pas un soulevé de bras.",
+  "img": [
+    "img/One-Arm_Kettlebell_Swings/0.jpg",
+    "img/One-Arm_Kettlebell_Swings/1.jpg"
+  ],
+  "src": "One-Arm_Kettlebell_Swings",
+  "gv": "gv/0549.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules, les orteils légèrement tournés vers l'extérieur.",
+    "Tiens le kettlebell des deux mains devant ton corps, les bras étendus.",
+    "Fléchis légèrement les genoux et bascule au niveau des hanches en poussant tes fesses vers l'arrière.",
+    "Balance le kettlebell vers l'arrière entre tes jambes, en gardant les bras tendus et le dos plat.",
+    "Pousse tes hanches vers l'avant et balance le kettlebell jusqu'à hauteur d'épaule, en utilisant l'élan généré par tes hanches.",
+    "Laisse le kettlebell revenir en balancier entre tes jambes et répète le mouvement pour le nombre de répétitions souhaité."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "front_squat",
+  "name": "Front squat",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Quadriceps",
+  "type": "reps",
+  "val": [5, 8, 12],
+  "tip": "Coudes très hauts : si un coude tombe, la barre suit.",
+  "img": [
+    "img/Front_Barbell_Squat/0.jpg",
+    "img/Front_Barbell_Squat/1.jpg"
+  ],
+  "src": "Front_Barbell_Squat",
+  "gv": "gv/0042.webp",
+  "steps": [
+    "Commence debout, les pieds écartés à la largeur des épaules, les orteils légèrement tournés vers l'extérieur.",
+    "Tiens la barre devant tes épaules, en la faisant reposer sur ta clavicule et tes épaules.",
+    "Gaine ta sangle abdominale et garde ta poitrine relevée pendant que tu abaisses ton corps en position de squat, en poussant tes hanches vers l'arrière et en pliant tes genoux.",
+    "Descends jusqu'à ce que tes cuisses soient parallèles au sol, ou aussi bas que tu peux confortablement aller.",
+    "Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."
+  ]
+}

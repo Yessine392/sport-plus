@@ -1,0 +1,23 @@
+{
+  "id": "tractions_neutres",
+  "name": "Tractions prise neutre",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dorsaux · Avant-bras",
+  "type": "reps",
+  "val": [3, 8, 14],
+  "tip": "La prise la plus douce pour les épaules.",
+  "img": [
+    "img/V-Bar_Pullup/0.jpg",
+    "img/V-Bar_Pullup/1.jpg"
+  ],
+  "src": "V-Bar_Pullup",
+  "gv": "gv/0651.webp",
+  "steps": [
+    "Suspends-toi à une barre de traction avec une prise neutre (paumes tournées l'une vers l'autre) et les bras complètement étendus.",
+    "Gaine ta sangle abdominale et resserre tes omoplates.",
+    "Tire ton corps vers le haut en direction de la barre en fléchissant tes coudes et en les entraînant vers le bas en direction de tes hanches.",
+    "Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre.",
+    "Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ avec contrôle."
+  ]
+}

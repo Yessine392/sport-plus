@@ -1,0 +1,23 @@
+{
+  "id": "pompes_horloge",
+  "name": "Pompes horloge",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Pectoraux · Gainage",
+  "type": "reps",
+  "val": [4, 8, 12],
+  "tip": "Déplace les pieds autour des mains comme les aiguilles d'une horloge.",
+  "img": [
+    "img/Clock_Push-Up/0.jpg",
+    "img/Clock_Push-Up/1.jpg"
+  ],
+  "src": "Clock_Push-Up",
+  "gv": "gv/0258.webp",
+  "steps": [
+    "Commence en position de planche haute, les mains directement sous les épaules et le corps bien aligné.",
+    "Abaisse ton corps vers le sol en fléchissant les coudes, en les gardant près de tes flancs.",
+    "En descendant, fais pivoter ton corps vers la gauche en tendant ton bras gauche bien droit sur le côté.",
+    "Repousse-toi vers la position de départ en faisant pivoter ton corps vers le centre.",
+    "Continue à alterner les côtés à chaque répétition."
+  ]
+}

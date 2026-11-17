@@ -1,0 +1,22 @@
+{
+  "id": "frog_sit_ups",
+  "name": "Frog sit-ups",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Abdominaux",
+  "type": "reps",
+  "val": [10, 18, 28],
+  "tip": "Plantes de pieds jointes, genoux ouverts.",
+  "img": [
+    "img/Frog_Sit-Ups/0.jpg",
+    "img/Frog_Sit-Ups/1.jpg"
+  ],
+  "src": "Frog_Sit-Ups",
+  "gv": "gv/2429.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les genoux fléchis et les pieds à plat au sol.",
+    "Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.",
+    "En gainant tes abdominaux, soulève le haut de ton corps du sol, en t'enroulant vers l'avant jusqu'à ce que ton torse forme un angle de 45 degrés.",
+    "Marque une pause en haut, puis abaisse lentement le haut de ton corps pour revenir à la position de départ."
+  ]
+}

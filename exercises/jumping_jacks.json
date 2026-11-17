@@ -1,0 +1,12 @@
+{
+  "id": "jumping_jacks",
+  "name": "Jumping jacks",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio complet",
+  "type": "time",
+  "val": [25, 40, 60],
+  "tip": "Reste léger sur l'avant des pieds.",
+  "img": [],
+  "src": ""
+}

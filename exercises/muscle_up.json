@@ -1,0 +1,23 @@
+{
+  "id": "muscle_up",
+  "name": "Muscle-up",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dos · Pectoraux · Triceps",
+  "type": "reps",
+  "val": [1, 3, 6],
+  "tip": "Traction explosive jusqu'au sternum, puis bascule des poignets.",
+  "img": [
+    "img/Muscle_Up/0.jpg",
+    "img/Muscle_Up/1.jpg"
+  ],
+  "src": "Muscle_Up",
+  "gv": "gv/0631.webp",
+  "steps": [
+    "Commence suspendu à une barre de traction, les paumes tournées vers l'extérieur et les bras complètement tendus.",
+    "Gaine ta sangle abdominale et tire ton corps vers la barre, en menant avec ta poitrine.",
+    "Une fois en haut du mouvement, change ta prise pour que tes paumes soient tournées vers toi.",
+    "Continue à te hisser jusqu'à ce que ta poitrine soit au-dessus de la barre et que tes bras soient complètement fléchis.",
+    "Inverse le mouvement en t'abaissant lentement à la position de départ."
+  ]
+}

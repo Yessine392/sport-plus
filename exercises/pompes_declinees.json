@@ -1,0 +1,68 @@
+{
+  "id": "pompes_declinees",
+  "name": "Pompes déclinées",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Haut des pecs · Épaules",
+  "type": "reps",
+  "val": [5, 10, 16],
+  "tip": "Pieds sur une chaise, regard légèrement devant les mains.",
+  "img": [
+    "img/Push-Ups_With_Feet_Elevated/0.jpg",
+    "img/Push-Ups_With_Feet_Elevated/1.jpg"
+  ],
+  "src": "Push-Ups_With_Feet_Elevated",
+  "gv": "gv/0279.webp",
+  "steps": [
+    "Place tes mains au sol légèrement plus écartées que la largeur des épaules, avec tes pieds surélevés sur une surface stable.",
+    "Garde ton corps bien aligné de la tête aux pieds, en gainant ta sangle abdominale.",
+    "Abaisse ta poitrine vers le sol en fléchissant les coudes, en les gardant près de ton corps.",
+    "Pousse à travers tes paumes pour étendre tes bras et revenir à la position de départ."
+  ],
+  "move3d": {
+    "prim": [
+      "chest",
+      "delts"
+    ],
+    "sec": [
+      "triceps",
+      "abs",
+      "serratus"
+    ],
+    "cam": [2.7, 1, 2.5],
+    "look": [0, 0.27, 0.8],
+    "floor": 0.78,
+    "dur": 2.6,
+    "root": {
+      "mode": "pivot",
+      "height": [0.515, 0.175],
+      "lift": 0.47
+    },
+    "rot": {
+      "neck": [-24, 0, 0],
+      "head": [-10, 0, 0]
+    },
+    "ik": [
+      {
+        "limb": "arm",
+        "from": "start",
+        "to": [0.255, -0.45, 0.02],
+        "pole": [0.75, 0.25, -1]
+      }
+    ],
+    "flat": [
+      "toe"
+    ],
+    "hand": {
+      "fingers": [0.12, -0.12, 1],
+      "palm": [0, -1, -0.1]
+    },
+    "props": [
+      {
+        "size": [0.5, 0.45, 0.4],
+        "from": "world",
+        "at": [0, -0.12]
+      }
+    ]
+  }
+}

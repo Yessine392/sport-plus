@@ -1,0 +1,23 @@
+{
+  "id": "corde_a_sauter",
+  "name": "Corde à sauter",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio · Mollets",
+  "type": "time",
+  "val": [30, 50, 80],
+  "tip": "Sauts minuscules, les talons ne touchent jamais le sol.",
+  "img": [
+    "img/Rope_Jumping/0.jpg",
+    "img/Rope_Jumping/1.jpg"
+  ],
+  "src": "Rope_Jumping",
+  "gv": "gv/2612.webp",
+  "steps": [
+    "Tiens les poignées de la corde à sauter avec tes mains, les paumes tournées vers l'intérieur.",
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules et les genoux légèrement fléchis.",
+    "Fais passer la corde au-dessus de ta tête et saute par-dessus lorsqu'elle arrive vers tes pieds.",
+    "Atterris en douceur sur la pointe des pieds et répète le saut lorsque la corde revient.",
+    "Continue à sauter pendant la durée ou le nombre de répétitions souhaité."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "etir_enfant",
+  "name": "Posture de l'enfant",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Dos · Épaules",
+  "type": "time",
+  "val": [30, 40, 50],
+  "tip": "Respire dans le bas du dos, laisse tout retomber.",
+  "img": [
+    "img/Childs_Pose/0.jpg",
+    "img/Childs_Pose/1.jpg"
+  ],
+  "src": "Childs_Pose",
+  "gv": "gv/1346.webp",
+  "steps": [
+    "Mets-toi à genoux au sol, les genoux écartés à la largeur des hanches et les orteils pointés vers l'arrière.",
+    "Étends tes bras au-dessus de la tête et entrelace tes doigts.",
+    "En gardant le dos droit, penche-toi lentement vers le côté droit, en ressentant un étirement dans ton grand dorsal gauche.",
+    "Maintiens l'étirement pendant 20 à 30 secondes, puis reviens à la position de départ.",
+    "Continue à alterner les côtés pour le nombre de répétitions souhaité."
+  ]
+}

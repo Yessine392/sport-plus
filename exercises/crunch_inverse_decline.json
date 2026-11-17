@@ -1,0 +1,22 @@
+{
+  "id": "crunch_inverse_decline",
+  "name": "Crunch inversé décliné",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Bas des abdos",
+  "type": "reps",
+  "val": [8, 14, 22],
+  "tip": "Tête plus haute que les hanches pour augmenter la difficulté.",
+  "img": [
+    "img/Decline_Reverse_Crunch/0.jpg",
+    "img/Decline_Reverse_Crunch/1.jpg"
+  ],
+  "src": "Decline_Reverse_Crunch",
+  "gv": "gv/0872.webp",
+  "steps": [
+    "Allonge-toi sur le dos, les bras tendus le long du corps.",
+    "Fléchis les genoux et décolle les pieds du sol en amenant tes cuisses perpendiculaires au sol.",
+    "Contracte tes abdominaux et enroule tes hanches en les décollant du sol, en ramenant tes genoux vers ta poitrine.",
+    "Marque une pause en haut, puis abaisse lentement tes hanches pour revenir à la position de départ."
+  ]
+}

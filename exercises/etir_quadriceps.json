@@ -1,0 +1,23 @@
+{
+  "id": "etir_quadriceps",
+  "name": "Étirement quadriceps",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Quadriceps",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Bassin en rétroversion pour sentir vraiment l'étirement.",
+  "img": [
+    "img/All_Fours_Quad_Stretch/0.jpg",
+    "img/All_Fours_Quad_Stretch/1.jpg"
+  ],
+  "src": "All_Fours_Quad_Stretch",
+  "gv": "gv/1512.webp",
+  "steps": [
+    "Commence à quatre pattes, les mains directement sous les épaules et les genoux directement sous les hanches.",
+    "Étends une jambe droit vers l'arrière, en gardant ton genou fléchi et ton pied en flexion.",
+    "Abaisse lentement tes hanches vers le sol, en ressentant un étirement dans tes quadriceps.",
+    "Maintiens cette position pendant 20 à 30 secondes.",
+    "Change de jambe et répète l'étirement de l'autre côté."
+  ]
+}

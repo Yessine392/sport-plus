@@ -1,0 +1,19 @@
+{
+  "id": "high_knees",
+  "name": "Montées de genoux",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio · Hanches",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Genoux à hauteur de hanches, bras actifs comme en sprint.",
+  "img": [],
+  "src": "",
+  "gv": "gv/3221.webp",
+  "steps": [
+    "Tiens-toi debout, les pieds écartés à la largeur des épaules.",
+    "Fléchis les genoux et abaisse ton corps comme si tu t'asseyais sur une chaise.",
+    "Garde la poitrine relevée et le poids sur tes talons.",
+    "Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."
+  ]
+}

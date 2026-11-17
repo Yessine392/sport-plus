@@ -28,23 +28,19 @@ build.js              assemble tout dans dist/ et lance tools/verify.js
 ```
 
 ## Un exercice (JSON)
-
 `id` (= nom du fichier), `name`, `cat` (push·pull·legs·core·cardio·mob), `modes` (`hsg` partout,
 `sg` street+salle, `g` salle), `muscles`, `type` (reps|time), `val` [débutant, inter, confirmé],
 `tip`, `img`, `gv`, `steps`, `src`.
 
 ## Bloc `move3d` (mouvement 3D)
-
 Modèles : `pompes.json`, `squats.json`, `tractions.json`. Une valeur est fixe (`[x,y,z]`) ou
 animée (`[[début],[fin]]`). Les x sont donnés pour le côté gauche, le droit est en miroir.
 
-- `prim`, `sec` : groupes musculaires colorés. `cam`, `look` : direction de vue. `dur` : secondes.
-- `bar` : hauteur de barre. `floor` : décalage du sol.
+- `prim`, `sec` : groupes musculaires colorés. `cam`, `look` : direction de vue. `dur` : secondes. `bar` : hauteur de barre. `floor` : décalage du sol.
 - `root.mode` : `offset` (bassin déplacé de `move`), `pivot` (corps gainé sur les pieds,
   épaules à `height`), `hang` (suspendu à la barre, `grip`, `top`, `z`).
 - `rot` : rotations en degrés par os (`root spine chest neck head clav uarm farm hand thigh shin foot toe`).
-- `ik` : appuis mains/pieds. `limb` arm|leg, `from` rest|joint|start|bar|world, `to`, `pole`.
-- `flat` : os remis à plat (pieds). `hand` : `fingers`, `palm`.
+- `ik` : appuis mains/pieds. `limb` arm|leg, `from` rest|joint|start|bar|world, `to`, `pole`. `flat` : os remis à plat (pieds). `hand` : `fingers`, `palm`.
 - `props` : supports posés au sol (table, chaise) : `size` [l,h,p], `from` start|world, `at` [x,z]. `root.lift` : hauteur des pieds.
 
 Un mouvement d'une nouvelle famille peut demander un nouveau `root.mode` dans le moteur.
@@ -57,3 +53,8 @@ Un mouvement d'une nouvelle famille peut demander un nouveau `root.mode` dans le
 
 ## Licences
 Animations `gv/` : © Gym visual, usage personnel seulement. Mannequin 3D : CC BY-SA 4.0. Tête : MakeHuman, CC0 (`src/head3d.js`, généré par `tools/build_head.js`).
+
+## Où on en est (17/11/2026)
+- 9 exercices en 3D sur 129 : pompes (classiques, larges, serrées, diamant, prise inversée, inclinées, déclinées), squats, tractions.
+- Rendu illustration fait (contour, ombre, short). Tête et cheveux codés à la main : jugés pas beaux, à refaire.
+- Piste retenue, pas commencée : personnage généré par IA 3D (connecteur Magnific, ou Meshy/Rodin + Blender MCP) ; annoncer le coût avant.

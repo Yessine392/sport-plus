@@ -19,5 +19,9 @@
     "Fléchis les deux genoux comme si tu faisais une révérence, en abaissant ton corps vers le sol.",
     "Garde le torse droit et le poids sur le pied avant.",
     "Pousse à travers ton pied avant pour revenir à la position de départ."
+  ],
+  "err": [
+    "Tourner le bassin avec la jambe.",
+    "Laisser le genou avant rentrer vers l'intérieur."
   ]
 }

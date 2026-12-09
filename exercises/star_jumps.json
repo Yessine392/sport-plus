@@ -1,0 +1,26 @@
+{
+  "id": "star_jumps",
+  "name": "Star jumps",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio · Explosivité",
+  "type": "reps",
+  "val": [8, 14, 20],
+  "tip": "Explose en étoile, atterris groupé et souple.",
+  "img": [
+    "img/Star_Jump/0.jpg",
+    "img/Star_Jump/1.jpg"
+  ],
+  "src": "Star_Jump",
+  "steps": [
+    "Debout, pieds à largeur d'épaules, bras près du corps.",
+    "Descends en demi-squat.",
+    "Saute le plus haut possible en écartant bras et jambes en étoile.",
+    "Ramène bras et jambes avant d'atterrir, amortis et enchaîne."
+  ],
+  "err": [
+    "Atterrir jambes écartées et raides.",
+    "Sauter sans descendre en squat avant."
+  ],
+  "facile": "jumping_jacks"
+}

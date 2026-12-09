@@ -11,5 +11,16 @@
     "img/Seated_Band_Hamstring_Curl/0.jpg",
     "img/Seated_Band_Hamstring_Curl/1.jpg"
   ],
-  "src": "Seated_Band_Hamstring_Curl"
+  "src": "Seated_Band_Hamstring_Curl",
+  "steps": [
+    "Fixe l'élastique à un point bas et attache-le autour d'une cheville.",
+    "Allonge-toi sur le ventre (ou assieds-toi face à l'attache), jambe tendue, élastique en tension.",
+    "Amène le talon vers la fesse sans bouger la cuisse.",
+    "Reviens lentement jambe tendue, termine la série puis change de jambe."
+  ],
+  "err": [
+    "Décoller la hanche du sol.",
+    "Laisser l'élastique ramener la jambe sans freiner."
+  ],
+  "dur": "nordic_curl"
 }

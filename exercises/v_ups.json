@@ -17,5 +17,10 @@
     "Allonge-toi sur le dos, les jambes tendues et les bras au-dessus de la tête.",
     "Gaine ta sangle abdominale et lève tes jambes et ton haut du corps simultanément, en tendant tes mains vers tes orteils.",
     "Marque une pause en haut, puis abaisse lentement tes jambes et le haut de ton corps pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Arrondir le dos et plier les genoux.",
+    "Se laisser retomber au sol."
+  ],
+  "facile": "sit_ups"
 }

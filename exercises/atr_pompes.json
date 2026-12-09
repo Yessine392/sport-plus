@@ -18,5 +18,10 @@
     "Place tes mains au sol écartées à la largeur des épaules et lance tes pieds contre le mur, pour arriver en position d'équilibre sur les mains.",
     "Plie tes coudes et abaisse ta tête vers le sol en gardant ton corps aligné.",
     "Pousse à travers tes mains et étends tes bras pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Cambrer fortement le dos contre le mur.",
+    "Écarter les coudes à l'horizontale."
+  ],
+  "facile": "pompes_pike"
 }

@@ -18,5 +18,11 @@
     "Fais glisser tes fesses hors du banc, en soutenant ton poids avec tes mains.",
     "Plie tes coudes et abaisse ton corps vers le sol en gardant ton dos près du banc.",
     "Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ."
-  ]
+  ],
+  "err": [
+    "Hausser les épaules vers les oreilles.",
+    "Ne pas verrouiller les bras en haut."
+  ],
+  "facile": "dips_banc",
+  "dur": "dips_pectoraux"
 }

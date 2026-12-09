@@ -18,6 +18,12 @@
     "Gaine ta sangle abdominale et abaisse ton corps vers le sol, en gardant tes coudes près de tes flancs.",
     "Pousse à travers tes paumes pour étendre tes bras et revenir à la position de départ."
   ],
+  "err": [
+    "Écarter les coudes.",
+    "Laisser le bassin descendre."
+  ],
+  "facile": "pompes_larges",
+  "dur": "pompes_diamant",
   "move3d": {
     "prim": [
       "triceps"

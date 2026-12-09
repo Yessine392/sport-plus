@@ -8,5 +8,15 @@
   "val": [20, 30, 45],
   "tip": "Buste droit, rythme soutenu et régulier.",
   "img": [],
-  "src": ""
+  "src": "",
+  "steps": [
+    "Debout, buste droit, bras pliés comme pour courir.",
+    "Cours sur place en amenant un talon vers la fesse.",
+    "Alterne rapidement, en restant sur l'avant des pieds.",
+    "Garde les genoux pointés vers le sol et un rythme régulier."
+  ],
+  "err": [
+    "Se pencher en avant.",
+    "Lever les genoux devant soi."
+  ]
 }

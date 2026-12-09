@@ -18,5 +18,11 @@
     "Gaine ta sangle abdominale et resserre tes omoplates.",
     "Tire ton corps vers le haut en direction de la barre jusqu'à ce que ton menton dépasse la barre.",
     "Abaisse ton corps jusqu'à la position de départ avec contrôle."
-  ]
+  ],
+  "err": [
+    "Écarter les mains à l'excès.",
+    "Avancer la tête pour passer le menton."
+  ],
+  "facile": "tractions",
+  "dur": "tractions_laterales"
 }

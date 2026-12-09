@@ -1,0 +1,26 @@
+{
+  "id": "curl_halteres",
+  "name": "Curl haltères",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Biceps",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "kg": 6,
+  "tip": "Coudes vissés contre les côtes, la descente dure deux secondes.",
+  "img": [
+    "img/Dumbbell_Bicep_Curl/0.jpg",
+    "img/Dumbbell_Bicep_Curl/1.jpg"
+  ],
+  "src": "Dumbbell_Bicep_Curl",
+  "steps": [
+    "Debout, un haltère dans chaque main, bras le long du corps, paumes vers l'avant.",
+    "Fléchis les coudes pour monter les haltères vers les épaules, sans bouger le haut des bras.",
+    "Contracte les biceps une seconde en haut.",
+    "Redescends lentement jusqu'à tendre presque complètement les bras."
+  ],
+  "err": [
+    "Avancer les coudes pour finir la montée.",
+    "Donner un coup de reins pour lancer la charge."
+  ]
+}

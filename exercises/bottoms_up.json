@@ -1,0 +1,26 @@
+{
+  "id": "bottoms_up",
+  "name": "Chandelle",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Bas des abdos",
+  "type": "reps",
+  "val": [6, 10, 16],
+  "tip": "Pousse les pieds vers le plafond en décollant le bassin, sans élan.",
+  "img": [
+    "img/Bottoms_Up/0.jpg",
+    "img/Bottoms_Up/1.jpg"
+  ],
+  "src": "Bottoms_Up",
+  "steps": [
+    "Allongé sur le dos, bras le long du corps, ramène les genoux vers la poitrine.",
+    "Tends les jambes vers le plafond.",
+    "Décolle le bassin du sol en poussant les pieds vers le haut.",
+    "Repose le bassin lentement, puis redescends les jambes."
+  ],
+  "err": [
+    "Se servir de l'élan des jambes.",
+    "Pousser fort sur la nuque."
+  ],
+  "facile": "leg_pull_in"
+}

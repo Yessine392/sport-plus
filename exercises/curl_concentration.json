@@ -1,0 +1,26 @@
+{
+  "id": "curl_concentration",
+  "name": "Curl concentré",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Biceps",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "kg": 5,
+  "tip": "Le coude calé contre la cuisse empêche toute triche.",
+  "img": [
+    "img/Concentration_Curls/0.jpg",
+    "img/Concentration_Curls/1.jpg"
+  ],
+  "src": "Concentration_Curls",
+  "steps": [
+    "Assis, jambes écartées, cale l'arrière du bras contre l'intérieur de la cuisse, haltère en main.",
+    "Bras presque tendu au départ, paume vers l'avant.",
+    "Monte l'haltère vers l'épaule sans décoller le bras de la cuisse.",
+    "Contracte en haut, redescends lentement, puis change de bras à la fin de la série."
+  ],
+  "err": [
+    "Décoller le coude de la cuisse.",
+    "Remonter le buste pour aider le bras."
+  ]
+}

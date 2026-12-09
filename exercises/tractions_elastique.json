@@ -19,5 +19,11 @@
     "Suspends-toi, les bras complètement étendus, en gardant la sangle abdominale gainée et les épaules basses et en arrière.",
     "Tire ton corps vers le haut en direction de la barre en contractant tes omoplates l'une vers l'autre et en entraînant tes coudes vers le bas en direction de tes hanches.",
     "Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre, puis abaisse-toi lentement jusqu'à la position de départ."
-  ]
+  ],
+  "err": [
+    "Rebondir en bas sur l'élastique.",
+    "Garder trop longtemps un élastique trop épais."
+  ],
+  "facile": "tractions_scapulaires",
+  "dur": "tractions_supination"
 }

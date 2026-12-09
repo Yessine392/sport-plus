@@ -19,5 +19,9 @@
     "Abaisse lentement tes jambes d'un côté, en cherchant à toucher le sol avec tes pieds.",
     "Maintiens l'étirement pendant quelques secondes, puis ramène tes jambes à la position de départ.",
     "Continue à alterner les côtés pour le nombre de répétitions souhaité."
+  ],
+  "err": [
+    "Décoller les épaules du sol.",
+    "Laisser tomber les jambes sans contrôle."
   ]
 }

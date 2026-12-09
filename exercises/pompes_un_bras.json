@@ -18,5 +18,10 @@
     "Gaine ta sangle abdominale et abaisse ton corps vers le sol en pliant tes coudes, en gardant ton dos droit.",
     "En te baissant, déplace ton poids d'un côté et décolle le bras opposé du sol en le tendant bien droit sur le côté.",
     "Pousse avec ta poitrine et tes triceps pour ramener ton corps vers le haut jusqu'à la position de départ, tout en abaissant simultanément ton bras tendu vers le sol."
-  ]
+  ],
+  "err": [
+    "Tourner le buste et le bassin.",
+    "Descendre à moitié."
+  ],
+  "facile": "pompes_claquees"
 }

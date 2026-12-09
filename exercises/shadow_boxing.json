@@ -8,5 +8,15 @@
   "val": [30, 50, 80],
   "tip": "Mains hautes, la puissance vient de la rotation des hanches.",
   "img": [],
-  "src": ""
+  "src": "",
+  "steps": [
+    "En garde : un pied devant, genoux souples, poings à hauteur du menton.",
+    "Enchaîne des directs, des crochets et des uppercuts dans le vide.",
+    "Pivote sur les pieds et tourne les hanches à chaque coup.",
+    "Déplace-toi entre les combinaisons et ramène toujours les mains en garde."
+  ],
+  "err": [
+    "Baisser les mains.",
+    "Frapper avec les bras seuls, sans rotation des hanches."
+  ]
 }

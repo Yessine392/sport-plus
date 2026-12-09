@@ -1,0 +1,25 @@
+{
+  "id": "roue_abdos",
+  "name": "Roue abdominale",
+  "cat": "core",
+  "modes": "g",
+  "muscles": "Gainage · Abdominaux",
+  "type": "reps",
+  "val": [5, 10, 16],
+  "tip": "Va seulement aussi loin que tu peux revenir sans creuser le dos.",
+  "img": [
+    "img/Ab_Roller/0.jpg",
+    "img/Ab_Roller/1.jpg"
+  ],
+  "src": "Ab_Roller",
+  "steps": [
+    "À genoux, la roue tenue à deux mains sous les épaules.",
+    "Serre le ventre et les fessiers, dos légèrement arrondi.",
+    "Fais rouler la roue vers l'avant en allongeant le corps.",
+    "Arrête-toi avant que le dos ne se creuse, puis reviens en tirant avec les abdos."
+  ],
+  "err": [
+    "Laisser le bas du dos s'effondrer.",
+    "Revenir en reculant les fesses plutôt qu'en tirant avec le ventre."
+  ]
+}

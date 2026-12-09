@@ -18,5 +18,10 @@
     "Étends une jambe droit devant toi.",
     "Contracte tes fessiers et soulève tes hanches du sol, en formant une ligne droite de tes genoux à tes épaules.",
     "Maintiens un moment en haut, puis abaisse lentement tes hanches jusqu'à la position de départ."
-  ]
+  ],
+  "err": [
+    "Laisser le bassin pencher du côté de la jambe levée.",
+    "Pousser avec le bas du dos."
+  ],
+  "facile": "pont_fessier"
 }

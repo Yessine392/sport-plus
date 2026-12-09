@@ -18,5 +18,11 @@
     "Gaine ta sangle abdominale et tire ton corps vers la barre, en menant avec ta poitrine.",
     "Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre.",
     "Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Ne pas tendre les bras en bas.",
+    "Croiser les jambes et se balancer."
+  ],
+  "facile": "tractions_elastique",
+  "dur": "tractions"
 }

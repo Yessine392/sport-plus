@@ -20,5 +20,10 @@
     "Abaisse lentement ton bras droit et ta jambe gauche vers le sol, en les gardant tendus et suspendus juste au-dessus du sol.",
     "Marque une pause, puis reviens à la position de départ.",
     "Continue à alterner les côtés pour le nombre de répétitions souhaité."
-  ]
+  ],
+  "err": [
+    "Laisser le bas du dos se creuser.",
+    "Aller vite : chaque extension dure deux secondes."
+  ],
+  "dur": "planche"
 }

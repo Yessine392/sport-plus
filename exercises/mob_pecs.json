@@ -20,5 +20,9 @@
     "Sens l'étirement dans les muscles de ta poitrine.",
     "Maintiens l'étirement pendant 10 à 30 secondes.",
     "Reviens à la position de départ et répète le nombre de répétitions souhaité."
+  ],
+  "err": [
+    "Cambrer le dos.",
+    "Faire des mouvements brusques."
   ]
 }

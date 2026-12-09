@@ -1,0 +1,25 @@
+{
+  "id": "ciseaux",
+  "name": "Ciseaux",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Bas des abdos",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Jambes tendues à 15 cm du sol, elles se croisent sans jamais se poser.",
+  "img": [
+    "img/Scissor_Kick/0.jpg",
+    "img/Scissor_Kick/1.jpg"
+  ],
+  "src": "Scissor_Kick",
+  "steps": [
+    "Allongé sur le dos, bras le long du corps, paumes au sol.",
+    "Plaque le bas du dos et décolle les jambes tendues d'une quinzaine de centimètres.",
+    "Croise une jambe au-dessus de l'autre, puis inverse.",
+    "Continue en respirant normalement jusqu'à la fin du temps."
+  ],
+  "err": [
+    "Creuser le bas du dos : monte les jambes plus haut si ça arrive.",
+    "Bloquer sa respiration."
+  ]
+}

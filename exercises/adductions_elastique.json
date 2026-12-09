@@ -11,5 +11,15 @@
     "img/Band_Hip_Adductions/0.jpg",
     "img/Band_Hip_Adductions/1.jpg"
   ],
-  "src": "Band_Hip_Adductions"
+  "src": "Band_Hip_Adductions",
+  "steps": [
+    "Fixe l'élastique à un point bas et passe-le autour de la cheville la plus proche du point d'attache.",
+    "Debout, en appui sur l'autre jambe, tiens-toi à un support.",
+    "Ramène la jambe attachée vers l'autre, puis croise légèrement devant, jambe tendue.",
+    "Reviens lentement en résistant à l'élastique, termine la série puis change de côté."
+  ],
+  "err": [
+    "Pencher le buste pour aider la jambe.",
+    "Laisser l'élastique ramener la jambe d'un coup."
+  ]
 }

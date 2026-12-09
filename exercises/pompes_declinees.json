@@ -19,6 +19,12 @@
     "Abaisse ta poitrine vers le sol en fléchissant les coudes, en les gardant près de ton corps.",
     "Pousse à travers tes paumes pour étendre tes bras et revenir à la position de départ."
   ],
+  "err": [
+    "Creuser le dos.",
+    "Écarter les coudes."
+  ],
+  "facile": "pompes",
+  "dur": "pompes_pike",
   "move3d": {
     "prim": [
       "chest",

@@ -19,5 +19,9 @@
     "Tire ton corps vers le haut en direction de la barre en fléchissant tes coudes et en les entraînant vers le bas en direction de tes hanches.",
     "Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre.",
     "Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ avec contrôle."
+  ],
+  "err": [
+    "Ne faire que des demi-répétitions.",
+    "Se balancer."
   ]
 }

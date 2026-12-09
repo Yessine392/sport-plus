@@ -20,5 +20,9 @@
     "Assieds-toi bien droit et allonge ta colonne vertébrale.",
     "Appuie doucement tes genoux vers le sol, en sentant un étirement dans l'intérieur de tes cuisses.",
     "Maintiens cette position pendant quelques respirations."
+  ],
+  "err": [
+    "Forcer sur les genoux.",
+    "Arrondir le dos en se penchant."
   ]
 }

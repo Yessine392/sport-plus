@@ -11,5 +11,15 @@
     "img/Lateral_Box_Jump/0.jpg",
     "img/Lateral_Box_Jump/1.jpg"
   ],
-  "src": "Lateral_Box_Jump"
+  "src": "Lateral_Box_Jump",
+  "steps": [
+    "Place-toi de profil à côté d'un banc ou d'une caisse stable.",
+    "Fléchis les genoux et saute sur le côté pour atterrir les deux pieds sur le support.",
+    "Amortis, redresse-toi, puis redescends de l'autre côté ou du même côté en marchant.",
+    "Fais la moitié des répétitions de chaque côté."
+  ],
+  "err": [
+    "Croiser les pieds en l'air.",
+    "Atterrir jambes raides."
+  ]
 }

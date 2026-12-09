@@ -20,5 +20,9 @@
     "Fléchis ton genou gauche et penche-toi vers l'avant en gardant ta jambe arrière tendue et ton talon au sol.",
     "Maintiens l'étirement pendant 20 à 30 secondes.",
     "Change de jambe et répète l'étirement."
+  ],
+  "err": [
+    "Décoller le talon arrière.",
+    "Tourner le pied arrière vers l'extérieur."
   ]
 }

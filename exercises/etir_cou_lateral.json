@@ -1,0 +1,25 @@
+{
+  "id": "etir_cou_lateral",
+  "name": "Étirement latéral du cou",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Nuque · Trapèzes",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "L'oreille descend vers l'épaule ; l'autre épaule reste basse.",
+  "img": [
+    "img/Side_Neck_Stretch/0.jpg",
+    "img/Side_Neck_Stretch/1.jpg"
+  ],
+  "src": "Side_Neck_Stretch",
+  "steps": [
+    "Assis ou debout, épaules relâchées.",
+    "Incline la tête pour approcher l'oreille de l'épaule.",
+    "Pose la main sur le côté de la tête, sans tirer : son poids suffit.",
+    "Tiens en respirant, puis change de côté à mi-temps."
+  ],
+  "err": [
+    "Tirer fort sur la tête.",
+    "Laisser l'épaule opposée remonter."
+  ]
+}

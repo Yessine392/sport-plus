@@ -11,5 +11,15 @@
     "img/Superman/0.jpg",
     "img/Superman/1.jpg"
   ],
-  "src": "Superman"
+  "src": "Superman",
+  "steps": [
+    "Allongé sur le ventre, bras tendus devant toi, jambes tendues.",
+    "Décolle en même temps les bras, la poitrine et les jambes.",
+    "Tiens une seconde en serrant fessiers et lombaires, regard vers le sol.",
+    "Redescends en contrôle et recommence."
+  ],
+  "err": [
+    "Lever la tête en cassant la nuque.",
+    "Monter par à-coups."
+  ]
 }

@@ -17,5 +17,9 @@
     "Continue à ramper vers l'avant en alternant les mouvements de tes mains et de tes pieds.",
     "Maintiens un rythme régulier et garde ta sangle abdominale contractée pendant tout l'exercice.",
     "Continue sur la distance ou la durée souhaitée."
+  ],
+  "err": [
+    "Monter les fesses en l'air.",
+    "Avancer la main et le pied du même côté."
   ]
 }

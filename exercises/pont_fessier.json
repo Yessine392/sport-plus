@@ -19,5 +19,10 @@
     "Contracte tes fessiers et ta sangle abdominale, puis soulève tes hanches du sol jusqu'à ce que ton corps forme une ligne droite de tes genoux à tes épaules.",
     "Marque une pause en haut, en contractant tes fessiers.",
     "Abaisse lentement tes hanches vers la position de départ."
-  ]
+  ],
+  "err": [
+    "Cambrer le bas du dos en haut.",
+    "Pousser sur la pointe des pieds au lieu des talons."
+  ],
+  "dur": "pont_fessier_uni"
 }

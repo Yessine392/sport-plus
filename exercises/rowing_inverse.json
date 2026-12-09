@@ -20,5 +20,10 @@
     "Penche-toi en arrière, en gardant le corps droit et les talons au sol.",
     "Tire ta poitrine vers la barre ou les poignées en contractant tes omoplates l'une vers l'autre.",
     "Marque une pause en haut, puis abaisse-toi lentement pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Laisser le bassin tomber.",
+    "Tirer le menton vers la barre au lieu de la poitrine."
+  ],
+  "dur": "rowing_suspendu"
 }

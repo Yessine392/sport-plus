@@ -19,6 +19,12 @@
     "Tire ton corps vers le haut en direction de la barre en fléchissant tes coudes et en amenant ta poitrine vers la barre.",
     "Marque une pause en haut du mouvement, puis abaisse lentement ton corps jusqu'à la position de départ."
   ],
+  "err": [
+    "Se balancer ou donner un coup de reins.",
+    "Ne pas redescendre bras tendus."
+  ],
+  "facile": "tractions_supination",
+  "dur": "tractions_larges",
   "move3d": {
     "prim": [
       "lats",

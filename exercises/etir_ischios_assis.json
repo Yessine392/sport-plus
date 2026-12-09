@@ -1,0 +1,25 @@
+{
+  "id": "etir_ischios_assis",
+  "name": "Étirement ischios assis",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Ischios · Mollets",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Penche-toi depuis les hanches, la poitrine va vers le genou.",
+  "img": [
+    "img/Seated_Floor_Hamstring_Stretch/0.jpg",
+    "img/Seated_Floor_Hamstring_Stretch/1.jpg"
+  ],
+  "src": "Seated_Floor_Hamstring_Stretch",
+  "steps": [
+    "Assis au sol, une jambe tendue, l'autre pliée, pied contre l'intérieur de la cuisse.",
+    "Grandis-toi, puis penche le buste vers la jambe tendue.",
+    "Attrape le tibia, la cheville ou le pied selon ta souplesse.",
+    "Tiens sans forcer, puis change de jambe à mi-temps."
+  ],
+  "err": [
+    "Arrondir tout le dos pour toucher le pied.",
+    "Plier le genou de la jambe étirée."
+  ]
+}

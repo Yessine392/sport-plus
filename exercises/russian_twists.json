@@ -20,5 +20,9 @@
     "Décolle tes pieds du sol, en équilibre sur tes ischions.",
     "Fais pivoter ton torse vers la droite, en amenant tes mains ou le poids vers le côté droit de ton corps.",
     "Marque une pause, puis fais pivoter ton torse vers la gauche, en amenant tes mains ou le poids vers le côté gauche de ton corps."
+  ],
+  "err": [
+    "Arrondir le dos.",
+    "Ne bouger que les mains."
   ]
 }

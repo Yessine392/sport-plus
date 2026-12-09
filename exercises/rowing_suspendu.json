@@ -1,0 +1,26 @@
+{
+  "id": "rowing_suspendu",
+  "name": "Rowing en suspension",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dos · Biceps",
+  "type": "reps",
+  "val": [6, 12, 18],
+  "tip": "Anneaux ou sangles : plus tes pieds avancent, plus c'est dur.",
+  "img": [
+    "img/Suspended_Row/0.jpg",
+    "img/Suspended_Row/1.jpg"
+  ],
+  "src": "Suspended_Row",
+  "steps": [
+    "Attrape les poignées, penche-toi en arrière bras tendus, corps aligné de la tête aux talons.",
+    "Tire la poitrine vers les mains en serrant les omoplates.",
+    "Garde les coudes près du corps et le bassin aligné.",
+    "Redescends lentement jusqu'à tendre les bras."
+  ],
+  "err": [
+    "Laisser le bassin tomber vers le sol.",
+    "Tirer avec le cou, menton en avant."
+  ],
+  "facile": "rowing_inverse"
+}

@@ -18,5 +18,11 @@
     "En gardant la poitrine relevée et la sangle abdominale gainée, abaisse ton corps en fléchissant les genoux et les hanches, comme si tu t'asseyais sur une chaise.",
     "Continue à descendre jusqu'à ce que tes cuisses soient parallèles au sol, ou aussi bas que tu peux confortablement aller.",
     "Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Arrondir le dos.",
+    "Laisser les genoux rentrer."
+  ],
+  "facile": "goblet_squat",
+  "dur": "squat_barre"
 }

@@ -19,5 +19,10 @@
     "Gaine ta sangle abdominale et garde ta poitrine relevée pendant que tu abaisses ton corps en position de squat, en poussant tes hanches vers l'arrière et en pliant tes genoux.",
     "Descends jusqu'à ce que tes cuisses soient parallèles au sol, ou aussi bas que tu peux confortablement aller.",
     "Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Laisser tomber les coudes.",
+    "Monter sur la pointe des pieds."
+  ],
+  "facile": "squat_barre"
 }

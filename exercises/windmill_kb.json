@@ -1,0 +1,26 @@
+{
+  "id": "windmill_kb",
+  "name": "Windmill kettlebell",
+  "cat": "core",
+  "modes": "g",
+  "muscles": "Obliques · Épaules",
+  "type": "reps",
+  "val": [4, 6, 10],
+  "kg": 8,
+  "tip": "Le regard reste sur la kettlebell, le bras est vertical du début à la fin.",
+  "img": [
+    "img/Kettlebell_Windmill/0.jpg",
+    "img/Kettlebell_Windmill/1.jpg"
+  ],
+  "src": "Kettlebell_Windmill",
+  "steps": [
+    "Debout, pieds un peu plus larges que les hanches, kettlebell tendue au-dessus de la tête d'une main.",
+    "Tourne les pieds à 45° du côté opposé à la kettlebell.",
+    "Pousse la hanche du côté de la charge et descends la main libre le long de la jambe.",
+    "Remonte en contractant les fessiers, bras toujours à la verticale."
+  ],
+  "err": [
+    "Fléchir le bras qui porte la charge.",
+    "Arrondir le dos au lieu de basculer depuis la hanche."
+  ]
+}

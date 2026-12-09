@@ -18,5 +18,11 @@
     "Place tes mains derrière ta tête ou croise-les sur ta poitrine.",
     "Gaine tes abdominaux et décolle tes omoplates du sol, en faisant pivoter ton torse d'un côté.",
     "Marque une pause, puis abaisse lentement tes omoplates vers le sol."
-  ]
+  ],
+  "err": [
+    "Tirer sur la tête.",
+    "Remonter trop haut en perdant la contraction de la taille."
+  ],
+  "facile": "touche_talons",
+  "dur": "jackknife_lateral"
 }

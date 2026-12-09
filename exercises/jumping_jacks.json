@@ -8,5 +8,16 @@
   "val": [25, 40, 60],
   "tip": "Reste léger sur l'avant des pieds.",
   "img": [],
-  "src": ""
+  "src": "",
+  "steps": [
+    "Debout, pieds joints, bras le long du corps.",
+    "Saute en écartant les pieds et en levant les bras au-dessus de la tête.",
+    "Saute à nouveau pour revenir pieds joints, bras le long du corps.",
+    "Enchaîne à un rythme régulier, en restant léger sur l'avant des pieds."
+  ],
+  "err": [
+    "Atterrir sur les talons.",
+    "Ne lever les bras qu'à moitié."
+  ],
+  "dur": "star_jumps"
 }

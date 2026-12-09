@@ -8,5 +8,16 @@
   "val": [15, 28, 45],
   "tip": "Le gainage des gymnastes : bas du dos plaqué, position banane.",
   "img": [],
-  "src": ""
+  "src": "",
+  "steps": [
+    "Allongé sur le dos, bras tendus derrière la tête, jambes tendues.",
+    "Plaque le bas du dos au sol en rentrant le nombril.",
+    "Décolle les épaules et les jambes de quelques centimètres : le corps forme une banane.",
+    "Tiens la position en respirant ; monte les jambes plus haut ou plie les genoux si le dos décolle."
+  ],
+  "err": [
+    "Laisser le bas du dos décoller.",
+    "Tirer le menton vers la poitrine."
+  ],
+  "facile": "planche"
 }

@@ -17,5 +17,10 @@
     "Effectue une pompe, en gardant ton corps aligné.",
     "Ramène tes pieds en sautant en position de squat.",
     "Saute vers le haut de manière explosive, en tendant les bras au-dessus de ta tête."
-  ]
+  ],
+  "err": [
+    "Laisser le bassin s'effondrer en planche.",
+    "Atterrir du saut sur des jambes tendues."
+  ],
+  "facile": "squat_thrusts"
 }

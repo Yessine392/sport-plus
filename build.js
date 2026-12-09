@@ -1,5 +1,6 @@
 // Assemble l'application dans dist/ :  node build.js
 //   dist/forge.html           page autonome (à ouvrir via un serveur local)
+//   dist/index.html           la même, servie à la racine du site (Vercel) et installable (PWA)
 //   dist/forge-artifact.html  même page sans <html>/<head>/<body>, pour un artifact claude.ai
 const fs = require('fs'), path = require('path');
 process.chdir(__dirname);
@@ -11,6 +12,7 @@ const byId = {};
 for (const f of files) {
   const e = JSON.parse(read('exercises/' + f));
   if (e.id !== f.slice(0, -5)) throw new Error(`exercises/${f} : "id" doit valoir le nom du fichier`);
+  if (process.env.FORGE_NO_GV) delete e.gv;        // FORGE_NO_GV=1 : site publié sans les animations Gym visual
   byId[e.id] = e;
 }
 const order = JSON.parse(read('exercises/_ordre.json')).filter(id => byId[id]);
@@ -26,14 +28,35 @@ const i = body.indexOf('</style>') + '</style>'.length;
 fs.writeFileSync('dist/forge.html',
   '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n' +
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="theme-color" content="#08090B">\n' +
+  '<meta name="description" content="FORGE : séances guidées, bibliothèque d\'exercices et suivi de progression, sans compte ni matériel imposé.">\n' +
+  '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" type="image/png" href="icon-192.png">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n' +
+  '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="FORGE">\n' +
   '<script>window.__threeBase = "three/";</script>\n' +          // three.js servi localement : la 3D marche hors ligne
+  '<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>\n' +
   body.slice(0, i) + '\n</head>\n<body>' + body.slice(i) + '\n</body>\n</html>\n');
+fs.copyFileSync('dist/forge.html', 'dist/index.html');
 
 for (const d of ['img', 'gv', 'three']) {
   fs.rmSync('dist/' + d, { recursive: true, force: true });
+  if (d === 'gv' && process.env.FORGE_NO_GV) continue;
   fs.cpSync('assets/' + d, 'dist/' + d, { recursive: true });
 }
 fs.copyFileSync('assets/body.wasm', 'dist/body.wasm');
+
+// PWA : icônes, manifeste, service worker (la version change à chaque build, ce qui renouvelle le cache de la page)
+for (const f of fs.readdirSync('assets/pwa')) fs.copyFileSync('assets/pwa/' + f, 'dist/' + f);
+fs.writeFileSync('dist/manifest.webmanifest', JSON.stringify({
+  name: 'FORGE — Sport +', short_name: 'FORGE', description: "Séances guidées, bibliothèque d'exercices et suivi de progression.",
+  lang: 'fr', start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
+  background_color: '#08090B', theme_color: '#08090B',
+  icons: [
+    { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+    { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  ],
+}, null, 1));
+const ver = require('crypto').createHash('sha1').update(body).digest('hex').slice(0, 10);
+fs.writeFileSync('dist/sw.js', read('src/sw.js').replace('__BUILD__', ver));
 
 // contrôles : syntaxe du moteur de l'app, cohérence des programmes
 const { execFileSync } = require('child_process');

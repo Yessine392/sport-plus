@@ -11,5 +11,17 @@
     "img/Plank/0.jpg",
     "img/Plank/1.jpg"
   ],
-  "src": "Plank"
+  "src": "Plank",
+  "steps": [
+    "Pose les avant-bras au sol, coudes sous les épaules.",
+    "Tends les jambes vers l'arrière, en appui sur les orteils.",
+    "Aligne tête, épaules, bassin et talons ; serre le ventre et les fessiers.",
+    "Tiens la position en respirant calmement, regard vers le sol."
+  ],
+  "err": [
+    "Laisser le bassin s'affaisser.",
+    "Monter les fesses pour se soulager."
+  ],
+  "facile": "dead_bug",
+  "dur": "hollow_hold"
 }

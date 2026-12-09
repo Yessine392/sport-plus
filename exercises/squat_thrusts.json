@@ -8,5 +8,17 @@
   "val": [20, 30, 45],
   "tip": "Reste bas : ne te redresses pas entre les répétitions.",
   "img": [],
-  "src": ""
+  "src": "",
+  "steps": [
+    "Accroupi, mains au sol devant les pieds.",
+    "Lance les pieds vers l'arrière pour arriver en planche, corps aligné.",
+    "Ramène les pieds entre les mains d'un saut.",
+    "Enchaîne sans te relever complètement."
+  ],
+  "err": [
+    "Laisser le bassin s'effondrer en planche.",
+    "Atterrir sur la pointe des pieds, talons très décollés."
+  ],
+  "facile": "sprawls",
+  "dur": "burpees"
 }

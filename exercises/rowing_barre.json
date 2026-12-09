@@ -19,5 +19,9 @@
     "Saisis la barre avec une prise en pronation, les mains un peu plus larges que la largeur des épaules.",
     "Tire la barre vers le bas de ta poitrine en rétractant tes omoplates et en contractant les muscles de ton dos.",
     "Marque une pause en haut, puis abaisse lentement la barre pour revenir à la position de départ."
+  ],
+  "err": [
+    "Arrondir le dos.",
+    "Se redresser à chaque répétition."
   ]
 }

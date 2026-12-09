@@ -11,5 +11,15 @@
     "img/Band_Skull_Crusher/0.jpg",
     "img/Band_Skull_Crusher/1.jpg"
   ],
-  "src": "Band_Skull_Crusher"
+  "src": "Band_Skull_Crusher",
+  "steps": [
+    "Fixe l'élastique à un point bas derrière toi et allonge-toi sur le dos, tête vers l'attache.",
+    "Attrape l'élastique à deux mains, bras à la verticale, coudes fléchis, mains près du front.",
+    "Tends les bras vers le plafond sans bouger les coudes.",
+    "Reviens lentement, mains vers le front."
+  ],
+  "err": [
+    "Laisser les coudes s'écarter.",
+    "Bouger les épaules."
+  ]
 }

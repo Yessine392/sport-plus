@@ -18,5 +18,11 @@
     "Fais un pas en avant avec un pied et positionne tes pieds de sorte que le pied avant soit à plat sur le sol et le pied arrière surélevé sur un banc ou une marche.",
     "Abaisse ton corps en fléchissant ton genou et ta hanche avant, en gardant ton genou arrière légèrement fléchi et ton talon arrière décollé du sol.",
     "Continue à descendre jusqu'à ce que ta cuisse avant soit parallèle au sol, puis pousse sur ton talon avant pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Placer le pied avant trop près du support.",
+    "Pencher le buste à l'excès."
+  ],
+  "facile": "fentes_marchees",
+  "dur": "pistol_assiste"
 }

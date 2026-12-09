@@ -1,0 +1,26 @@
+{
+  "id": "mollets_debout",
+  "name": "Mollets debout haltères",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Mollets",
+  "type": "reps",
+  "val": [12, 18, 25],
+  "kg": 8,
+  "tip": "Monte sur la pointe, tiens une seconde, redescends plus bas que le support.",
+  "img": [
+    "img/Standing_Dumbbell_Calf_Raise/0.jpg",
+    "img/Standing_Dumbbell_Calf_Raise/1.jpg"
+  ],
+  "src": "Standing_Dumbbell_Calf_Raise",
+  "steps": [
+    "Debout, haltères le long du corps, avant des pieds sur une marche ou une cale.",
+    "Laisse les talons descendre sous le niveau du support.",
+    "Monte le plus haut possible sur la pointe des pieds.",
+    "Tiens une seconde en haut, puis redescends lentement."
+  ],
+  "err": [
+    "Rebondir en bas au lieu de marquer l'étirement.",
+    "Fléchir les genoux pour s'aider."
+  ]
+}

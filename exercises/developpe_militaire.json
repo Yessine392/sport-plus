@@ -18,5 +18,9 @@
     "Soulève la barre à hauteur des épaules, en gardant tes coudes légèrement devant la barre.",
     "Développe la barre au-dessus de ta tête, en tendant complètement tes bras.",
     "Abaisse la barre à hauteur des épaules et répète pour le nombre de répétitions souhaité."
+  ],
+  "err": [
+    "Cambrer pour transformer le mouvement en développé incliné.",
+    "Pousser la barre vers l'avant au lieu de la garder au-dessus de la tête."
   ]
 }

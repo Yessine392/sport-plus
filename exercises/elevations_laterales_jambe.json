@@ -18,5 +18,9 @@
     "Reporte ton poids sur une jambe et lève la jambe opposée sur le côté, en la gardant tendue.",
     "Marque une pause en haut, puis abaisse lentement ta jambe pour revenir à la position de départ.",
     "Continue à alterner les côtés pour le nombre de répétitions souhaité."
+  ],
+  "err": [
+    "Faire basculer le bassin vers l'arrière.",
+    "Monter trop haut en perdant l'alignement."
   ]
 }

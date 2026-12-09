@@ -1,0 +1,25 @@
+{
+  "id": "touche_orteils",
+  "name": "Touche-orteils",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Abdominaux",
+  "type": "reps",
+  "val": [10, 18, 28],
+  "tip": "Jambes à la verticale : monte les mains vers les orteils en décollant les omoplates.",
+  "img": [
+    "img/Toe_Touchers/0.jpg",
+    "img/Toe_Touchers/1.jpg"
+  ],
+  "src": "Toe_Touchers",
+  "steps": [
+    "Allongé sur le dos, monte les jambes à la verticale, genoux à peine fléchis.",
+    "Tends les bras vers les pieds.",
+    "Décolle les épaules pour aller toucher les orteils en expirant.",
+    "Redescends lentement sans reposer complètement la tête."
+  ],
+  "err": [
+    "Donner des à-coups avec la nuque.",
+    "Laisser les jambes retomber vers l'avant."
+  ]
+}

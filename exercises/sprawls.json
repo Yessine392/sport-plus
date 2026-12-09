@@ -8,5 +8,16 @@
   "val": [8, 12, 18],
   "tip": "Burpee sans pompe ni saut : le cardio sans l'usure.",
   "img": [],
-  "src": ""
+  "src": "",
+  "steps": [
+    "Debout, pieds à largeur d'épaules.",
+    "Pose les mains au sol et lance les pieds vers l'arrière pour arriver en planche.",
+    "Laisse les hanches descendre vers le sol, puis ramène les pieds vers les mains d'un saut.",
+    "Redresse-toi et enchaîne sans marquer d'arrêt."
+  ],
+  "err": [
+    "Arrondir le dos en ramenant les pieds.",
+    "Poser les genoux au sol."
+  ],
+  "dur": "squat_thrusts"
 }

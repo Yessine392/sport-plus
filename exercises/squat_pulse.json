@@ -8,5 +8,15 @@
   "val": [25, 40, 60],
   "tip": "Reste en bas et pulse de quelques centimètres seulement.",
   "img": [],
-  "src": ""
+  "src": "",
+  "steps": [
+    "Descends en squat, cuisses proches de l'horizontale, buste droit.",
+    "Remonte de quelques centimètres seulement.",
+    "Redescends aussitôt : le mouvement est court et continu.",
+    "Reste en bas jusqu'à la fin du temps, poids sur tout le pied."
+  ],
+  "err": [
+    "Remonter trop haut.",
+    "Mettre le poids sur les orteils."
+  ]
 }

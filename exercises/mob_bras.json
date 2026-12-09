@@ -1,0 +1,25 @@
+{
+  "id": "mob_bras",
+  "name": "Cercles de bras",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Épaules",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Commence petit, agrandis les cercles au fil des secondes.",
+  "img": [
+    "img/Arm_Circles/0.jpg",
+    "img/Arm_Circles/1.jpg"
+  ],
+  "src": "Arm_Circles",
+  "steps": [
+    "Debout, bras tendus sur les côtés à l'horizontale.",
+    "Dessine de petits cercles avec les mains.",
+    "Agrandis-les progressivement, sans à-coups.",
+    "Change de sens à mi-temps."
+  ],
+  "err": [
+    "Laisser les bras retomber sous l'horizontale.",
+    "Cambrer le dos."
+  ]
+}

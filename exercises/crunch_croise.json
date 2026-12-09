@@ -18,5 +18,9 @@
     "Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.",
     "En gainant tes abdominaux, soulève le haut de ton corps du sol et tourne pour amener ton coude droit vers ton genou gauche.",
     "Marque une pause en haut, puis abaisse lentement le haut de ton corps pour revenir à la position de départ."
+  ],
+  "err": [
+    "Tirer sur la nuque.",
+    "Bouger seulement le coude sans tourner le buste."
   ]
 }

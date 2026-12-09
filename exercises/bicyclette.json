@@ -1,0 +1,25 @@
+{
+  "id": "bicyclette",
+  "name": "Bicyclette",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Abdominaux · Obliques",
+  "type": "reps",
+  "val": [14, 22, 34],
+  "tip": "Lent et ample : c'est l'épaule qui va vers le genou, pas le coude.",
+  "img": [
+    "img/Air_Bike/0.jpg",
+    "img/Air_Bike/1.jpg"
+  ],
+  "src": "Air_Bike",
+  "steps": [
+    "Allongé sur le dos, bas du dos plaqué au sol, mains de chaque côté de la tête.",
+    "Décolle les épaules et monte les genoux à la verticale des hanches.",
+    "Tends une jambe en amenant l'épaule opposée vers l'autre genou.",
+    "Alterne d'un côté à l'autre comme si tu pédalais."
+  ],
+  "err": [
+    "Tirer sur la nuque avec les mains.",
+    "Pédaler vite sans tourner le buste."
+  ]
+}

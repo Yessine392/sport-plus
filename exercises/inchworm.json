@@ -1,0 +1,25 @@
+{
+  "id": "inchworm",
+  "name": "Chenille",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Full body · Gainage",
+  "type": "reps",
+  "val": [4, 8, 12],
+  "tip": "Marche avec les mains jusqu'en planche, puis ramène les pieds : parfait pour monter en température.",
+  "img": [
+    "img/Inchworm/0.jpg",
+    "img/Inchworm/1.jpg"
+  ],
+  "src": "Inchworm",
+  "steps": [
+    "Debout, pieds joints, pose les mains au sol devant toi en gardant les jambes aussi tendues que possible.",
+    "Avance les mains l'une après l'autre jusqu'à la position de planche.",
+    "Tiens une seconde, corps aligné.",
+    "Ramène les pieds vers les mains à petits pas, puis redresse-toi."
+  ],
+  "err": [
+    "Laisser le bassin s'affaisser en planche.",
+    "Plier franchement les genoux pour aller plus vite."
+  ]
+}

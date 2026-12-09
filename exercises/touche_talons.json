@@ -1,0 +1,26 @@
+{
+  "id": "touche_talons",
+  "name": "Touche-talons",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Obliques",
+  "type": "reps",
+  "val": [16, 26, 40],
+  "tip": "Épaules décollées en permanence : le buste glisse d'un côté à l'autre.",
+  "img": [
+    "img/Alternate_Heel_Touchers/0.jpg",
+    "img/Alternate_Heel_Touchers/1.jpg"
+  ],
+  "src": "Alternate_Heel_Touchers",
+  "steps": [
+    "Allongé sur le dos, genoux fléchis, pieds à plat écartés de la largeur du bassin.",
+    "Décolle légèrement les épaules, bras le long du corps.",
+    "Incline le buste sur le côté pour toucher le talon avec la main.",
+    "Reviens au centre sans reposer les épaules, puis touche l'autre talon."
+  ],
+  "err": [
+    "Reposer la tête entre deux répétitions.",
+    "Rapprocher les pieds des fesses pour raccourcir le mouvement."
+  ],
+  "dur": "crunch_obliques"
+}

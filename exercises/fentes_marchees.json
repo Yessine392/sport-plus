@@ -19,5 +19,11 @@
     "Garde le torse droit et le genou avant aligné avec la cheville.",
     "Pousse sur ton pied droit et amène ton pied gauche vers l'avant, en te plaçant en position de fente avec ta jambe gauche.",
     "Continue à alterner les jambes et à avancer en maintenant un rythme contrôlé et régulier."
-  ]
+  ],
+  "err": [
+    "Laisser le genou arrière cogner le sol.",
+    "Poser les pieds sur une même ligne, comme sur une corde."
+  ],
+  "facile": "squats",
+  "dur": "squat_bulgare"
 }

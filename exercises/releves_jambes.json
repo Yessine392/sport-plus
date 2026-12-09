@@ -18,5 +18,11 @@
     "Place tes mains sous tes fessiers pour te soutenir.",
     "Garde les jambes tendues et serrées, et lève-les vers le plafond.",
     "Marque une pause en haut, puis abaisse lentement tes jambes pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Creuser le bas du dos.",
+    "Laisser retomber les jambes."
+  ],
+  "facile": "crunch_inverse",
+  "dur": "releves_genoux_barres"
 }

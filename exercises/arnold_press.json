@@ -1,0 +1,26 @@
+{
+  "id": "arnold_press",
+  "name": "Arnold press",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Épaules complètes",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "kg": 8,
+  "tip": "La rotation fait tout : paumes vers toi en bas, vers l'avant en haut.",
+  "img": [
+    "img/Arnold_Dumbbell_Press/0.jpg",
+    "img/Arnold_Dumbbell_Press/1.jpg"
+  ],
+  "src": "Arnold_Dumbbell_Press",
+  "steps": [
+    "Assis ou debout, tiens les haltères devant les épaules, paumes tournées vers toi, coudes fléchis.",
+    "Pousse les haltères vers le haut en tournant progressivement les paumes vers l'avant.",
+    "Termine bras presque tendus au-dessus de la tête, sans verrouiller les coudes.",
+    "Redescends en inversant la rotation jusqu'à la position de départ."
+  ],
+  "err": [
+    "Cambrer le bas du dos pour finir la répétition.",
+    "Bâcler la rotation : elle doit accompagner toute la montée."
+  ]
+}

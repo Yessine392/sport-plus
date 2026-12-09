@@ -18,6 +18,12 @@
     "Gaine ta sangle abdominale et abaisse ton corps vers le sol en pliant tes coudes, en gardant ton corps en ligne droite.",
     "Marque une pause lorsque ta poitrine est juste au-dessus du sol, puis repousse-toi vers le haut pour revenir à la position de départ en tendant tes bras."
   ],
+  "err": [
+    "Laisser le bassin s'affaisser.",
+    "Écarter les coudes à 90° du buste."
+  ],
+  "facile": "pompes_inclinees",
+  "dur": "pompes_declinees",
   "move3d": {
     "prim": [
       "chest",

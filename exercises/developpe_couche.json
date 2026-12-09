@@ -20,5 +20,10 @@
     "Abaisse lentement la barre vers ta poitrine, en gardant tes coudes serrés.",
     "Marque une pause lorsque la barre touche ta poitrine.",
     "Repousse la barre vers le haut jusqu'à la position de départ en étendant tes bras."
-  ]
+  ],
+  "err": [
+    "Faire rebondir la barre sur la poitrine.",
+    "Décoller les fesses ou les pieds."
+  ],
+  "facile": "dc_halteres"
 }

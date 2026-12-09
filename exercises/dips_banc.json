@@ -18,5 +18,10 @@
     "Fais glisser tes fesses hors du banc et tends tes jambes devant toi, en gardant les talons au sol.",
     "Plie tes coudes et abaisse ton corps vers le sol en gardant ton dos près du banc.",
     "Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ."
-  ]
+  ],
+  "err": [
+    "Éloigner les fesses du banc.",
+    "Descendre trop bas et forcer sur l'avant de l'épaule."
+  ],
+  "dur": "dips_barres"
 }

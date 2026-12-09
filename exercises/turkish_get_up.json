@@ -20,5 +20,9 @@
     "Fais glisser ta jambe gauche sous ton corps, en fléchissant le genou gauche et en posant le pied gauche à plat sur le sol.",
     "Fais pivoter ton torse vers la gauche, en amenant ta main gauche au sol pour te soutenir.",
     "En poussant sur ton pied droit et ta main gauche, soulève ton torse du sol, en venant dans une position agenouillée."
+  ],
+  "err": [
+    "Plier le bras qui porte la charge.",
+    "Se précipiter entre les étapes."
   ]
 }

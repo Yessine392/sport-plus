@@ -1,0 +1,25 @@
+{
+  "id": "etir_haut_dos",
+  "name": "Étirement haut du dos",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Trapèzes · Rhomboïdes",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Mains jointes loin devant, écarte les omoplates au maximum.",
+  "img": [
+    "img/Upper_Back_Stretch/0.jpg",
+    "img/Upper_Back_Stretch/1.jpg"
+  ],
+  "src": "Upper_Back_Stretch",
+  "steps": [
+    "Debout ou assis, croise les doigts et tends les bras devant toi.",
+    "Arrondis le haut du dos en poussant les mains vers l'avant.",
+    "Rentre le menton et laisse la tête suivre.",
+    "Respire lentement entre les omoplates."
+  ],
+  "err": [
+    "Hausser les épaules.",
+    "Arrondir le bas du dos au lieu du haut."
+  ]
+}

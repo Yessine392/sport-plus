@@ -19,5 +19,9 @@
     "Suspends-toi à la barre, les bras complètement étendus et les paumes tournées vers l'extérieur.",
     "Gaine ta sangle abdominale et tire ton corps vers la barre, en amenant ton menton au-dessus de la barre.",
     "Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."
+  ],
+  "err": [
+    "Se balancer.",
+    "Ne monter que les genoux sans tirer avec les bras."
   ]
 }

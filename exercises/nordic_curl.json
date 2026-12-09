@@ -20,5 +20,10 @@
     "Contracte tes ischio-jambiers et tes fessiers pour lever le haut du corps vers le plafond.",
     "Continue à soulever jusqu'à ce que ton corps forme une ligne droite de ta tête à tes talons.",
     "Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Casser le corps aux hanches.",
+    "Tomber sans freiner la descente."
+  ],
+  "facile": "leg_curl_elastique"
 }

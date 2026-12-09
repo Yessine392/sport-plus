@@ -20,6 +20,12 @@
     "Descends jusqu'à ce que tes cuisses soient parallèles au sol ou aussi bas que tu le peux confortablement.",
     "Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."
   ],
+  "err": [
+    "Laisser les genoux rentrer vers l'intérieur.",
+    "Décoller les talons."
+  ],
+  "facile": "wall_sit",
+  "dur": "fentes_marchees",
   "move3d": {
     "prim": [
       "quads",

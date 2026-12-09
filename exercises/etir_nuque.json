@@ -18,5 +18,9 @@
     "Incline la tête d'un côté, en amenant ton oreille vers ton épaule.",
     "Maintiens l'étirement pendant 15 à 30 secondes.",
     "Effectue 2 à 4 séries de chaque côté."
+  ],
+  "err": [
+    "Tirer sur la tête avec les mains.",
+    "Arrondir tout le dos."
   ]
 }

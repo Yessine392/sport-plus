@@ -1,0 +1,25 @@
+{
+  "id": "etir_epaules",
+  "name": "Étirement épaules",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Épaules",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Bras tendu devant la poitrine, épaule basse.",
+  "img": [
+    "img/Shoulder_Stretch/0.jpg",
+    "img/Shoulder_Stretch/1.jpg"
+  ],
+  "src": "Shoulder_Stretch",
+  "steps": [
+    "Passe un bras tendu devant la poitrine.",
+    "Avec l'autre avant-bras, rapproche-le du buste.",
+    "Garde l'épaule étirée loin de l'oreille.",
+    "Change de bras à mi-temps."
+  ],
+  "err": [
+    "Tourner le buste avec le bras.",
+    "Laisser l'épaule remonter."
+  ]
+}

@@ -19,5 +19,9 @@
     "Fais passer la corde au-dessus de ta tête et saute par-dessus lorsqu'elle arrive vers tes pieds.",
     "Atterris en douceur sur la pointe des pieds et répète le saut lorsque la corde revient.",
     "Continue à sauter pendant la durée ou le nombre de répétitions souhaité."
+  ],
+  "err": [
+    "Sauter trop haut.",
+    "Faire tourner la corde avec les épaules au lieu des poignets."
   ]
 }

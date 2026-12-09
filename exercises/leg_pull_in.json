@@ -1,0 +1,26 @@
+{
+  "id": "leg_pull_in",
+  "name": "Ramené de genoux",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Bas des abdos",
+  "type": "reps",
+  "val": [10, 16, 24],
+  "tip": "Ramène les genoux vers la poitrine, puis tends les jambes sans poser les talons.",
+  "img": [
+    "img/Leg_Pull-In/0.jpg",
+    "img/Leg_Pull-In/1.jpg"
+  ],
+  "src": "Leg_Pull-In",
+  "steps": [
+    "Allongé sur le dos, jambes tendues, mains à plat au sol près des hanches ou sous les fesses.",
+    "Décolle les talons de quelques centimètres.",
+    "Ramène les genoux vers la poitrine en expirant.",
+    "Tends à nouveau les jambes sans les reposer."
+  ],
+  "err": [
+    "Creuser le bas du dos en tendant les jambes.",
+    "Aller trop vite et utiliser l'élan."
+  ],
+  "dur": "bottoms_up"
+}

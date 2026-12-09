@@ -19,5 +19,9 @@
     "Saute du sol de manière explosive, en étendant tes hanches, tes genoux et tes chevilles.",
     "En plein saut, ramène rapidement tes bras vers l'avant pour l'équilibre.",
     "Atterris en douceur sur la pointe des pieds et enchaîne immédiatement avec la répétition suivante."
+  ],
+  "err": [
+    "Atterrir jambes raides.",
+    "Ne pas descendre en squat entre les sauts."
   ]
 }

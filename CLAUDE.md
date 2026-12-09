@@ -24,13 +24,18 @@ src/body3d.js         moteur 3D générique (three.js r147) : ne connaît aucun 
 src/shell_head.html   CSS      src/shell_body.html   HTML
 src/shell_js.html     moteur de l'app (programmes, séance, suivi, stats)
 assets/               photos (img/), animations 2D (gv/), mannequin (body.wasm = glTF), three/
+src/sw.js             service worker (page réseau d'abord, images en cache) ; assets/pwa/ : icônes
 build.js              assemble tout dans dist/ et lance tools/verify.js
+vercel.json           déploiement Vercel : `node build.js`, dossier `dist/`, page d'accueil `index.html`
 ```
+`FORGE_NO_GV=1 node build.js` : build sans les animations Gym visual (licence : usage personnel).
 
 ## Un exercice (JSON)
 `id` (= nom du fichier), `name`, `cat` (push·pull·legs·core·cardio·mob), `modes` (`hsg` partout,
 `sg` street+salle, `g` salle), `muscles`, `type` (reps|time), `val` [débutant, inter, confirmé],
-`tip`, `img`, `gv`, `steps`, `src`.
+`tip`, `img`, `gv`, `steps`, `src`. Facultatifs : `err` (2 erreurs à éviter), `facile` / `dur` (id de la
+variante plus simple / plus difficile), `kg` (charge de départ : active le suivi du poids).
+Les échauffements ont un id en `mob_`, les étirements en `etir_`.
 
 ## Bloc `move3d` (mouvement 3D)
 Modèles : `pompes.json`, `squats.json`, `tractions.json`. Une valeur est fixe (`[x,y,z]`) ou
@@ -53,7 +58,8 @@ Un mouvement d'une nouvelle famille peut demander un nouveau `root.mode` dans le
 ## Licences
 Animations `gv/` : © Gym visual, usage personnel seulement. Mannequin 3D : CC BY-SA 4.0. Tête : MakeHuman, CC0 (`src/head3d.js`, généré par `tools/build_head.js`).
 
-## Où on en est (17/11/2026)
-- 9 exercices en 3D sur 129 : pompes (classiques, larges, serrées, diamant, prise inversée, inclinées, déclinées), squats, tractions.
+## Où on en est (09/12/2026)
+- 181 exercices, 19 programmes. Aperçu avant séance, favoris, export/import, calendrier, PWA hors ligne.
+- 9 exercices en 3D sur 181 : pompes (classiques, larges, serrées, diamant, prise inversée, inclinées, déclinées), squats, tractions.
 - Rendu illustration fait (contour, ombre, short). Tête et cheveux codés à la main : jugés pas beaux, à refaire.
 - Piste retenue, pas commencée : personnage généré par IA 3D (connecteur Magnific, ou Meshy/Rodin + Blender MCP) ; annoncer le coût avant.

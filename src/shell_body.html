@@ -4,7 +4,7 @@
   <section class="view on" id="v-home">
     <span class="eyebrow" id="greet">Prêt à t'entraîner</span>
     <h1 class="page">FORGE</h1>
-    <p class="sub">129 exercices, dont 105 animés avec les muscles sollicités. Trois terrains : chez toi, au parc, en salle.</p>
+    <p class="sub" id="home-sub">Trois terrains : chez toi, au parc, en salle.</p>
 
     <div class="modes" id="modes">
       <button class="mode on" data-m="h"><span class="mi">🏠</span><span class="mn">Maison</span></button>
@@ -22,7 +22,7 @@
                     stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3"
                     style="transition:stroke-dashoffset .8s cubic-bezier(.3,.8,.3,1)"/>
           </svg>
-          <div class="rv"><b id="wkdone">0</b><i>/ 4 sem.</i></div>
+          <div class="rv"><b id="wkdone">0</b><i id="wkgoal">/ 4 sem.</i></div>
         </div>
         <div style="flex:1">
           <div class="eyebrow mut">Cette semaine</div>
@@ -34,6 +34,8 @@
         </div>
       </div>
     </div>
+
+    <div id="redo"></div>
 
     <div id="tplan"></div>
 
@@ -52,6 +54,14 @@
       </span>
       <span style="color:var(--txt3);font-size:18px">›</span>
     </button>
+    <button class="gencard" style="margin-top:11px" onclick="startMobility()">
+      <span class="gi">🧘</span>
+      <span style="flex:1">
+        <h4>Mobilité &amp; récupération</h4>
+        <p>Dix minutes pour délier les articulations et s'étirer, les jours sans séance.</p>
+      </span>
+      <span style="color:var(--txt3);font-size:18px">›</span>
+    </button>
 
     <p class="note">Visuels et données issus de <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> — domaine public (Unlicense). Animations © Gym visual — gymvisual.com, pour un usage personnel. Mannequin 3D : Écorché (Charleeh), BodyParts3D, Z-Anatomy — CC BY-SA 4.0. Cette app ne remplace pas un coach : en cas de douleur, arrête-toi.</p>
   </section>
@@ -62,8 +72,8 @@
     <h1 class="page">EXPLORER</h1>
     <div class="search">
       <span style="color:var(--txt3)">🔍</span>
-      <input id="q" type="search" placeholder="Pompes, traction, fessiers…" autocomplete="off">
-      <button id="qclear" style="color:var(--txt3);display:none;font-size:15px">✕</button>
+      <input id="q" type="search" placeholder="Pompes, traction, fessiers…" autocomplete="off" aria-label="Rechercher un exercice">
+      <button id="qclear" style="color:var(--txt3);display:none;font-size:15px" aria-label="Effacer la recherche">✕</button>
     </div>
     <div class="chips" id="libmodes"></div>
     <div class="chips" id="libcats" style="margin-top:7px"></div>
@@ -83,6 +93,8 @@
     </div>
     <div class="sec-head"><h2 class="sec">7 derniers jours</h2><span class="eyebrow mut">Minutes</span></div>
     <div class="bars" id="bars"></div>
+    <div class="sec-head"><h2 class="sec">Régularité</h2><span class="eyebrow mut">5 semaines</span></div>
+    <div class="cal" id="cal"></div>
     <div class="sec-head"><h2 class="sec">Groupes travaillés</h2><span class="eyebrow mut">7 jours</span></div>
     <div id="musc"></div>
     <div class="sec-head"><h2 class="sec">Records</h2></div>
@@ -99,6 +111,9 @@
     <div class="sec-head"><h2 class="sec">Niveau</h2></div>
     <div class="optrow" id="setlevel"></div>
 
+    <div class="sec-head"><h2 class="sec">Objectif par semaine</h2></div>
+    <div class="optrow" id="setgoal"></div>
+
     <div class="sec-head"><h2 class="sec">Séance</h2></div>
     <div class="tog"><div><div class="tl">Échauffement</div><div class="td">Ajoute 4 mouvements de mobilité au début</div></div><div class="sw on" data-k="warmup"></div></div>
     <div class="tog"><div><div class="tl">Étirements</div><div class="td">Ajoute 4 étirements à la fin</div></div><div class="sw on" data-k="cooldown"></div></div>
@@ -111,7 +126,13 @@
     <div class="sec-head"><h2 class="sec">Repos entre exercices</h2></div>
     <div class="optrow" id="setrest"></div>
 
-    <p class="note">Tes données restent sur cet appareil (stockage local du navigateur). Aucun compte, aucun envoi.</p>
+    <div class="sec-head"><h2 class="sec">Sauvegarde</h2></div>
+    <div class="row2">
+      <button class="btn btn-gh btn-sm" id="exportbtn">Exporter mes données</button>
+      <button class="btn btn-gh btn-sm" id="importbtn">Importer un fichier</button>
+    </div>
+    <input type="file" id="importfile" accept="application/json,.json" hidden>
+    <p class="note">Tes données restent sur cet appareil (stockage local du navigateur). Aucun compte, aucun envoi. L'export crée un fichier à conserver ; l'import remplace les données de cet appareil.</p>
     <button class="btn btn-gh btn-sm" style="margin-top:14px" id="resetall">Réinitialiser l'application</button>
   </section>
 
@@ -136,8 +157,8 @@
     </div>
     <div class="run-ctl">
       <span class="clock" id="run-clock">00:00</span>
-      <button class="icbtn" onclick="togglePause()" id="pbtn">❚❚</button>
-      <button class="icbtn" onclick="askQuit()">✕</button>
+      <button class="icbtn" onclick="togglePause()" id="pbtn" aria-label="Pause">❚❚</button>
+      <button class="icbtn" onclick="askQuit()" aria-label="Quitter la séance">✕</button>
     </div>
   </div>
   <div class="segs" id="segs"></div>
@@ -176,6 +197,7 @@
   <div class="run-bot">
     <button class="btn btn-acc" id="nextbtn" onclick="nextEx()">TERMINÉ</button>
     <div class="row">
+      <button class="btn btn-gh btn-sm" onclick="prevEx()" aria-label="Exercice précédent" style="flex:0 0 46px">‹</button>
       <button class="btn btn-gh btn-sm" onclick="nextEx(true)">Passer</button>
       <button class="btn btn-gh btn-sm" onclick="swapEx()">Remplacer</button>
       <button class="btn btn-gh btn-sm" onclick="openGuide()">Guide</button>

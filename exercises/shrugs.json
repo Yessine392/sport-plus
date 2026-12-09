@@ -18,5 +18,9 @@
     "Garde tes bras tendus et laisse les haltères pendre le long de tes flancs.",
     "Lève tes épaules aussi haut que possible, comme si tu essayais de toucher tes oreilles avec tes épaules.",
     "Maintiens la contraction une seconde, puis abaisse lentement tes épaules jusqu'à la position de départ."
+  ],
+  "err": [
+    "Faire rouler les épaules.",
+    "Plier les coudes."
   ]
 }

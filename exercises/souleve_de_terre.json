@@ -19,5 +19,10 @@
     "Garde le dos droit et la poitrine relevée pendant que tu pousses sur tes talons pour soulever la barre du sol, en étendant tes hanches et tes genoux.",
     "En te redressant, contracte tes fessiers et garde ta sangle abdominale gainée.",
     "Abaisse la barre jusqu'au sol en fléchissant les hanches et les genoux, en gardant ton dos droit."
-  ]
+  ],
+  "err": [
+    "Arrondir le bas du dos.",
+    "Laisser la barre s'éloigner des jambes."
+  ],
+  "facile": "souleve_terre_roumain"
 }

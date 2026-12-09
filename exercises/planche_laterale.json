@@ -19,5 +19,9 @@
     "Gaine ta sangle abdominale et lève tes hanches du sol, en créant une ligne droite de ta tête à tes pieds.",
     "Maintiens cette position pendant la durée souhaitée.",
     "Redescends tes hanches jusqu'à la position de départ."
+  ],
+  "err": [
+    "Laisser la hanche descendre.",
+    "Basculer le buste vers l'avant."
   ]
 }

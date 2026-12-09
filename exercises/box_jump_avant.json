@@ -11,5 +11,15 @@
     "img/Front_Box_Jump/0.jpg",
     "img/Front_Box_Jump/1.jpg"
   ],
-  "src": "Front_Box_Jump"
+  "src": "Front_Box_Jump",
+  "steps": [
+    "Debout face à un banc ou une caisse stable, pieds à largeur d'épaules.",
+    "Descends en quart de squat en envoyant les bras vers l'arrière.",
+    "Saute en projetant les bras vers l'avant et atterris les deux pieds à plat sur le support.",
+    "Amortis en squat, redresse-toi complètement, puis redescends en marchant."
+  ],
+  "err": [
+    "Choisir un support trop haut et atterrir très groupé.",
+    "Redescendre en sautant vers l'arrière."
+  ]
 }

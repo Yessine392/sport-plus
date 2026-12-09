@@ -19,5 +19,10 @@
     "Pousse à travers ton talon droit et soulève ton corps sur le banc ou la marche en tendant ta jambe droite.",
     "Amène ton pied gauche sur le banc ou la marche en te redressant complètement.",
     "Redescends avec le pied gauche, puis avec le pied droit, pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Pousser avec la jambe du bas.",
+    "Laisser le genou rentrer vers l'intérieur."
+  ],
+  "dur": "box_jumps"
 }

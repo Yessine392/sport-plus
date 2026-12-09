@@ -19,6 +19,11 @@
     "Abaisse ta poitrine vers le sol en fléchissant les coudes, en les gardant près de tes flancs.",
     "Pousse à travers tes paumes pour étendre tes bras et revenir à la position de départ."
   ],
+  "err": [
+    "Laisser les coudes partir vers les oreilles.",
+    "Ne faire que des demi-répétitions."
+  ],
+  "dur": "pompes_serrees",
   "move3d": {
     "prim": [
       "chest"

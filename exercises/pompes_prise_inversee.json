@@ -19,6 +19,10 @@
     "Abaisse ta poitrine vers le banc en fléchissant les coudes, en les gardant près de tes flancs.",
     "Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."
   ],
+  "err": [
+    "Forcer sur des poignets pas échauffés.",
+    "Écarter les coudes."
+  ],
   "move3d": {
     "prim": [
       "chest",

@@ -11,5 +11,15 @@
     "img/Cat_Stretch/0.jpg",
     "img/Cat_Stretch/1.jpg"
   ],
-  "src": "Cat_Stretch"
+  "src": "Cat_Stretch",
+  "steps": [
+    "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+    "Inspire en creusant le dos : poitrine vers l'avant, regard devant toi.",
+    "Expire en arrondissant le dos vers le plafond, menton vers la poitrine.",
+    "Alterne lentement les deux positions au rythme de ta respiration."
+  ],
+  "err": [
+    "Aller trop vite.",
+    "Ne bouger que le bas du dos."
+  ]
 }

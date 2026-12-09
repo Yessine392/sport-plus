@@ -11,5 +11,15 @@
     "img/Face_Pull/0.jpg",
     "img/Face_Pull/1.jpg"
   ],
-  "src": "Face_Pull"
+  "src": "Face_Pull",
+  "steps": [
+    "Fixe l'élastique à hauteur du visage et attrape-le à deux mains, bras tendus.",
+    "Recule jusqu'à le mettre en tension, pieds à largeur de hanches.",
+    "Tire vers le front en écartant les mains et en levant les coudes.",
+    "Serre les omoplates une seconde, puis reviens lentement bras tendus."
+  ],
+  "err": [
+    "Tirer vers la poitrine plutôt que vers le front.",
+    "Se pencher en arrière."
+  ]
 }

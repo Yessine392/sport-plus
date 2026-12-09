@@ -1,0 +1,26 @@
+{
+  "id": "jackknife_lateral",
+  "name": "Jackknife latéral",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Obliques",
+  "type": "reps",
+  "val": [8, 12, 18],
+  "tip": "Sur le côté : le coude et la jambe du dessus se rejoignent.",
+  "img": [
+    "img/Side_Jackknife/0.jpg",
+    "img/Side_Jackknife/1.jpg"
+  ],
+  "src": "Side_Jackknife",
+  "steps": [
+    "Allonge-toi sur le côté, jambes tendues l'une sur l'autre, main du dessus derrière la tête.",
+    "Pose l'autre main au sol devant toi pour te stabiliser.",
+    "Monte la jambe du dessus en amenant le buste vers elle.",
+    "Redescends en contrôle, termine la série puis change de côté."
+  ],
+  "err": [
+    "Rouler sur le dos.",
+    "Lancer la jambe sans contracter la taille."
+  ],
+  "facile": "crunch_obliques"
+}

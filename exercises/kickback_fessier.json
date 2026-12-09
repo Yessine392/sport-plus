@@ -11,5 +11,15 @@
     "img/Glute_Kickback/0.jpg",
     "img/Glute_Kickback/1.jpg"
   ],
-  "src": "Glute_Kickback"
+  "src": "Glute_Kickback",
+  "steps": [
+    "À quatre pattes, mains sous les épaules, genoux sous les hanches, dos plat.",
+    "Garde le genou fléchi à 90° et pousse le talon vers le plafond.",
+    "Monte jusqu'à ce que la cuisse soit alignée avec le buste, en serrant le fessier.",
+    "Redescends sans reposer le genou, termine la série puis change de jambe."
+  ],
+  "err": [
+    "Cambrer le bas du dos.",
+    "Tourner le bassin vers le côté."
+  ]
 }

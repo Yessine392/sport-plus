@@ -8,5 +8,16 @@
   "val": [30, 50, 80],
   "tip": "Cuisses parallèles au sol, et surtout pas les mains dessus.",
   "img": [],
-  "src": ""
+  "src": "",
+  "steps": [
+    "Adosse-toi à un mur et avance les pieds d'un grand pas.",
+    "Glisse le long du mur jusqu'à ce que les cuisses soient parallèles au sol.",
+    "Genoux à 90° au-dessus des chevilles, dos entièrement plaqué.",
+    "Tiens la position, bras croisés ou le long du corps."
+  ],
+  "err": [
+    "Appuyer les mains sur les cuisses.",
+    "Rester trop haut, genoux à peine fléchis."
+  ],
+  "dur": "squats"
 }

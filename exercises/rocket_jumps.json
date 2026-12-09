@@ -1,0 +1,25 @@
+{
+  "id": "rocket_jumps",
+  "name": "Rocket jumps",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Explosivité",
+  "type": "reps",
+  "val": [8, 14, 20],
+  "tip": "Vise le plafond du bout des doigts à chaque saut.",
+  "img": [
+    "img/Rocket_Jump/0.jpg",
+    "img/Rocket_Jump/1.jpg"
+  ],
+  "src": "Rocket_Jump",
+  "steps": [
+    "Debout, pieds à largeur d'épaules, bras le long du corps.",
+    "Descends en demi-squat.",
+    "Saute à la verticale en tendant les bras vers le haut.",
+    "Atterris en amortissant et enchaîne."
+  ],
+  "err": [
+    "Atterrir sur les talons.",
+    "Laisser les genoux rentrer à la réception."
+  ]
+}

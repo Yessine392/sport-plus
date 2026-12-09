@@ -1,0 +1,27 @@
+{
+  "id": "releves_genoux_barres",
+  "name": "Relevés de genoux aux barres",
+  "cat": "core",
+  "modes": "sg",
+  "muscles": "Abdominaux · Fléchisseurs",
+  "type": "reps",
+  "val": [6, 12, 18],
+  "tip": "En appui sur les barres parallèles : enroule le bassin, ne te contente pas de lever les genoux.",
+  "img": [
+    "img/Knee_Hip_Raise_On_Parallel_Bars/0.jpg",
+    "img/Knee_Hip_Raise_On_Parallel_Bars/1.jpg"
+  ],
+  "src": "Knee_Hip_Raise_On_Parallel_Bars",
+  "steps": [
+    "En appui bras tendus sur les barres parallèles, épaules basses, jambes pendantes.",
+    "Monte les genoux vers la poitrine en enroulant le bassin.",
+    "Marque une seconde en haut.",
+    "Redescends les jambes lentement, sans te balancer."
+  ],
+  "err": [
+    "Se balancer d'avant en arrière.",
+    "Laisser les épaules remonter vers les oreilles."
+  ],
+  "facile": "releves_jambes",
+  "dur": "releves_suspendus"
+}

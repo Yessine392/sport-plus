@@ -1,0 +1,26 @@
+{
+  "id": "tirage_menton",
+  "name": "Tirage menton",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Trapèzes · Deltoïdes",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "kg": 15,
+  "tip": "Les coudes montent plus haut que les mains ; arrête-toi à hauteur de poitrine.",
+  "img": [
+    "img/Upright_Barbell_Row/0.jpg",
+    "img/Upright_Barbell_Row/1.jpg"
+  ],
+  "src": "Upright_Barbell_Row",
+  "steps": [
+    "Debout, barre tenue devant les cuisses, mains un peu moins écartées que les épaules.",
+    "Tire la barre le long du corps en levant les coudes sur les côtés.",
+    "Monte jusqu'au bas de la poitrine, coudes au-dessus des poignets.",
+    "Redescends lentement jusqu'à l'extension des bras."
+  ],
+  "err": [
+    "Monter jusqu'au menton avec une prise serrée : l'épaule n'aime pas ça.",
+    "Pencher le buste en arrière."
+  ]
+}

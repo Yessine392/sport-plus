@@ -1,0 +1,25 @@
+{
+  "id": "etir_fessiers",
+  "name": "Étirement fessiers",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Fessiers · Bandelette",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Allongé, la jambe croise le corps ; les deux épaules restent au sol.",
+  "img": [
+    "img/IT_Band_and_Glute_Stretch/0.jpg",
+    "img/IT_Band_and_Glute_Stretch/1.jpg"
+  ],
+  "src": "IT_Band_and_Glute_Stretch",
+  "steps": [
+    "Allongé sur le dos, bras en croix.",
+    "Lève une jambe et amène-la de l'autre côté du corps, à l'aide d'une sangle ou de la main opposée.",
+    "Garde les deux épaules au sol.",
+    "Respire calmement, puis change de côté à mi-temps."
+  ],
+  "err": [
+    "Décoller l'épaule pour aller plus loin.",
+    "Forcer par à-coups."
+  ]
+}

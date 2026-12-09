@@ -1,0 +1,25 @@
+{
+  "id": "etir_flechisseurs",
+  "name": "Étirement fléchisseurs de hanche",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Psoas · Quadriceps",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Serre la fesse du côté du genou posé : l'étirement double.",
+  "img": [
+    "img/Kneeling_Hip_Flexor/0.jpg",
+    "img/Kneeling_Hip_Flexor/1.jpg"
+  ],
+  "src": "Kneeling_Hip_Flexor",
+  "steps": [
+    "Pose un genou au sol, l'autre pied à plat devant toi.",
+    "Buste droit, serre le fessier de la jambe arrière.",
+    "Avance doucement le bassin jusqu'à sentir l'étirement à l'avant de la hanche.",
+    "Tiens en respirant, puis change de côté à mi-temps."
+  ],
+  "err": [
+    "Cambrer le bas du dos au lieu d'avancer le bassin.",
+    "Laisser le genou avant dépasser largement les orteils."
+  ]
+}

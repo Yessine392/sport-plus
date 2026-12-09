@@ -1,0 +1,25 @@
+{
+  "id": "mob_epaules",
+  "name": "Cercles d'épaules",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Épaules · Trapèzes",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Roule les épaules vers l'arrière, puis vers l'avant, bras relâchés.",
+  "img": [
+    "img/Shoulder_Circles/0.jpg",
+    "img/Shoulder_Circles/1.jpg"
+  ],
+  "src": "Shoulder_Circles",
+  "steps": [
+    "Debout, bras relâchés le long du corps.",
+    "Monte les épaules vers les oreilles, puis fais-les rouler vers l'arrière et vers le bas.",
+    "Fais des cercles lents et amples.",
+    "Change de sens à mi-temps."
+  ],
+  "err": [
+    "Aller vite avec une petite amplitude.",
+    "Contracter la nuque."
+  ]
+}

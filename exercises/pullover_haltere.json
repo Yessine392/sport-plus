@@ -1,0 +1,26 @@
+{
+  "id": "pullover_haltere",
+  "name": "Pull-over haltère",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Pectoraux · Dorsaux",
+  "type": "reps",
+  "val": [10, 12, 16],
+  "kg": 8,
+  "tip": "Coudes légèrement fléchis et figés : c'est l'épaule qui fait l'arc de cercle.",
+  "img": [
+    "img/Bent-Arm_Dumbbell_Pullover/0.jpg",
+    "img/Bent-Arm_Dumbbell_Pullover/1.jpg"
+  ],
+  "src": "Bent-Arm_Dumbbell_Pullover",
+  "steps": [
+    "Allonge-toi sur un banc (ou au sol), un haltère tenu à deux mains au-dessus de la poitrine.",
+    "Garde les coudes légèrement fléchis et descends l'haltère derrière la tête en inspirant.",
+    "Arrête-toi quand tu sens un bon étirement, sans cambrer.",
+    "Ramène l'haltère au-dessus de la poitrine en expirant."
+  ],
+  "err": [
+    "Cambrer le dos pour descendre plus loin.",
+    "Plier et déplier les coudes : le mouvement devient une extension triceps."
+  ]
+}

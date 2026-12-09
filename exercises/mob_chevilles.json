@@ -1,0 +1,25 @@
+{
+  "id": "mob_chevilles",
+  "name": "Cercles de chevilles",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Chevilles · Mollets",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Dessine un grand cercle avec le gros orteil, dans les deux sens.",
+  "img": [
+    "img/Ankle_Circles/0.jpg",
+    "img/Ankle_Circles/1.jpg"
+  ],
+  "src": "Ankle_Circles",
+  "steps": [
+    "Debout, en appui sur un support si besoin, décolle un pied du sol.",
+    "Dessine de grands cercles avec la pointe du pied.",
+    "Change de sens après quelques tours.",
+    "Passe à l'autre cheville à mi-temps."
+  ],
+  "err": [
+    "Bouger toute la jambe au lieu de la cheville.",
+    "Oublier un des deux sens."
+  ]
+}

@@ -19,5 +19,9 @@
     "Garde tes bras tendus et lève-les sur les côtés jusqu'à ce qu'ils soient parallèles au sol.",
     "Contracte tes omoplates l'une vers l'autre en haut du mouvement.",
     "Abaisse lentement tes bras vers la position de départ."
+  ],
+  "err": [
+    "Hausser les épaules.",
+    "Plier les coudes pour tirer plus loin."
   ]
 }

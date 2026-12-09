@@ -1,0 +1,24 @@
+{
+  "id": "pompes_pike",
+  "name": "Pompes pike",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Épaules · Triceps",
+  "type": "reps",
+  "val": [4, 8, 14],
+  "tip": "Hanches très hautes, corps en V inversé : c'est le sommet du crâne qui descend vers le sol.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Place-toi en planche, puis avance les pieds vers les mains jusqu'à former un V inversé, hanches hautes.",
+    "Garde les jambes presque tendues et le regard vers tes pieds.",
+    "Fléchis les coudes pour amener le sommet du crâne vers le sol, un peu en avant des mains.",
+    "Repousse le sol jusqu'à tendre les bras, sans laisser les hanches redescendre."
+  ],
+  "err": [
+    "Laisser les hanches s'abaisser : le mouvement redevient une pompe classique.",
+    "Écarter les coudes à l'horizontale au lieu de les garder à 45°."
+  ],
+  "facile": "pompes_declinees",
+  "dur": "atr_pompes"
+}

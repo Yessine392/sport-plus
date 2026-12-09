@@ -1,0 +1,27 @@
+{
+  "id": "floor_press_halteres",
+  "name": "Floor press haltères",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Triceps · Pectoraux",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "kg": 10,
+  "tip": "Le sol limite l'amplitude : idéal sans banc et doux pour les épaules.",
+  "img": [
+    "img/Dumbbell_Floor_Press/0.jpg",
+    "img/Dumbbell_Floor_Press/1.jpg"
+  ],
+  "src": "Dumbbell_Floor_Press",
+  "steps": [
+    "Allonge-toi au sol, genoux fléchis, un haltère dans chaque main, bras tendus au-dessus de la poitrine.",
+    "Descends les haltères jusqu'à ce que l'arrière des bras touche le sol.",
+    "Marque un temps d'arrêt, sans rebondir.",
+    "Repousse jusqu'à tendre les bras au-dessus de la poitrine."
+  ],
+  "err": [
+    "Laisser les coudes claquer au sol.",
+    "Écarter les coudes à 90° du buste : garde-les à 45°."
+  ],
+  "dur": "dc_halteres"
+}

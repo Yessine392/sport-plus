@@ -1,0 +1,26 @@
+{
+  "id": "elevations_frontales",
+  "name": "Élévations frontales",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Deltoïdes antérieurs",
+  "type": "reps",
+  "val": [10, 14, 18],
+  "kg": 5,
+  "tip": "Charge légère : si le buste part en arrière, c'est trop lourd.",
+  "img": [
+    "img/Front_Dumbbell_Raise/0.jpg",
+    "img/Front_Dumbbell_Raise/1.jpg"
+  ],
+  "src": "Front_Dumbbell_Raise",
+  "steps": [
+    "Debout, haltères devant les cuisses, paumes vers toi, buste droit et ventre serré.",
+    "Lève un haltère devant toi, coude à peine fléchi, jusqu'à la hauteur des épaules.",
+    "Marque une courte pause en haut.",
+    "Redescends lentement, puis fais la même chose de l'autre côté."
+  ],
+  "err": [
+    "Se balancer pour donner de l'élan.",
+    "Monter au-dessus des épaules : la tension quitte le deltoïde."
+  ]
+}

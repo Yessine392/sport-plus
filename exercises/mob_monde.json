@@ -1,0 +1,25 @@
+{
+  "id": "mob_monde",
+  "name": "Grande fente avec rotation",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Hanches · Colonne · Ischios",
+  "type": "time",
+  "val": [30, 40, 50],
+  "tip": "Surnommé « le meilleur étirement du monde » : fente, coude vers le sol, puis bras au ciel.",
+  "img": [
+    "img/Worlds_Greatest_Stretch/0.jpg",
+    "img/Worlds_Greatest_Stretch/1.jpg"
+  ],
+  "src": "Worlds_Greatest_Stretch",
+  "steps": [
+    "Fais une grande fente avant, la main opposée au pied avant posée au sol.",
+    "Descends le coude du côté de la jambe avant vers l'intérieur du pied.",
+    "Ouvre ensuite ce bras vers le plafond en suivant la main du regard.",
+    "Reviens, tends la jambe avant pour étirer l'arrière de la cuisse, puis change de côté."
+  ],
+  "err": [
+    "Laisser le genou arrière s'écraser au sol sans contrôle.",
+    "Tourner seulement le bras et pas le buste."
+  ]
+}

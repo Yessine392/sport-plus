@@ -20,5 +20,11 @@
     "Fléchis les genoux et les hanches en poussant tes hanches vers l'arrière et vers le bas comme si tu t'asseyais sur une chaise.",
     "Descends jusqu'à ce que tes cuisses soient parallèles au sol ou légèrement en dessous.",
     "Garde les genoux alignés avec les orteils et le poids dans les talons."
-  ]
+  ],
+  "err": [
+    "Laisser les genoux rentrer.",
+    "Décoller les talons."
+  ],
+  "facile": "squat_halteres",
+  "dur": "front_squat"
 }

@@ -17,5 +17,10 @@
     "Commence suspendu aux anneaux, les bras complètement tendus et le corps droit.",
     "Abaisse ton corps en fléchissant tes coudes jusqu'à ce que tes épaules soient sous tes coudes.",
     "Repousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."
-  ]
+  ],
+  "err": [
+    "Laisser les anneaux s'écarter du corps.",
+    "Descendre sans contrôle."
+  ],
+  "facile": "dips_pectoraux"
 }

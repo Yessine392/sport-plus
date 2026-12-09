@@ -15,5 +15,10 @@
     "Fléchis les genoux et abaisse ton corps comme si tu t'asseyais sur une chaise.",
     "Garde la poitrine relevée et le poids sur tes talons.",
     "Marque une pause en bas, puis pousse sur tes talons pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Se pencher en arrière.",
+    "Courir sur les talons."
+  ],
+  "dur": "tuck_jumps"
 }

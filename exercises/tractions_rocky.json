@@ -19,5 +19,9 @@
     "Suspends-toi à la barre, les bras complètement étendus et le corps droit.",
     "Sollicite les muscles de ton dos et tire ton corps vers la barre, en menant avec ta poitrine.",
     "Marque une pause en haut, puis abaisse lentement ton corps pour revenir à la position de départ."
+  ],
+  "err": [
+    "Forcer derrière la nuque avec des épaules raides.",
+    "Donner des à-coups."
   ]
 }

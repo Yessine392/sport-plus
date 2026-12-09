@@ -17,5 +17,9 @@
     "Saute immédiatement vers la gauche, en atterrissant sur ton pied gauche.",
     "À l'atterrissage, balance ta jambe droite derrière ta jambe gauche et touche le sol avec les orteils de ton pied droit.",
     "Continue à alterner les côtés, en sautant et en touchant le sol avec chaque jambe."
+  ],
+  "err": [
+    "Atterrir genou vers l'intérieur.",
+    "Rester droit : penche légèrement le buste."
   ]
 }

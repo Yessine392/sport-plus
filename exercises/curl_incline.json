@@ -20,5 +20,9 @@
     "Continue à lever les haltères jusqu'à ce que tes biceps soient complètement contractés et que les haltères soient à hauteur d'épaule.",
     "Maintiens la position contractée pendant une brève pause en contractant tes biceps.",
     "Inspire et commence lentement à abaisser les haltères jusqu'à la position de départ."
+  ],
+  "err": [
+    "Avancer les coudes : les bras doivent rester à la verticale.",
+    "Décoller les épaules du dossier."
   ]
 }

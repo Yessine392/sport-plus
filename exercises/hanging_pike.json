@@ -18,5 +18,10 @@
     "Gaine ta sangle abdominale et lève tes jambes vers la barre, en les gardant droites.",
     "Continue à soulever jusqu'à ce que ton corps forme un « V », les jambes parallèles au sol.",
     "Maintiens la position un moment, puis abaisse lentement tes jambes jusqu'à la position de départ."
-  ]
+  ],
+  "err": [
+    "Prendre de l'élan en balançant.",
+    "Laisser retomber les jambes."
+  ],
+  "facile": "releves_suspendus"
 }

@@ -18,5 +18,10 @@
     "Rétracte tes omoplates en les tirant vers le bas et vers l'arrière.",
     "Sollicite les muscles de ton dos et tire ton corps vers la barre, en te concentrant sur le rapprochement de tes omoplates.",
     "Marque une pause en haut du mouvement, puis abaisse lentement ton corps pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Plier les coudes.",
+    "Hausser les épaules en bas du mouvement."
+  ],
+  "dur": "tractions_elastique"
 }

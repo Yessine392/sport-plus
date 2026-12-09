@@ -19,5 +19,9 @@
     "Continue à lever la barre jusqu'à ce que tes biceps soient complètement contractés et que la barre soit à hauteur d'épaule.",
     "Maintiens la position contractée pendant une brève pause en contractant tes biceps.",
     "Inspire pendant que tu commences lentement à abaisser la barre jusqu'à la position de départ."
+  ],
+  "err": [
+    "Balancer le buste pour lancer la barre.",
+    "Avancer les coudes en fin de montée."
   ]
 }

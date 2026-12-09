@@ -8,5 +8,15 @@
   "val": [20, 30, 45],
   "tip": "Reste en position basse, comme un défenseur de basket.",
   "img": [],
-  "src": ""
+  "src": "",
+  "steps": [
+    "Debout, genoux fléchis, buste légèrement penché, mains devant toi.",
+    "Déplace-toi sur le côté à petits pas rapides, sans croiser les pieds.",
+    "Fais trois ou quatre pas, touche le sol si tu peux, puis repars dans l'autre sens.",
+    "Reste bas pendant toute la durée de l'exercice."
+  ],
+  "err": [
+    "Se redresser.",
+    "Croiser les pieds."
+  ]
 }

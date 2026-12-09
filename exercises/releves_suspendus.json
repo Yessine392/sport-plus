@@ -18,5 +18,11 @@
     "Gaine ta sangle abdominale et lève tes jambes devant toi, en les gardant droites.",
     "Continue à soulever jusqu'à ce que tes jambes soient parallèles au sol ou aussi haut que tu peux confortablement aller.",
     "Marque une pause en haut, puis abaisse lentement tes jambes pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Se balancer.",
+    "Ne lever que les genoux sans enrouler le bassin."
+  ],
+  "facile": "releves_genoux_barres",
+  "dur": "hanging_pike"
 }

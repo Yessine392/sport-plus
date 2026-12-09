@@ -1,0 +1,27 @@
+{
+  "id": "tractions_laterales",
+  "name": "Tractions latérales",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dorsaux · Biceps",
+  "type": "reps",
+  "val": [2, 5, 10],
+  "tip": "Monte vers une main, puis vers l'autre : un pas vers la traction à un bras.",
+  "img": [
+    "img/Side_To_Side_Chins/0.jpg",
+    "img/Side_To_Side_Chins/1.jpg"
+  ],
+  "src": "Side_To_Side_Chins",
+  "steps": [
+    "Suspends-toi à la barre en prise large, paumes vers l'avant.",
+    "Tire-toi vers le haut en amenant le menton vers une main.",
+    "Redescends en contrôle jusqu'à tendre les bras.",
+    "Remonte vers l'autre main à la répétition suivante."
+  ],
+  "err": [
+    "Se balancer pour changer de côté.",
+    "Ne pas redescendre jusqu'en bas entre deux répétitions."
+  ],
+  "facile": "tractions_larges",
+  "dur": "traction_un_bras"
+}

@@ -20,5 +20,9 @@
     "Balance le kettlebell vers l'arrière entre tes jambes, en gardant les bras tendus et le dos plat.",
     "Pousse tes hanches vers l'avant et balance le kettlebell jusqu'à hauteur d'épaule, en utilisant l'élan généré par tes hanches.",
     "Laisse le kettlebell revenir en balancier entre tes jambes et répète le mouvement pour le nombre de répétitions souhaité."
+  ],
+  "err": [
+    "Faire un squat au lieu d'une charnière de hanche.",
+    "Lever la kettlebell avec les bras."
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "id": "curl_marteau",
+  "name": "Curl marteau",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Biceps · Avant-bras",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "kg": 6,
+  "tip": "Prise neutre, comme si tu tenais un marteau : les avant-bras travaillent aussi.",
+  "img": [
+    "img/Hammer_Curls/0.jpg",
+    "img/Hammer_Curls/1.jpg"
+  ],
+  "src": "Hammer_Curls",
+  "steps": [
+    "Debout, haltères le long du corps, paumes face à face.",
+    "Monte les haltères vers les épaules en gardant les pouces vers le haut.",
+    "Les coudes restent collés au buste pendant toute la montée.",
+    "Redescends en contrôlant jusqu'à l'extension des bras."
+  ],
+  "err": [
+    "Tourner les poignets en cours de route.",
+    "Balancer le buste d'avant en arrière."
+  ]
+}

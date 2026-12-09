@@ -1,0 +1,26 @@
+{
+  "id": "souleve_sumo",
+  "name": "Soulevé de terre sumo",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Fessiers · Adducteurs · Ischios",
+  "type": "reps",
+  "val": [5, 8, 12],
+  "kg": 30,
+  "tip": "Pieds très écartés, genoux poussés vers l'extérieur, buste plus droit qu'en classique.",
+  "img": [
+    "img/Sumo_Deadlift/0.jpg",
+    "img/Sumo_Deadlift/1.jpg"
+  ],
+  "src": "Sumo_Deadlift",
+  "steps": [
+    "Place les pieds très écartés, pointes ouvertes, la barre au-dessus du milieu des pieds.",
+    "Descends les hanches et attrape la barre entre les jambes, bras à la verticale.",
+    "Dos plat, poitrine sortie, pousse le sol avec les jambes en écartant les genoux.",
+    "Termine debout, hanches verrouillées, puis repose la barre en contrôle."
+  ],
+  "err": [
+    "Laisser les genoux rentrer vers l'intérieur.",
+    "Arrondir le dos au décollage."
+  ]
+}

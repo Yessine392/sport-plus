@@ -19,5 +19,9 @@
     "Tire un kettlebell vers ta poitrine, en gardant ton coude près de ton corps.",
     "Abaisse le kettlebell jusqu'à la position de départ et répète avec l'autre bras.",
     "Continue à alterner les bras pour le nombre de répétitions souhaité."
+  ],
+  "err": [
+    "Laisser le bassin tourner.",
+    "Monter les fesses."
   ]
 }

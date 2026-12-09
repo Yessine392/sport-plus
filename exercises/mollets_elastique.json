@@ -18,5 +18,9 @@
     "Tiens les extrémités de l'élastique avec tes mains pour la stabilité.",
     "Lève tes talons du sol aussi haut que possible en utilisant tes mollets.",
     "Marque une pause en haut, puis abaisse lentement tes talons pour revenir à la position de départ."
+  ],
+  "err": [
+    "Plier les genoux.",
+    "Aller trop vite."
   ]
 }

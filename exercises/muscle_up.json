@@ -19,5 +19,9 @@
     "Une fois en haut du mouvement, change ta prise pour que tes paumes soient tournées vers toi.",
     "Continue à te hisser jusqu'à ce que ta poitrine soit au-dessus de la barre et que tes bras soient complètement fléchis.",
     "Inverse le mouvement en t'abaissant lentement à la position de départ."
+  ],
+  "err": [
+    "Passer un coude après l'autre.",
+    "Tirer trop bas pour réussir la bascule."
   ]
 }

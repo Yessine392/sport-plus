@@ -20,5 +20,10 @@
     "Garde la poitrine relevée et le dos droit pendant que tu descends.",
     "Descends jusqu'à ce que ta cuisse gauche soit parallèle au sol, ou aussi bas que tu peux confortablement aller.",
     "Marque une pause en bas, puis pousse sur ton talon gauche pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Laisser le genou rentrer vers l'intérieur.",
+    "Tirer avec les bras plus que pousser avec la jambe."
+  ],
+  "facile": "squat_bulgare"
 }

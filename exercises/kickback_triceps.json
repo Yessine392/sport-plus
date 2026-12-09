@@ -1,0 +1,26 @@
+{
+  "id": "kickback_triceps",
+  "name": "Kickback triceps",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Triceps",
+  "type": "reps",
+  "val": [10, 14, 18],
+  "kg": 5,
+  "tip": "Le haut du bras reste collé au buste : seul l'avant-bras bouge.",
+  "img": [
+    "img/Tricep_Dumbbell_Kickback/0.jpg",
+    "img/Tricep_Dumbbell_Kickback/1.jpg"
+  ],
+  "src": "Tricep_Dumbbell_Kickback",
+  "steps": [
+    "Penche le buste presque à l'horizontale, dos plat, genoux légèrement fléchis.",
+    "Colle le haut des bras le long du buste, coudes fléchis à 90°.",
+    "Tends les avant-bras vers l'arrière jusqu'à l'extension complète.",
+    "Contracte une seconde, puis reviens lentement à 90°."
+  ],
+  "err": [
+    "Laisser tomber le coude pendant le mouvement.",
+    "Prendre trop lourd et lancer l'haltère avec l'épaule."
+  ]
+}

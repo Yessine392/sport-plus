@@ -1,0 +1,26 @@
+{
+  "id": "rowing_un_bras",
+  "name": "Rowing un bras",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Dorsaux · Biceps",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "kg": 10,
+  "tip": "Tire le coude vers la hanche, pas la main vers l'épaule.",
+  "img": [
+    "img/One-Arm_Dumbbell_Row/0.jpg",
+    "img/One-Arm_Dumbbell_Row/1.jpg"
+  ],
+  "src": "One-Arm_Dumbbell_Row",
+  "steps": [
+    "Pose un genou et la main du même côté sur un banc ou une chaise, dos plat et parallèle au sol.",
+    "Saisis l'haltère de l'autre main, bras tendu sous l'épaule.",
+    "Tire l'haltère vers la hanche en gardant le coude près du corps.",
+    "Serre l'omoplate en haut, redescends lentement, puis change de côté."
+  ],
+  "err": [
+    "Tourner le buste pour monter l'haltère plus haut.",
+    "Arrondir le dos."
+  ]
+}

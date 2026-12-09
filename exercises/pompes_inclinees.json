@@ -19,6 +19,11 @@
     "Abaisse ta poitrine vers la surface surélevée en fléchissant les coudes, en gardant ton corps aligné.",
     "Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ en tendant tes bras."
   ],
+  "err": [
+    "Casser le corps aux hanches.",
+    "Poser les mains trop haut par rapport à la poitrine."
+  ],
+  "dur": "pompes",
   "move3d": {
     "prim": [
       "chest"

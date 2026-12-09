@@ -11,5 +11,15 @@
     "img/Lateral_Raise_-_With_Bands/0.jpg",
     "img/Lateral_Raise_-_With_Bands/1.jpg"
   ],
-  "src": "Lateral_Raise_-_With_Bands"
+  "src": "Lateral_Raise_-_With_Bands",
+  "steps": [
+    "Debout, les pieds sur le milieu de l'élastique, une extrémité dans chaque main.",
+    "Bras le long du corps, coudes à peine fléchis, buste droit.",
+    "Écarte les bras sur les côtés jusqu'à l'horizontale, coudes légèrement plus hauts que les mains.",
+    "Redescends en retenant l'élastique pendant deux secondes."
+  ],
+  "err": [
+    "Hausser les épaules.",
+    "Se pencher en arrière pour finir."
+  ]
 }

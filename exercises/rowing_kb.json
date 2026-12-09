@@ -1,0 +1,26 @@
+{
+  "id": "rowing_kb",
+  "name": "Rowing kettlebell",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Dos · Biceps",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "kg": 12,
+  "tip": "Fesses en arrière, dos plat : la kettlebell monte vers le ventre.",
+  "img": [
+    "img/One-Arm_Kettlebell_Row/0.jpg",
+    "img/One-Arm_Kettlebell_Row/1.jpg"
+  ],
+  "src": "One-Arm_Kettlebell_Row",
+  "steps": [
+    "Place la kettlebell devant tes pieds, fléchis légèrement les genoux et pousse les fesses vers l'arrière.",
+    "Dos plat, attrape la poignée d'une main.",
+    "Tire la kettlebell vers le ventre en reculant l'omoplate.",
+    "Redescends en contrôle, termine la série puis change de bras."
+  ],
+  "err": [
+    "Arrondir le bas du dos.",
+    "Se redresser en tirant."
+  ]
+}

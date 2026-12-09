@@ -19,5 +19,9 @@
     "Avance les pieds en penchant ton corps en avant jusqu'à ce que ton poids soit soutenu par la sangle de suspension.",
     "Garde ton corps bien aligné de la tête aux talons, gaine ta sangle abdominale et abaisse ta poitrine vers les poignées.",
     "Pousse avec ta poitrine et tes bras pour revenir à la position de départ."
+  ],
+  "err": [
+    "Laisser les sangles s'écarter.",
+    "Creuser le dos."
   ]
 }

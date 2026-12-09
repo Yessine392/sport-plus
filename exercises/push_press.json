@@ -1,0 +1,26 @@
+{
+  "id": "push_press",
+  "name": "Push press",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Épaules · Jambes",
+  "type": "reps",
+  "val": [5, 8, 12],
+  "kg": 20,
+  "tip": "Petite flexion des genoux, puis explosion : les jambes lancent la barre.",
+  "img": [
+    "img/Push_Press/0.jpg",
+    "img/Push_Press/1.jpg"
+  ],
+  "src": "Push_Press",
+  "steps": [
+    "Barre posée sur l'avant des épaules, mains un peu plus larges que les épaules, coudes légèrement devant la barre.",
+    "Fléchis les genoux de quelques centimètres en gardant le buste vertical.",
+    "Pousse fort sur les jambes et enchaîne en poussant la barre au-dessus de la tête.",
+    "Verrouille les bras, la barre au-dessus du milieu des pieds, puis redescends en amortissant."
+  ],
+  "err": [
+    "Pencher le buste vers l'avant pendant la flexion.",
+    "Pousser avec les bras avant d'avoir fini l'extension des jambes."
+  ]
+}

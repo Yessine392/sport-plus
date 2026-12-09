@@ -1,0 +1,26 @@
+{
+  "id": "fentes_barre",
+  "name": "Fentes barre",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [6, 10, 14],
+  "kg": 20,
+  "tip": "Buste vertical : descends tout droit, le genou arrière frôle le sol.",
+  "img": [
+    "img/Barbell_Lunge/0.jpg",
+    "img/Barbell_Lunge/1.jpg"
+  ],
+  "src": "Barbell_Lunge",
+  "steps": [
+    "Barre posée sur le haut du dos, pieds à largeur de hanches.",
+    "Fais un grand pas vers l'avant.",
+    "Descends jusqu'à ce que le genou arrière frôle le sol, buste droit.",
+    "Pousse sur le pied avant pour revenir, puis change de jambe."
+  ],
+  "err": [
+    "Faire un pas trop court : le genou part loin devant les orteils.",
+    "Pencher le buste vers l'avant."
+  ]
+}

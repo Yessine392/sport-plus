@@ -1,0 +1,25 @@
+{
+  "id": "mob_genoux",
+  "name": "Cercles de genoux",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Genoux",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Petits cercles doux, pieds joints, mains sur les genoux.",
+  "img": [
+    "img/Knee_Circles/0.jpg",
+    "img/Knee_Circles/1.jpg"
+  ],
+  "src": "Knee_Circles",
+  "steps": [
+    "Debout, pieds joints, genoux légèrement fléchis, mains posées dessus.",
+    "Dessine de petits cercles avec les genoux.",
+    "Reste dans une amplitude confortable.",
+    "Change de sens à mi-temps."
+  ],
+  "err": [
+    "Forcer sur l'amplitude.",
+    "Décoller les talons."
+  ]
+}

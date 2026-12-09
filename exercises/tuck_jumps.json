@@ -7,6 +7,20 @@
   "type": "reps",
   "val": [6, 12, 18],
   "tip": "Ce sont les genoux qui montent, pas les mains qui descendent.",
-  "img": [],
-  "src": ""
+  "img": [
+    "img/Knee_Tuck_Jump/0.jpg",
+    "img/Knee_Tuck_Jump/1.jpg"
+  ],
+  "src": "Knee_Tuck_Jump",
+  "steps": [
+    "Debout, pieds à largeur de hanches, genoux souples.",
+    "Descends en quart de squat et saute à la verticale.",
+    "Monte les genoux vers la poitrine au sommet du saut.",
+    "Atterris sur l'avant des pieds en amortissant, puis enchaîne."
+  ],
+  "err": [
+    "Atterrir jambes raides.",
+    "Pencher le buste vers les genoux."
+  ],
+  "facile": "high_knees"
 }

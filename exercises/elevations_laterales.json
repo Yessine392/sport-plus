@@ -18,5 +18,9 @@
     "Garde le dos droit et gaine ta sangle abdominale.",
     "Lève tes bras sur les côtés jusqu'à ce qu'ils soient parallèles au sol, en gardant une légère flexion dans tes coudes.",
     "Marque une pause en haut, puis abaisse lentement tes bras pour revenir à la position de départ."
+  ],
+  "err": [
+    "Prendre trop lourd et balancer le buste.",
+    "Monter les mains plus haut que les coudes."
   ]
 }

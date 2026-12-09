@@ -19,5 +19,10 @@
     "Suspends-toi à la barre, le bras complètement étendu, en gardant le corps droit et la sangle abdominale gainée.",
     "Hisse-toi vers le haut en direction de la barre en fléchissant ton coude et en contractant les muscles de ton dos.",
     "Continue à tirer jusqu'à ce que ton menton soit au-dessus de la barre, puis abaisse-toi lentement jusqu'à la position de départ."
-  ]
+  ],
+  "err": [
+    "Tourner le corps sans contrôle.",
+    "Brûler les étapes : les tendons progressent plus lentement que les muscles."
+  ],
+  "facile": "tractions_laterales"
 }

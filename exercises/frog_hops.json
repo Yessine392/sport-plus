@@ -1,0 +1,25 @@
+{
+  "id": "frog_hops",
+  "name": "Sauts de grenouille",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Cardio",
+  "type": "reps",
+  "val": [6, 10, 16],
+  "tip": "Saute loin plutôt que haut, et repars dès que tu touches le sol.",
+  "img": [
+    "img/Frog_Hops/0.jpg",
+    "img/Frog_Hops/1.jpg"
+  ],
+  "src": "Frog_Hops",
+  "steps": [
+    "Debout, mains derrière la tête, descends en squat buste droit.",
+    "Saute vers l'avant, sans chercher la hauteur.",
+    "Amortis la réception en repliant les jambes.",
+    "Enchaîne aussitôt le saut suivant ; fais demi-tour si tu manques de place."
+  ],
+  "err": [
+    "Atterrir sur des jambes tendues.",
+    "Arrondir le dos en descendant."
+  ]
+}

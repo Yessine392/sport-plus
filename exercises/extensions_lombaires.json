@@ -18,5 +18,9 @@
     "Croise tes bras sur ta poitrine ou place tes mains derrière ta tête.",
     "Abaisse le haut de ton corps vers le sol tout en gardant le dos droit.",
     "Marque une pause en bas, puis relève le haut de ton corps jusqu'à ce qu'il soit aligné avec tes jambes."
+  ],
+  "err": [
+    "Monter par à-coups.",
+    "Casser la nuque en regardant devant soi."
   ]
 }

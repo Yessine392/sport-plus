@@ -1,0 +1,26 @@
+{
+  "id": "oiseau_halteres",
+  "name": "Oiseau haltères",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Arrière d'épaules",
+  "type": "reps",
+  "val": [10, 14, 18],
+  "kg": 4,
+  "tip": "Très léger : ce sont de petits muscles, ils se fatiguent vite.",
+  "img": [
+    "img/Reverse_Flyes/0.jpg",
+    "img/Reverse_Flyes/1.jpg"
+  ],
+  "src": "Reverse_Flyes",
+  "steps": [
+    "Penche le buste vers l'avant (ou allonge-toi à plat ventre sur un banc incliné), haltères sous les épaules.",
+    "Coudes légèrement fléchis, écarte les bras sur les côtés jusqu'à l'horizontale.",
+    "Serre les omoplates une seconde en haut.",
+    "Redescends lentement sans laisser tomber les bras."
+  ],
+  "err": [
+    "Hausser les épaules vers les oreilles.",
+    "Se redresser à chaque répétition pour aider."
+  ]
+}

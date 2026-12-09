@@ -8,5 +8,15 @@
   "val": [20, 30, 45],
   "tip": "Le buste reste parfaitement immobile.",
   "img": [],
-  "src": ""
+  "src": "",
+  "steps": [
+    "Place-toi en planche sur les mains, pieds joints, corps aligné.",
+    "Écarte les pieds d'un petit saut.",
+    "Resserre-les d'un nouveau saut.",
+    "Enchaîne sans laisser le bassin monter ni descendre."
+  ],
+  "err": [
+    "Faire rebondir le bassin.",
+    "Reculer les épaules derrière les mains."
+  ]
 }

@@ -19,5 +19,9 @@
     "Tiens un haltère dans chaque main, les paumes tournées vers l'avant, et lève-les à hauteur des épaules.",
     "Abaisse lentement les haltères vers les côtés de ta poitrine, en gardant tes coudes à un angle de 90 degrés.",
     "Repousse les haltères vers le haut jusqu'à la position de départ en tendant complètement tes bras."
+  ],
+  "err": [
+    "Incliner trop le banc.",
+    "Entrechoquer les haltères en haut et perdre la tension."
   ]
 }

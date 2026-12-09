@@ -1,0 +1,25 @@
+{
+  "id": "mob_hanches_cercles",
+  "name": "Cercles de hanche",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Hanches",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Tiens-toi à un support et dessine le plus grand cercle possible avec le genou.",
+  "img": [
+    "img/Standing_Hip_Circles/0.jpg",
+    "img/Standing_Hip_Circles/1.jpg"
+  ],
+  "src": "Standing_Hip_Circles",
+  "steps": [
+    "Debout sur une jambe, une main sur un support.",
+    "Monte le genou libre à hauteur de hanche.",
+    "Ouvre-le sur le côté, puis vers l'arrière, en un grand cercle lent.",
+    "Change de sens, puis de jambe à mi-temps."
+  ],
+  "err": [
+    "Faire tourner tout le bassin avec la jambe.",
+    "Aller trop vite."
+  ]
+}

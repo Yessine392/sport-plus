@@ -19,5 +19,9 @@
     "Garde le haut du bras près de la tête et perpendiculaire au sol.",
     "Abaisse lentement l'haltère derrière ta tête, en fléchissant le coude.",
     "Marque une pause, puis ramène l'haltère à la position de départ."
+  ],
+  "err": [
+    "Écarter le coude sur le côté.",
+    "Cambrer le dos."
   ]
 }

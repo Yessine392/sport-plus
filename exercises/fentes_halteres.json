@@ -19,5 +19,9 @@
     "Garde le dos droit et la poitrine relevée pendant que tu abaisses ton corps.",
     "Pousse à travers ton talon droit pour revenir à la position de départ.",
     "Alterne les jambes pour le nombre de répétitions souhaité."
+  ],
+  "err": [
+    "Faire un pas trop court.",
+    "Pencher le buste vers l'avant."
   ]
 }

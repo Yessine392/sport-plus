@@ -1,0 +1,25 @@
+{
+  "id": "mob_poignets",
+  "name": "Cercles de poignets",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Poignets · Avant-bras",
+  "type": "time",
+  "val": [15, 20, 25],
+  "tip": "Indispensable avant les pompes et les appuis sur les mains.",
+  "img": [
+    "img/Wrist_Circles/0.jpg",
+    "img/Wrist_Circles/1.jpg"
+  ],
+  "src": "Wrist_Circles",
+  "steps": [
+    "Debout, bras tendus devant toi ou sur les côtés.",
+    "Fais tourner les poignets en cercles amples.",
+    "Change de sens après quelques tours.",
+    "Termine en ouvrant et fermant les mains."
+  ],
+  "err": [
+    "Bâcler : dix secondes ne suffisent pas avant un travail en appui.",
+    "Bouger les coudes à la place des poignets."
+  ]
+}

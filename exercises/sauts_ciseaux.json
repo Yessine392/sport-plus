@@ -1,0 +1,25 @@
+{
+  "id": "sauts_ciseaux",
+  "name": "Sauts ciseaux",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio · Jambes",
+  "type": "reps",
+  "val": [8, 14, 22],
+  "tip": "Version rapide des fentes sautées : moins bas, plus de rythme.",
+  "img": [
+    "img/Scissors_Jump/0.jpg",
+    "img/Scissors_Jump/1.jpg"
+  ],
+  "src": "Scissors_Jump",
+  "steps": [
+    "Place-toi en fente peu profonde, un pied devant.",
+    "Saute en t'aidant des bras.",
+    "Inverse les jambes en l'air.",
+    "Atterris sur l'avant des pieds et repars aussitôt."
+  ],
+  "err": [
+    "Atterrir sur les talons.",
+    "Laisser le buste se pencher vers l'avant."
+  ]
+}

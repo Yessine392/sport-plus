@@ -20,5 +20,10 @@
     "Abaisse la barre vers le sol, en la gardant près de ton corps.",
     "Sens l'étirement dans tes ischio-jambiers en abaissant la barre.",
     "Une fois que tu ressens un étirement dans tes ischio-jambiers, pousse tes hanches vers l'avant et redresse-toi."
-  ]
+  ],
+  "err": [
+    "Arrondir le dos.",
+    "Plier les genoux comme pour un squat."
+  ],
+  "dur": "souleve_de_terre"
 }

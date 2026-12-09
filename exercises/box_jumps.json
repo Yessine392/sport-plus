@@ -11,5 +11,16 @@
     "img/Box_Jump_Multiple_Response/0.jpg",
     "img/Box_Jump_Multiple_Response/1.jpg"
   ],
-  "src": "Box_Jump_Multiple_Response"
+  "src": "Box_Jump_Multiple_Response",
+  "steps": [
+    "Debout face à un support stable, à un pas de distance.",
+    "Fléchis les genoux et lance les bras vers l'arrière.",
+    "Saute et atterris en douceur, pieds entiers sur le support, genoux fléchis.",
+    "Tends les hanches en haut, redescends un pied après l'autre et recommence."
+  ],
+  "err": [
+    "Atterrir sur le bord du support, talons dans le vide.",
+    "Laisser les genoux rentrer à la réception."
+  ],
+  "facile": "step_up"
 }

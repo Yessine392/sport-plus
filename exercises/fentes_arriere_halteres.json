@@ -1,0 +1,26 @@
+{
+  "id": "fentes_arriere_halteres",
+  "name": "Fentes arrière haltères",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "kg": 8,
+  "tip": "Le pas en arrière ménage les genoux : commence par celle-ci si les fentes te gênent.",
+  "img": [
+    "img/Dumbbell_Rear_Lunge/0.jpg",
+    "img/Dumbbell_Rear_Lunge/1.jpg"
+  ],
+  "src": "Dumbbell_Rear_Lunge",
+  "steps": [
+    "Debout, un haltère dans chaque main le long du corps.",
+    "Recule un pied d'un grand pas et descends à la verticale.",
+    "Le genou arrière s'approche du sol, le genou avant reste au-dessus de la cheville.",
+    "Pousse sur la jambe avant pour revenir debout, puis alterne."
+  ],
+  "err": [
+    "Tomber sur le genou arrière.",
+    "Laisser le genou avant partir vers l'intérieur."
+  ]
+}

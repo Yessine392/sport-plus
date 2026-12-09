@@ -19,5 +19,9 @@
     "En descendant, fais pivoter ton corps vers la gauche en tendant ton bras gauche bien droit sur le côté.",
     "Repousse-toi vers la position de départ en faisant pivoter ton corps vers le centre.",
     "Continue à alterner les côtés à chaque répétition."
+  ],
+  "err": [
+    "Laisser le bassin tourner.",
+    "Raccourcir l'amplitude des pompes."
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "id": "etir_lateral",
+  "name": "Étirement latéral",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Obliques · Dorsaux",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Grandis-toi d'abord, incline-toi ensuite.",
+  "img": [
+    "img/Standing_Lateral_Stretch/0.jpg",
+    "img/Standing_Lateral_Stretch/1.jpg"
+  ],
+  "src": "Standing_Lateral_Stretch",
+  "steps": [
+    "Debout, pieds un peu plus larges que le bassin, une main sur la hanche.",
+    "Tends l'autre bras vers le plafond.",
+    "Incline le buste du côté de la main posée, sans te pencher en avant.",
+    "Respire dans le flanc étiré, puis change de côté à mi-temps."
+  ],
+  "err": [
+    "Se pencher vers l'avant.",
+    "Décoller le pied opposé."
+  ]
+}

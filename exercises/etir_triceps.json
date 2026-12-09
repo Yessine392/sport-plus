@@ -1,0 +1,25 @@
+{
+  "id": "etir_triceps",
+  "name": "Étirement triceps",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Triceps · Dorsaux",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Coude pointé vers le plafond, l'autre main l'accompagne sans forcer.",
+  "img": [
+    "img/Triceps_Stretch/0.jpg",
+    "img/Triceps_Stretch/1.jpg"
+  ],
+  "src": "Triceps_Stretch",
+  "steps": [
+    "Lève un bras et plie le coude pour placer la main entre les omoplates.",
+    "Attrape ce coude avec l'autre main.",
+    "Tire doucement le coude vers l'arrière de la tête.",
+    "Respire calmement, puis change de bras à mi-temps."
+  ],
+  "err": [
+    "Pencher la tête vers l'avant.",
+    "Cambrer le dos."
+  ]
+}

@@ -18,5 +18,10 @@
     "Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.",
     "Gaine tes abdominaux et décolle tes épaules du sol, en t'enroulant vers l'avant en direction de tes genoux.",
     "Marque une pause en haut, puis abaisse lentement tes épaules pour revenir à la position de départ."
-  ]
+  ],
+  "err": [
+    "Tirer sur la nuque avec les mains.",
+    "Décoller le bas du dos : seules les omoplates quittent le sol."
+  ],
+  "dur": "sit_ups"
 }

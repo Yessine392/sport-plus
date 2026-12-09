@@ -18,5 +18,9 @@
     "Place tes mains derrière ta tête avec tes coudes pointés vers l'extérieur.",
     "En gainant tes abdominaux, soulève le haut de ton corps du sol, en t'enroulant vers l'avant jusqu'à ce que ton torse forme un angle de 45 degrés.",
     "Marque une pause en haut, puis abaisse lentement le haut de ton corps pour revenir à la position de départ."
+  ],
+  "err": [
+    "Tirer avec les bras pour remonter.",
+    "Se laisser retomber sans contrôle."
   ]
 }

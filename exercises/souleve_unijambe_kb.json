@@ -1,0 +1,26 @@
+{
+  "id": "souleve_unijambe_kb",
+  "name": "Soulevé une jambe kettlebell",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Ischios · Fessiers · Équilibre",
+  "type": "reps",
+  "val": [6, 10, 14],
+  "kg": 8,
+  "tip": "Le bassin reste face au sol : la hanche de la jambe libre ne s'ouvre pas.",
+  "img": [
+    "img/Kettlebell_One-Legged_Deadlift/0.jpg",
+    "img/Kettlebell_One-Legged_Deadlift/1.jpg"
+  ],
+  "src": "Kettlebell_One-Legged_Deadlift",
+  "steps": [
+    "Debout sur une jambe, genou légèrement fléchi, kettlebell dans une main.",
+    "Bascule le buste vers l'avant en envoyant la jambe libre vers l'arrière.",
+    "Descends la kettlebell le long de la jambe d'appui, dos plat.",
+    "Reviens debout en contractant le fessier, puis change de côté à la fin de la série."
+  ],
+  "err": [
+    "Arrondir le dos pour toucher le sol.",
+    "Ouvrir la hanche sur le côté."
+  ]
+}

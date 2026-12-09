@@ -18,5 +18,11 @@
     "Abaisse ton corps vers le sol en fléchissant les coudes, en gardant ta sangle abdominale gainée.",
     "Pousse à travers tes paumes de manière explosive pour propulser ton corps hors du sol.",
     "En plein saut, tape des mains avant de retomber dans la position de départ."
-  ]
+  ],
+  "err": [
+    "Atterrir bras tendus.",
+    "Laisser le bassin s'affaisser au décollage."
+  ],
+  "facile": "pompes_diamant",
+  "dur": "pompes_un_bras"
 }

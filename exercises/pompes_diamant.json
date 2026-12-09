@@ -19,6 +19,12 @@
     "Abaisse ta poitrine vers le losange formé par tes mains, en gardant les coudes près de ton corps.",
     "Marque une pause en bas, puis pousse-toi vers le haut jusqu'à la position de départ."
   ],
+  "err": [
+    "Écarter les coudes.",
+    "Avancer les mains sous le visage."
+  ],
+  "facile": "pompes_serrees",
+  "dur": "pompes_claquees",
   "move3d": {
     "prim": [
       "triceps",

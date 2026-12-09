@@ -11,5 +11,15 @@
     "img/Bench_Sprint/0.jpg",
     "img/Bench_Sprint/1.jpg"
   ],
-  "src": "Bench_Sprint"
+  "src": "Bench_Sprint",
+  "steps": [
+    "Place-toi face à un banc ou une marche, un pied posé dessus.",
+    "Inverse les pieds en sautant légèrement : l'autre pied vient se poser sur le banc.",
+    "Enchaîne les changements d'appui le plus vite possible, bras actifs.",
+    "Reste sur l'avant des pieds, buste droit, jusqu'à la fin du temps."
+  ],
+  "err": [
+    "Poser tout le pied et s'écraser sur le banc.",
+    "Se pencher en arrière."
+  ]
 }

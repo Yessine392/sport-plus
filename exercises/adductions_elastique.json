@@ -3,6 +3,7 @@
   "name": "Adductions élastique",
   "cat": "legs",
   "modes": "g",
+  "niv": 1,
   "muscles": "Adducteurs",
   "type": "reps",
   "val": [12, 18, 26],

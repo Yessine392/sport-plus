@@ -3,6 +3,8 @@
   "name": "Plank jacks",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut", "poignets"],
   "muscles": "Cardio · Gainage",
   "type": "time",
   "val": [20, 30, 45],
@@ -18,5 +20,6 @@
   "err": [
     "Faire rebondir le bassin.",
     "Reculer les épaules derrière les mains."
-  ]
+  ],
+  "facile": "grimpeur_lent"
 }

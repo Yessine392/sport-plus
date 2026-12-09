@@ -3,6 +3,7 @@
   "name": "Tractions prise mixte",
   "cat": "pull",
   "modes": "sg",
+  "niv": 3,
   "muscles": "Dorsaux · Biceps",
   "type": "reps",
   "val": [3, 7, 12],
@@ -21,5 +22,6 @@
   "err": [
     "Laisser le corps pivoter.",
     "Garder toujours la même main en supination."
-  ]
+  ],
+  "facile": "tractions_elastique"
 }

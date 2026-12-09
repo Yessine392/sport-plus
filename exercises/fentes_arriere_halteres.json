@@ -3,6 +3,7 @@
   "name": "Fentes arrière haltères",
   "cat": "legs",
   "modes": "g",
+  "niv": 2,
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [8, 12, 16],

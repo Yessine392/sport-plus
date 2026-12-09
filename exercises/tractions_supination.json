@@ -3,6 +3,7 @@
   "name": "Tractions supination",
   "cat": "pull",
   "modes": "sg",
+  "niv": 3,
   "muscles": "Biceps · Dorsaux",
   "type": "reps",
   "val": [3, 9, 16],

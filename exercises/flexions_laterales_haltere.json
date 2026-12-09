@@ -3,6 +3,7 @@
   "name": "Flexions latérales haltère",
   "cat": "core",
   "modes": "g",
+  "niv": 1,
   "muscles": "Obliques",
   "type": "reps",
   "val": [10, 15, 20],

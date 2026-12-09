@@ -3,6 +3,7 @@
   "name": "Cercles de poignets",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Poignets · Avant-bras",
   "type": "time",
   "val": [15, 20, 25],

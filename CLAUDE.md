@@ -34,7 +34,8 @@ vercel.json           déploiement Vercel : `node build.js`, dossier `dist/`, pa
 `id` (= nom du fichier), `name`, `cat` (push·pull·legs·core·cardio·mob), `modes` (`hsg` partout,
 `sg` street+salle, `g` salle), `muscles`, `type` (reps|time), `val` [débutant, inter, confirmé],
 `tip`, `img`, `gv`, `steps`, `src`. Facultatifs : `err` (2 erreurs à éviter), `facile` / `dur` (id de la
-variante plus simple / plus difficile), `kg` (charge de départ : active le suivi du poids),
+variante plus simple / plus difficile : `facile` ne doit jamais avoir un `niv` plus élevé), `kg` (charge de départ : active le suivi du poids),
+`niv` (difficulté 1 à 5, obligatoire), `tags` (`saut`, `poignets`, `genoux` : servent aux réglages « Sans sauts », « Ménager… »),
 `tempo` (consigne de rythme), `sci` (ce que dit la recherche) + `ref` (clés de `REFS` dans `src/shell_js.html`).
 Les échauffements ont un id en `mob_`, les étirements en `etir_`.
 
@@ -51,7 +52,7 @@ animée (`[[début],[fin]]`). Les x sont donnés pour le côté gauche, le droit
 Un mouvement d'une nouvelle famille peut demander un nouveau `root.mode` dans le moteur.
 
 ## Pièges
-- `localStorage['forge.v1']` garde l'historique : ne pas renommer les `id` d'exercices.
+- `localStorage['forge.v1']` garde l'historique : ne pas renommer les `id` d'exercices. `S.v5` marque le passage à 5 niveaux (`clean`).
 - `alert`/`confirm` ne marchent pas en artifact : confirmations par second clic (`armConfirm`).
 - Artifact claude.ai : pas de fichier externe, pas d'extension `.glb` (d'où `body.wasm`).
 - `tools/build_db.py` et `enrich.py` produisaient l'ancien `exercises_fr.js` : ne plus les utiliser.
@@ -60,8 +61,9 @@ Un mouvement d'une nouvelle famille peut demander un nouveau `root.mode` dans le
 Animations `gv/` : © Gym visual, usage personnel seulement. Mannequin 3D : CC BY-SA 4.0. Tête : MakeHuman, CC0 (`src/head3d.js`, généré par `tools/build_head.js`).
 
 ## Où on en est (09/12/2026)
-- 239 exercices, 19 programmes. Aperçu avant séance, favoris, export/import, calendrier, PWA hors ligne.
+- 268 exercices, 27 programmes, 12 plans. Aperçu avant séance, favoris, export/import, calendrier, PWA hors ligne.
 - Format « Séries », échauffement et étirements au choix à chaque séance, ressenti d'effort, fiche « La méthode » (`SCIENCE`, sources vérifiées : ne pas en inventer).
-- 9 exercices en 3D sur 239 : pompes (classiques, larges, serrées, diamant, prise inversée, inclinées, déclinées), squats, tractions.
+- 5 niveaux (`LEVELS` : Reprise → Expert). `adaptList` remplace les exercices trop durs, trop faciles ou à éviter en suivant `facile` / `dur`. Programme avec `keep:true` : jamais adapté au niveau. Test de niveau (`LVQ`) : simple repère, pas une mesure.
+- 9 exercices en 3D sur 268 : pompes (classiques, larges, serrées, diamant, prise inversée, inclinées, déclinées), squats, tractions.
 - Rendu illustration fait (contour, ombre, short). Tête et cheveux codés à la main : jugés pas beaux, à refaire.
 - Piste retenue, pas commencée : personnage généré par IA 3D (connecteur Magnific, ou Meshy/Rodin + Blender MCP) ; annoncer le coût avant.

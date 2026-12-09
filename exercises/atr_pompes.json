@@ -3,6 +3,8 @@
   "name": "Pompes ATR",
   "cat": "push",
   "modes": "hsg",
+  "niv": 5,
+  "tags": ["poignets"],
   "muscles": "Épaules",
   "type": "reps",
   "val": [2, 5, 10],
@@ -23,5 +25,5 @@
     "Cambrer fortement le dos contre le mur.",
     "Écarter les coudes à l'horizontale."
   ],
-  "facile": "pompes_pike"
+  "facile": "pompes_pike_surelevees"
 }

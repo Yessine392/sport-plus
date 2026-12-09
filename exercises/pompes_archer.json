@@ -3,6 +3,8 @@
   "name": "Pompes archer",
   "cat": "push",
   "modes": "hsg",
+  "niv": 4,
+  "tags": ["poignets"],
   "muscles": "Pectoraux · Triceps · Gainage",
   "type": "reps",
   "val": [3, 6, 10],

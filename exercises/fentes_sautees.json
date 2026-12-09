@@ -3,6 +3,8 @@
   "name": "Fentes sautées",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Quadriceps · Explosivité",
   "type": "reps",
   "val": [6, 12, 18],
@@ -22,5 +24,6 @@
   "err": [
     "Atterrir jambes raides.",
     "Raccourcir la fente au fil des répétitions."
-  ]
+  ],
+  "facile": "fentes_marchees"
 }

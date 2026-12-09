@@ -39,6 +39,19 @@ const MODE_NOTE = {
 /* ─────────── PROGRAMMES ─────────── */
 const PROGRAMS = {
 h:[
+ {id:'h-doux', keep:true, lv:[0,1], pour:'Reprise et débutant', cv:'pont_fessier', ic:'🌱', col:'var(--grn)', tag:'Tout doux', name:'REMISE EN ROUTE', desc:"Sans saut et sans se presser : pour débuter ou reprendre après une longue pause.", variants:[
+   {n:'Premiers gestes', d:"Un mouvement simple par groupe musculaire, pour retrouver ses repères.", e:['squat_chaise','pompes_mur','pont_fessier','bird_dog','marche_active','w_au_sol','planche_genoux','mollets_sol']},
+   {n:'Sans impact', d:"Un peu plus de rythme, toujours un pied au sol.", e:['jacks_sans_saut','fentes_statiques','pompes_inclinees','dead_bug','patineur_sans_saut','superman','touche_talons','squat_boxe']},
+   {n:'Tout debout', d:"Aucun passage au sol : faisable partout, même en tenue de ville.", e:['squat_chaise','marche_active','pompes_mur','mollets_sol','squat_boxe','elevations_laterales_jambe','shadow_boxing','step_up']},
+ ]},
+ {id:'h-zen', lv:[0,3], cv:'mountain_climbers', ic:'🤫', col:'var(--cool)', tag:'Sans saut', name:'CARDIO SILENCIEUX', desc:"Le souffle monte, les voisins du dessous ne s'en doutent pas. Zéro saut.", variants:[
+   {n:'En douceur', d:"Du cardio continu sans jamais décoller du sol.", e:['jacks_sans_saut','squat_boxe','grimpeur_lent','patineur_sans_saut','marche_active','burpees_marches','shadow_boxing','inchworm']},
+   {n:'Plus soutenu', d:"Déplacements au sol et enchaînements : ça chauffe, sans bruit.", e:['burpees_marches','pas_chasses','mountain_climbers','squat_boxe','bear_crawl','patineur_sans_saut','shadow_boxing','spider_crawl']},
+ ]},
+ {id:'h-dos', lv:[0,4], cv:'superman', ic:'🧍', col:'var(--cool)', tag:'Dos & posture', name:'DOS SOLIDE', desc:"Pour celles et ceux qui passent la journée assis : dos, fessiers et gainage.", variants:[
+   {n:'Réveil du dos', d:"Tout au sol, en douceur : omoplates, lombaires, fessiers.", e:['w_au_sol','bird_dog','pont_fessier','superman','dead_bug','nageur','planche_laterale','extensions_lombaires']},
+   {n:'Renfort', d:"Tirage sous la table, gainage et chaîne arrière.", e:['rowing_inverse','gainage_dos','pont_fessier_uni','nageur','planche','superman','w_au_sol','hollow_hold']},
+ ]},
  {id:'h-full', cv:'pompes', ic:'🔥', col:'var(--hot)', tag:'Full body', name:'FULL BURN', desc:"Tout le corps en une séance. La référence pour mesurer tes progrès.", variants:[
    {n:'Les classiques', d:"Les fondamentaux du poids du corps, rien de superflu.", e:['pompes','squats','mountain_climbers','fentes_marchees','burpees','dips_banc','planche','russian_twists']},
    {n:'Tension lente', d:"Tempo et isométrie plutôt que vitesse : le muscle sous tension.", e:['pompes_diamant','wall_sit','plank_jacks','pont_fessier','sprawls','pompes_inclinees','hollow_hold','dead_bug']},
@@ -76,8 +89,17 @@ h:[
    {n:'Puissance brute', d:"Sauts verticaux et pompes explosives, peu de reps mais à fond.", e:['jump_squats','pompes_claquees','tuck_jumps','skater_jumps','burpees','high_knees','bear_crawl','v_ups']},
    {n:'Multi-directionnel', d:"Puissance latérale et horizontale, pas seulement vers le haut.", e:['skater_jumps','pompes_claquees','pas_chasses','squat_thrusts','step_up','fentes_croisees','hollow_hold','sprawls']},
  ]},
+ {id:'h-elite', keep:true, lv:[3,4], pour:'Confirmé et expert', cv:'pompes_un_bras', ic:'🏆', col:'var(--hot)', tag:'Expert', name:'ÉLITE', desc:"Les mouvements les plus durs du poids du corps. Peu de répétitions, exécution parfaite.", variants:[
+   {n:'Force pure', d:"Une jambe, un bras, leviers longs : la force sans matériel.", e:['pistol_squat','pompes_un_bras','nordic_curl','pompes_pseudo_planche','squat_crevette','atr_pompes','dragon_flag','l_sit']},
+   {n:'Explosif', d:"Sauts, pompes claquées et gainage sous fatigue.", e:['pompes_claquees','burpees_saut_groupe','fentes_sautees','tuck_jumps','pompes_archer','jump_squats','v_ups','planche_levier_long']},
+   {n:'Équilibre & contrôle', d:"Poirier, pistols et descentes lentes : la maîtrise avant tout.", e:['atr_mur','pistol_squat','pompes_pike_surelevees','sissy_squat','pompes_archer','copenhague','l_sit','hollow_hold']},
+ ]},
 ],
 s:[
+ {id:'s-debut', keep:true, lv:[0,1], pour:'Reprise et débutant', cv:'suspension_barre', ic:'🌱', col:'var(--grn)', tag:'Tout doux', name:'PREMIÈRE BARRE', desc:"Pas encore de traction ni de dips ? C'est ici que ça commence.", variants:[
+   {n:'Vers la traction', d:"Se suspendre, activer les omoplates, freiner la descente.", e:['suspension_barre','tractions_scapulaires','tractions_negatives','rowing_inverse_plie','pompes_inclinees','squats','planche_genoux','releves_genoux_barres']},
+   {n:'Vers les dips', d:"Poussée progressive et tirage assisté.", e:['dips_banc','pompes_genoux','pompes_negatives','suspension_barre','rowing_inverse','step_up','dead_bug','tractions_elastique']},
+ ]},
  {id:'s-pull', cv:'tractions', ic:'🪢', col:'var(--cool)', tag:'Dos · Biceps', name:'TRACTION CITY', desc:"Tout ce qu'une barre fixe peut faire pour ton dos.", variants:[
    {n:'Volume tractions', d:"Toutes les prises, du scapulaire à la prise large.", e:['tractions_scapulaires','tractions','tractions_supination','tractions_neutres','rowing_inverse','tractions_larges','superman','releves_suspendus']},
    {n:'Progression assistée', d:"Pour construire tes premières tractions proprement.", e:['tractions_scapulaires','tractions_elastique','rowing_inverse','tractions_supination','tractions_elastique','extensions_lombaires','rowing_inverse','planche']},
@@ -109,8 +131,16 @@ s:[
    {n:'Circuit parc', d:"Banc, barre et sol s'enchaînent sans pause.", e:['burpees','tractions','box_jumps','dips_barres','bench_sprint','mountain_climbers','squat_thrusts','sprawls']},
    {n:'Corde & sauts', d:"Base corde à sauter, pics d'intensité en pliométrie.", e:['corde_a_sauter','box_jumps','corde_a_sauter','tuck_jumps','corde_a_sauter','box_jumps_lateraux','burpees','planche']},
  ]},
+ {id:'s-elite', keep:true, lv:[3,4], pour:'Confirmé et expert', cv:'muscle_up', ic:'🏆', col:'var(--hot)', tag:'Expert', name:'BARRE ÉLITE', desc:"Muscle-up, front lever, anneaux : le haut du panier du street workout.", variants:[
+   {n:'Figures', d:"Les mouvements qui demandent des mois de travail.", e:['muscle_up','front_lever_groupe','dips_anneaux','essuie_glaces','pistol_squat','atr_pompes','l_sit','tractions_sternum']},
+   {n:'Force brute', d:"Tirage et poussée dans leurs versions les plus lourdes.", e:['tractions_laterales','dips_pectoraux','hanging_pike','tractions_rocky','pompes_pseudo_planche','squat_crevette','fallout_suspendu','tractions_larges']},
+ ]},
 ],
 g:[
+ {id:'g-debut', keep:true, lv:[0,1], pour:'Reprise et débutant', cv:'goblet_squat', ic:'🌱', col:'var(--grn)', tag:'Tout doux', name:'PREMIERS POIDS', desc:"Charges légères et gestes simples pour apprendre à s'entraîner avec du matériel.", variants:[
+   {n:'Haltères légers', d:"Les grands mouvements, en version stable et guidée.", e:['goblet_squat','floor_press_halteres','rowing_un_bras','squat_banc_halteres','developpe_epaules','curl_halteres','pont_fessier','planche_genoux']},
+   {n:'Élastique & haltères', d:"Petits muscles et posture : ce que l'on oublie quand on débute.", e:['band_pull_apart','elevations_laterales','leg_curl_elastique','face_pull','kickback_triceps','mollets_debout','curl_marteau','dead_bug']},
+ ]},
  {id:'g-push', cv:'dc_halteres', ic:'🏋️', col:'var(--hot)', tag:'Poussée', name:'PUSH DAY', desc:"Pectoraux, épaules et triceps avec charges.", variants:[
    {n:'Haltères', d:"Amplitude libre, travail unilatéral naturel.", e:['dc_halteres','developpe_epaules','dc_incline_halteres','elevations_laterales','ecartes_halteres','extension_triceps','pompes','planche']},
    {n:'Barre', d:"Les mouvements lourds de la force athlétique.", e:['developpe_couche','developpe_militaire','dc_serre','elevations_laterales','extension_triceps','dips_banc','pompes','hollow_hold']},
@@ -150,13 +180,26 @@ g:[
    {n:'Full body', d:"Un élastique suffit pour toucher chaque groupe musculaire.", e:['band_pull_apart','good_morning_elastique','elevations_elastique','leg_curl_elastique','skull_crusher_elastique','adductions_elastique','mollets_elastique','planche']},
    {n:'Haut du corps', d:"Épaules saines et dos solide : la séance antidouleur du bureau.", e:['band_pull_apart','face_pull','elevations_elastique','skull_crusher_elastique','pompes','rowing_inverse','superman','etir_pecs']},
  ]},
+ {id:'g-fort', keep:true, lv:[3,4], pour:'Confirmé et expert', cv:'souleve_de_terre', ic:'🏋️', col:'var(--hot)', tag:'Expert', name:'FORCE LOURDE', desc:"Barre chargée, peu de répétitions, longs repos. À faire en format Séries.", variants:[
+   {n:'Les grands mouvements', d:"Squat, couché, soulevé de terre et leurs compléments.", e:['squat_barre','developpe_couche','souleve_de_terre','developpe_militaire','rowing_barre','tractions_lestees','dips_lestes','roue_abdos']},
+   {n:'Accessoires lourds', d:"Les variantes qui font progresser les grands mouvements.", e:['front_squat','dc_incline_barre','souleve_terre_roumain','push_press','rowing_supination','hip_thrust_barre','marche_fermier','turkish_get_up']},
+ ]},
 ],
 };
 
 /* ─────────── ÉTAT ─────────── */
-const LEVELS = [{n:'Débutant', rounds:2, prep:8},{n:'Intermédiaire', rounds:3, prep:5},{n:'Confirmé', rounds:4, prep:5}];
+/* v : colonne de `val` utilisée, k : coefficient de volume, min/max : difficulté (niv) visée dans les programmes, gmin : dans les séances générées. */
+const LEVELS = [
+  {n:'Reprise', d:"Tu débutes, ou tu reprends après une longue pause.", rounds:2, prep:8, v:0, k:.7, min:1, max:1, gmin:1},
+  {n:'Débutant', d:"Tu bouges un peu, sans entraînement régulier.", rounds:2, prep:8, v:0, k:1, min:1, max:2, gmin:1},
+  {n:'Intermédiaire', d:"Tu t'entraînes régulièrement depuis quelques mois.", rounds:3, prep:5, v:1, k:1, min:1, max:3, gmin:2},
+  {n:'Confirmé', d:"Plus d'un an de pratique régulière.", rounds:4, prep:5, v:2, k:1, min:2, max:4, gmin:2},
+  {n:'Expert', d:"Tu cherches les variantes les plus dures.", rounds:4, prep:5, v:2, k:1.25, min:3, max:5, gmin:3},
+];
+const NIV_FR = ['', 'Très accessible', 'Accessible', 'Intermédiaire', 'Difficile', 'Expert'];
+const nivDots = n => '●'.repeat(n) + '○'.repeat(5-n);
 const LS = 'forge.v1';
-const DEF = {mode:'h', level:1, rest:20, warmup:true, cooldown:true, sound:true, voice:true, haptic:true, anim:true, wake:true, hist:[], log:{}, tplan:null, fav:[], goal:4};
+const DEF = {mode:'h', level:1, rest:20, warmup:true, cooldown:true, sound:true, voice:true, haptic:true, anim:true, wake:true, adapt:true, noSaut:false, noPoignets:false, noGenoux:false, hist:[], log:{}, tplan:null, fav:[], goal:4};
 const fresh = () => JSON.parse(JSON.stringify(DEF));
 let S = load();
 function load(){ try{ return clean(Object.assign(fresh(), JSON.parse(localStorage.getItem(LS)||'{}'))); }catch(e){ return fresh(); } }
@@ -166,7 +209,9 @@ function clean(s){
   if(!Array.isArray(s.fav)) s.fav = [];
   if(!s.log || typeof s.log !== 'object') s.log = {};
   if(!PROGRAMS[s.mode]) s.mode = 'h';
-  if(!LEVELS[s.level]) s.level = 1;
+  /* Passage de 3 à 5 niveaux : les anciens niveaux 0·1·2 deviennent 1·2·3. */
+  if(s.v5 !== 1){ s.level = Math.min(3, Math.max(0, s.level|0)) + 1; s.v5 = 1; }
+  if(!LEVELS[s.level]) s.level = 2;
   s.goal = Math.min(7, Math.max(1, Math.round(+s.goal) || 4));
   s.rest = +s.rest || 20;
   return s;
@@ -252,7 +297,54 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 /* planFactor : volume de la semaine en cours dans un plan (1 hors plan). */
 let planFactor = 1, fromPlan = false;
-const val = e => e.cat==='mob' ? e.val[S.level] : Math.max(1, Math.round(e.val[S.level]*planFactor));
+const lvVal = e => { const l = LEVELS[S.level]; return e.cat==='mob' ? e.val[l.v] : Math.max(1, Math.round(e.val[l.v]*l.k)); };
+const val = e => e.cat==='mob' ? lvVal(e) : Math.max(1, Math.round(lvVal(e)*planFactor));
+
+/* ─────────── ADAPTATION AU NIVEAU ET AUX CONTRAINTES ─────────── */
+const avoided = e => !!e.tags && ((S.noSaut && e.tags.includes('saut')) || (S.noPoignets && e.tags.includes('poignets')) || (S.noGenoux && (e.tags.includes('genoux') || e.tags.includes('saut'))));
+const anyAvoid = () => S.noSaut || S.noPoignets || S.noGenoux;
+const fits = e => e.cat==='mob' || (e.niv <= LEVELS[S.level].max && !avoided(e));
+/* Tirage pour les séances générées et les remplacements : dans la bonne tranche de difficulté. */
+function levelPool(cat){
+  const all = pickPool(cat, S.mode), a = all.filter(fits), b = a.filter(e => e.niv >= LEVELS[S.level].gmin);
+  if(b.length >= 3) return b;
+  if(a.length) return a;
+  const w = pool(cat, S.mode).filter(fits);
+  return w.length ? w : all;
+}
+/* Chaque exercice trop dur (ou à éviter) descend sa chaîne « plus facile » ; à défaut, on prend le mouvement
+   le plus proche de la même catégorie. Trop facile pour le niveau : il monte sa chaîne « plus dur ».
+   anyLevel : ne tient compte que des contraintes (programmes pensés pour un niveau précis). */
+function adaptList(list, anyLevel){
+  const L = anyLevel ? {min:1, max:5} : LEVELS[S.level], used = new Set(list.map(e=>e.id));
+  const bad = e => e.niv > L.max || avoided(e);
+  const free = (o, e) => o.modes.includes(S.mode) && (o.id === e.id || !used.has(o.id));
+  let n = 0;
+  const out = list.map(e => {
+    if(e.cat === 'mob') return e;
+    let c = e; const seen = new Set([e.id]);
+    if(bad(e)){
+      let o = e;
+      while(o && (bad(o) || !free(o, e))){ o = EX[o.facile]; if(o && seen.has(o.id)) o = null; if(o) seen.add(o.id); }
+      if(!o){
+        const cand = (cat, f) => pool(cat, S.mode).filter(x => f(x) && !used.has(x.id));
+        const best = l => l.sort((a,b) => (b.niv - a.niv) || ((b.type===e.type) - (a.type===e.type)))[0];
+        o = best(cand(e.cat, x => !bad(x)));
+        /* rien d'assez facile dans la catégorie : le plus accessible qui respecte les contraintes */
+        if(!o){ const l = cand(e.cat, x => !avoided(x) && x.niv < e.niv).sort((a,b) => a.niv - b.niv)[0]; if(l) o = l; }
+        /* contrainte impossible à tenir dans la catégorie : on change de groupe musculaire */
+        if(!o && avoided(e)) for(const c of ['pull','core','legs','cardio','push']){ if(c !== e.cat && (o = best(cand(c, x => !bad(x))))) break; }
+        o = o || e;
+      }
+      c = o;
+    } else if(e.niv < L.min){
+      while(c.niv < L.min){ const o = EX[c.dur]; if(!o || seen.has(o.id) || bad(o) || !free(o, e)) break; seen.add(o.id); c = o; }
+    }
+    if(c.id !== e.id){ used.delete(e.id); used.add(c.id); n++; }
+    return c;
+  });
+  return {list:out, n};
+}
 const imgOf = (e,i=0) => e.img[i] || e.img[0] || '';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -321,7 +413,8 @@ $$('#modes .mode').forEach(b => b.onclick = () => {
 });
 
 function renderPrograms(){
-  const list = PROGRAMS[S.mode];
+  const inLv = p => !p.lv || (S.level >= p.lv[0] && S.level <= p.lv[1]);
+  const list = PROGRAMS[S.mode].filter(inLv).concat(PROGRAMS[S.mode].filter(p => !inLv(p)));
   $('#prog-count').textContent = list.length + ' programmes';
   $('#pgrid').innerHTML = list.map(p => {
     const ex = p.variants[0].e.map(id=>EX[id]).filter(Boolean);
@@ -331,7 +424,7 @@ function renderPrograms(){
       ${cover ? imgTag(cover.img[0], 'class="pcard-img"') : ''}
       <span class="pcard-sh"></span>
       <span class="pcard-body">
-        <span class="pbadge" style="background:color-mix(in srgb, ${p.col} 18%, transparent);color:${p.col}">${p.ic} ${esc(p.tag)}</span>
+        <span class="pbadge" style="background:color-mix(in srgb, ${p.col} 18%, transparent);color:${p.col}">${p.ic} ${esc(p.tag)}</span>${inLv(p) ? '' : '<span class="pbadge off">Autre niveau</span>'}
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.desc)}</p>
         <span class="pmeta">
@@ -352,20 +445,26 @@ function estimate(n, rounds){
 /* ─────────── PLANS SUR PLUSIEURS SEMAINES ─────────── */
 const TPLANS = {
  h:[
+  {id:'tp-h0', name:'REMISE EN ROUTE', weeks:4, per:2, desc:"Deux séances douces par semaine, sans saut, pour reprendre l'habitude. Niveau reprise ou débutant.", cycle:['h-doux','h-zen']},
   {id:'tp-h1', name:'FONDATIONS', weeks:4, per:3, desc:"Trois séances par semaine pour poser les bases : tout le corps, le haut, les jambes.", cycle:['h-full','h-up','h-leg']},
   {id:'tp-h2', name:'ATHLÈTE MAISON', weeks:6, per:4, desc:"Quatre séances par semaine : haut du corps, jambes, cardio et gainage.", cycle:['h-up','h-leg','h-hiit','h-core']},
+  {id:'tp-h3', name:'OBJECTIF ÉLITE', weeks:8, per:4, desc:"Huit semaines vers les mouvements les plus durs : force, jambes, haut du corps, gainage. Niveau confirmé ou expert.", cycle:['h-elite','h-leg','h-up','h-core']},
  ],
  s:[
+  {id:'tp-s0', name:'PREMIÈRE TRACTION', weeks:6, per:3, desc:"Suspensions, négatives et tirage assisté : six semaines pour décrocher ta première traction.", cycle:['s-debut','s-push','s-debut']},
   {id:'tp-s1', name:'CAP TRACTIONS', weeks:4, per:3, desc:"Construire le tirage et la poussée à la barre, séance après séance.", cycle:['s-pull','s-push','s-full']},
   {id:'tp-s2', name:'STREET COMPLET', weeks:6, per:4, desc:"Tirage, poussée, gainage suspendu et skills : le parc dans toutes ses dimensions.", cycle:['s-pull','s-push','s-core','s-skill']},
+  {id:'tp-s3', name:'OBJECTIF FIGURES', weeks:8, per:3, desc:"Muscle-up, front lever, anneaux : huit semaines de travail technique. Niveau confirmé ou expert.", cycle:['s-elite','s-pull','s-skill']},
  ],
  g:[
+  {id:'tp-g0', name:'PREMIERS POIDS', weeks:4, per:2, desc:"Deux séances par semaine avec des charges légères, pour apprendre les gestes. Niveau reprise ou débutant.", cycle:['g-debut','g-band']},
   {id:'tp-g1', name:'FORCE 3 JOURS', weeks:6, per:3, desc:"Poussée, tirage, jambes : le découpage classique, avec un volume qui monte.", cycle:['g-push','g-pull','g-leg']},
   {id:'tp-g2', name:'FULL METAL', weeks:4, per:3, desc:"Trois séances complètes par semaine, entre haltères, barre et kettlebell.", cycle:['g-full','g-kb','g-full']},
+  {id:'tp-g3', name:'CYCLE DE FORCE', weeks:8, per:3, desc:"Barre lourde, tirage et jambes sur huit semaines, avec deux semaines allégées. Niveau confirmé ou expert.", cycle:['g-fort','g-pull','g-leg']},
  ],
 };
 /* Volume par semaine : montée progressive, une semaine allégée pour récupérer. */
-const WEEK_F = {4:[1,1.1,1.2,.8], 6:[1,1.1,1.2,.85,1.25,1.35]};
+const WEEK_F = {4:[1,1.1,1.2,.8], 6:[1,1.1,1.2,.85,1.25,1.35], 8:[1,1.1,1.2,.85,1.15,1.25,1.35,.8]};
 function findPlan(id){
   for(const m of Object.keys(TPLANS)){ const p = TPLANS[m].find(x=>x.id===id); if(p) return {p, mode:m}; }
   return null;
@@ -448,6 +547,9 @@ function drawProgramSheet(){
       <div><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p></div>
       <button class="xbtn" onclick="closeSheet()">✕</button>
     </div>
+    <p class="lvnote">${p.keep ? `Pensé pour : <b>${esc(p.pour)}</b>. Les exercices ne changent pas avec ton niveau, seul le volume s'ajuste.`
+      : S.adapt ? `Niveau <b>${esc(LEVELS[S.level].n)}</b> : les exercices trop durs ou trop faciles sont remplacés par leur variante adaptée.`
+      : `Niveau <b>${esc(LEVELS[S.level].n)}</b> : exercices d'origine, volume ajusté.`}</p>
     <div class="optlab">Format de séance</div>
     <div class="optrow">${fmt}</div>
     <p class="sub" style="font-size:12px;color:var(--txt3);margin:-6px 0 16px">${esc(FORMATS[curFormat].d)}</p>
@@ -475,10 +577,10 @@ function openGenerator(){ drawGenSheet(); openSheet(); }
 function drawGenSheet(){
   const cats = ['push','pull','legs','core','cardio'];
   const chips = cats.map(c=>`<button class="opt ${genSel[c]?'on':''}" onclick="toggleGen('${c}')">${CAT_FR[c]}</button>`).join('');
-  const mins = [10,20,30,45].map(m=>`<button class="opt ${m===genMin?'on':''}" onclick="setGenMin(${m})">${m} min</button>`).join('');
+  const mins = [5,10,20,30,45,60].map(m=>`<button class="opt ${m===genMin?'on':''}" onclick="setGenMin(${m})">${m} min</button>`).join('');
   $('#sheet').innerHTML = `<div class="grabber"></div>
     <div class="sheet-head">
-      <div><h3>SUR MESURE</h3><p>Mode ${esc(MODE_FR[S.mode])} · niveau ${esc(LEVELS[S.level].n.toLowerCase())}</p></div>
+      <div><h3>SUR MESURE</h3><p>Mode ${esc(MODE_FR[S.mode])} · niveau ${esc(LEVELS[S.level].n.toLowerCase())}${anyAvoid() ? ' · ' + avoidLabel() : ''}</p></div>
       <button class="xbtn" onclick="closeSheet()">✕</button>
     </div>
     <div class="optlab">Durée visée</div><div class="optrow">${mins}</div>
@@ -493,12 +595,12 @@ function toggleGen(c){ genSel[c]=!genSel[c]; if(!Object.values(genSel).some(Bool
 function setGenMin(m){ genMin=m; drawGenSheet(); }
 function startCustom(){
   const cats = Object.keys(genSel).filter(c=>genSel[c]);
-  const perRound = Math.max(4, Math.min(10, Math.round(genMin*60/(LEVELS[S.level].rounds*(32+S.rest)))));
+  const perRound = Math.max(3, Math.min(12, Math.round(genMin*60/(LEVELS[S.level].rounds*(32+S.rest)))));
   const picks=[];
   let i=0;
   while(picks.length<perRound){
     const c = cats[i % cats.length]; i++;
-    let avail = pickPool(c, S.mode).filter(e=>!picks.some(p=>p.id===e.id));
+    let avail = levelPool(c).filter(e=>!picks.some(p=>p.id===e.id));
     if(genFav){ const f = pool(c, S.mode).filter(e=>isFav(e.id) && !picks.some(p=>p.id===e.id)); if(f.length) avail = f; }
     if(avail.length) picks.push(avail[Math.floor(Math.random()*avail.length)]);
     else if(i>cats.length*4) break;
@@ -520,7 +622,7 @@ function redo(i){
   if(ex.length < 3){ toast('Séance introuvable'); return; }
   if(PROGRAMS[h.mode] && h.mode !== S.mode){ S.mode = h.mode; save(); renderHome(); }
   curProg = {name:h.name, ic:'↻'}; curFormat = FORMATS[h.fmt] ? h.fmt : 'circuit';
-  preview(ex, h.v || 'Séance', null, h.solo ? {solo:true} : {});
+  preview(ex, h.v || 'Séance', null, h.solo ? {solo:true} : {raw:true});
 }
 
 /* ─────────── APERÇU AVANT LANCEMENT ─────────── */
@@ -528,7 +630,21 @@ let pend = null;
 function preview(exos, lbl, regen, opts){
   opts = Object.assign({}, opts);
   if(!opts.solo){ if(opts.warm === undefined) opts.warm = !!S.warmup; if(opts.cool === undefined) opts.cool = !!S.cooldown; }
-  pend = {exos:exos.slice(), lbl, regen, opts}; drawPreview(); openSheet();
+  pend = {exos:exos.slice(), lbl, regen, opts};
+  if(!opts.solo && !opts.raw){
+    const keep = !!(curProg && curProg.keep);
+    if(S.adapt || anyAvoid()){
+      const a = adaptList(exos, keep || !S.adapt);
+      if(a.n){ pend.orig = exos.slice(); pend.exos = a.list; pend.adapted = true; }
+    }
+  }
+  drawPreview(); openSheet();
+}
+const avoidLabel = () => [S.noSaut && 'sans sauts', S.noPoignets && 'poignets ménagés', S.noGenoux && 'genoux ménagés'].filter(Boolean).join(', ');
+/* Bascule entre la séance adaptée et la séance d'origine. */
+function pvAdapt(){
+  const p = pend; if(!p.orig) return;
+  [p.exos, p.orig] = [p.orig, p.exos]; p.adapted = !p.adapted; drawPreview();
 }
 function pvTog(k){ pend.opts[k] = !pend.opts[k]; drawPreview(); }
 function estFor(list, solo){
@@ -544,11 +660,11 @@ function estFor(list, solo){
 function drawPreview(){
   const {exos, lbl, regen, opts} = pend, solo = !!opts.solo;
   const tours = solo ? '1' : curFormat==='amrap' ? 'max' : curFormat==='tabata' ? '2' : String(LEVELS[S.level].rounds);
-  const f = opts.factor || 1, v = e => e.cat==='mob' ? e.val[S.level] : Math.max(1, Math.round(e.val[S.level]*f));
+  const f = opts.factor || 1, v = e => e.cat==='mob' ? lvVal(e) : Math.max(1, Math.round(lvVal(e)*f));
   const goal = e => curFormat==='tabata' && !solo ? '20 s' : e.type==='time' ? `${v(e)} s` : `× ${v(e)}`;
   const rows = exos.map((e,i)=>`<div class="pvrow">
       ${(e.img.length || e.gv) ? imgTag(e.img[0] || e.gv) : `<span class="ph">${catIcon(e.cat)}</span>`}
-      <span class="eb"><h4>${esc(e.name)}</h4><div class="mu">${esc(e.muscles)}</div></span>
+      <span class="eb"><h4>${esc(e.name)}</h4><div class="mu">${pend.adapted && pend.orig[i] && pend.orig[i].id !== e.id ? `<em class="swp">remplace ${esc(pend.orig[i].name)}</em>` : esc(e.muscles)}</div></span>
       <b class="pvv">${goal(e)}</b>
       ${exos.length > 3 ? `<button class="pvx" onclick="pvRemove(${i})" aria-label="Retirer ${esc(e.name)}">✕</button>` : ''}
     </div>`).join('');
@@ -571,6 +687,10 @@ function drawPreview(){
       <div class="kvi"><i>Exercices</i><b>${exos.length}</b></div>
     </div>
     <div class="optlab">Au programme</div>
+    ${pend.orig ? `<div class="adapt"><span>${pend.adapted
+        ? `<b>Adaptée pour toi</b> · ${[S.adapt && !(curProg && curProg.keep) && 'niveau ' + LEVELS[S.level].n.toLowerCase(), avoidLabel()].filter(Boolean).join(', ')}`
+        : `<b>Séance d'origine</b> · sans adaptation`}</span>
+      <button class="lnk" onclick="pvAdapt()">${pend.adapted ? "Voir l'origine" : 'Adapter'}</button></div>` : ''}
     <div class="exlist" style="margin-bottom:10px">${rows}</div>
     ${fmts}${extras}
     <button class="btn btn-acc" onclick="startPreview()">DÉMARRER</button>
@@ -579,7 +699,7 @@ function drawPreview(){
       ${regen ? `<button class="btn btn-gh btn-sm" onclick="pend.regen()">🎲 Autre tirage</button>` : ''}
     </div>`;
 }
-function pvRemove(i){ if(pend.exos.length > 3){ pend.exos.splice(i,1); drawPreview(); } }
+function pvRemove(i){ if(pend.exos.length > 3){ pend.exos.splice(i,1); if(pend.orig) pend.orig.splice(i,1); drawPreview(); } }
 function pvBack(){
   if(curProg && curProg.variants) drawProgramSheet();
   else if(curProg && curProg.custom) drawGenSheet();
@@ -598,7 +718,7 @@ function startGenerated(){
   curProg.variants[0].e.forEach(id => { const e=EX[id]; if(e) mix[e.cat]=(mix[e.cat]||0)+1; });
   const out=[];
   Object.entries(mix).forEach(([c,n])=>{
-    const p = pickPool(c, S.mode).slice().sort(()=>Math.random()-.5);
+    const p = levelPool(c).slice().sort(()=>Math.random()-.5);
     out.push(...p.slice(0,n));
   });
   if(out.length<3){ toast("Pas assez d'exercices"); return; }
@@ -744,6 +864,8 @@ function loadEx(){
     : e.type!=='reps' ? '' : ['push','pull','legs'].includes(e.cat) ? 'Descente 2 à 3 s · remontée dynamique'
     : e.cat==='core' ? 'Lent et contrôlé, sans élan' : '';
   $('#ex-tempo').textContent = tp ? '⏱ ' + tp : ''; $('#ex-tempo').hidden = !tp;
+  const sg = (e._phase==='work' && !timed && !fromPlan) ? suggest(e) : null, sb = $('#sugbtn');
+  sb.hidden = !sg; if(sg){ sb.textContent = sg.t; sb.onclick = () => swapTo(sg.id); }
   const sk = $('#skipphase'); sk.hidden = e._phase==='work';
   sk.textContent = e._phase==='warm' ? "Passer l'échauffement ›" : 'Passer les étirements ›';
 }
@@ -849,7 +971,7 @@ function logHint(e){
   if(!L.length) return e.type==='time' ? 'Première fois : tiens une position propre, pas plus.' : "Première fois : arrête-toi quand il te reste 1 à 3 répétitions possibles.";
   const last = L[L.length-1], best = bestOf(L);
   let t = `Dernière fois : ${fmtSet(last)} · Record : ${fmtSet(best)}`;
-  const base = e.val[S.level], two = L.slice(-2);
+  const base = lvVal(e), two = L.slice(-2);
   if(!fromPlan && e.type!=='time' && last.r){
     const up = n => last.kg != null ? `essaie ${fmtKg(last.kg + kgStep(last.kg))} kg` : `vise ${last.r + n}`;
     if(last.e === 1) t += ` · Trop facile : ${up(2)}`;
@@ -857,6 +979,16 @@ function logHint(e){
     else if(last.e === 2 || (two.length===2 && two.every(x=>x.r >= base))) t += ` · ${up(1).replace(/^./, c=>c.toUpperCase())}`;
   }
   return t;
+}
+/* Deux séries de suite jugées faciles, ou au-dessus de l'objectif du niveau le plus haut : on propose la variante plus dure.
+   Deux séries « à fond » loin de l'objectif : la variante plus facile. */
+function suggest(e){
+  const L = (S.log[e.id] || []).slice(-2); if(L.length < 2) return null;
+  const m = x => x.r || x.s || 0, ok = o => o && o.modes.includes(S.mode) && !avoided(o) && !plan.some(p => p.id === o.id);
+  const up = EX[e.dur], down = EX[e.facile];
+  if(ok(up) && (L.every(x => x.e === 1) || L.every(x => m(x) >= e.val[2] * 1.2))) return {id:up.id, t:`Prêt pour plus dur : ${up.name} ›`};
+  if(ok(down) && L.every(x => x.e === 3 && m(x) < lvVal(e) * .6)) return {id:down.id, t:`Trop dur pour l'instant ? ${down.name} ›`};
+  return null;
 }
 let lastLog = null;
 function rateEffort(v){
@@ -992,7 +1124,8 @@ function skipPhase(){
 }
 function swapEx(){
   const cur = plan[idx];
-  let p = pool(cur.cat, S.mode).filter(e=>e.id!==cur.id && !plan.some(x=>x.id===e.id));
+  let p = levelPool(cur.cat).filter(e=>e.id!==cur.id && !plan.some(x=>x.id===e.id));
+  if(!p.length) p = pool(cur.cat, S.mode).filter(e=>e.id!==cur.id && !plan.some(x=>x.id===e.id));
   if(!p.length) p = pool(cur.cat, S.mode).filter(e=>e.id!==cur.id);
   if(!p.length){ toast('Aucun remplaçant disponible'); return; }
   const n = p[Math.floor(Math.random()*p.length)];
@@ -1065,7 +1198,11 @@ function renderLibFilters(){
     .map(([k,n])=>`<button class="chip ${libMode===k?'on':''}" onclick="libMode='${k}';renderLib()">${n}</button>`).join('');
   $('#libcats').innerHTML = [['all','Tout'],...Object.entries(CAT_FR)]
     .map(([k,n])=>`<button class="chip ${libCat===k?'on':''}" onclick="libCat='${k}';renderLib()">${n}</button>`).join('');
+  $('#libnivs').innerHTML = `<button class="chip ${libNiv===0?'on':''}" onclick="libNiv=0;renderLib()">Toute difficulté</button>`
+    + `<button class="chip ${libNiv===-1?'on':''}" onclick="libNiv=-1;renderLib()">À mon niveau</button>`
+    + [1,2,3,4,5].map(n=>`<button class="chip ${libNiv===n?'on':''}" onclick="libNiv=${n};renderLib()">${nivDots(n).slice(0,n)} ${NIV_FR[n]}</button>`).join('');
 }
+let libNiv = 0;
 function renderLib(){
   renderLibFilters();
   const words = norm(libQ).split(/\s+/).filter(Boolean);
@@ -1073,6 +1210,8 @@ function renderLib(){
     if(libFav && !isFav(e.id)) return false;
     if(libMode!=='all' && !e.modes.includes(libMode)) return false;
     if(libCat!=='all' && e.cat!==libCat) return false;
+    if(libNiv > 0 && (e.cat==='mob' || e.niv !== libNiv)) return false;
+    if(libNiv === -1 && !(fits(e) && (e.cat==='mob' || e.niv >= LEVELS[S.level].gmin))) return false;
     if(!words.length) return true;
     const hay = e._hay || (e._hay = norm(e.name + ' ' + e.muscles + ' ' + CAT_FR[e.cat]));
     return words.every(w => hay.includes(w));
@@ -1085,7 +1224,7 @@ function renderLib(){
         <h4>${esc(e.name)}</h4>
         <div class="mu">${esc(e.muscles)}</div>
         <span class="tags">
-          <span class="tg cat-${e.cat}">${CAT_FR[e.cat]}</span>${M3D[e.id] ? '<span class="tg t3d">3D</span>' : ''}
+          <span class="tg cat-${e.cat}">${CAT_FR[e.cat]}</span>${e.cat==='mob' ? '' : `<span class="tg nv" title="${NIV_FR[e.niv]}">${nivDots(e.niv)}</span>`}${M3D[e.id] ? '<span class="tg t3d">3D</span>' : ''}
           ${e.modes==='hsg' ? '' : [...e.modes].map(m=>`<span class="tg">${m==='h'?'Maison':m==='s'?'Street':'Matériel'}</span>`).join('')}
         </span>
       </span>
@@ -1126,6 +1265,7 @@ function showDetail(id, fromRun){
     ${fig}
     <div class="kv">
       <div class="kvi"><i>Catégorie</i><b>${CAT_FR[e.cat]}</b></div>
+      ${e.cat==='mob' ? '' : `<div class="kvi"><i>Difficulté</i><b><span class="nvd">${nivDots(e.niv)}</span> ${NIV_FR[e.niv]}</b></div>`}
       <div class="kvi"><i>Objectif</i><b>${val(e)} ${tgt}</b></div>
       <div class="kvi"><i>Terrain</i><b>${(e.modes==='hsg' ? 'Partout' : [...e.modes].map(m=>({h:'Maison',s:'Street',g:'Matériel'}[m])).join(' · '))}</b></div>
       ${e.tempo ? `<div class="kvi"><i>Tempo</i><b>${esc(e.tempo)}</b></div>` : ''}
@@ -1188,6 +1328,7 @@ function renderHome(){
   $('#greet').textContent = hr<12?'Bonjour — prêt ?' : hr<18?'Bon après-midi' : 'Bonsoir — dernière ligne droite';
   $('#mode-note').textContent = MODE_NOTE[S.mode];
   $$('#modes .mode').forEach(x=>x.classList.toggle('on', x.dataset.m===S.mode));
+  $('#lvcard-t').textContent = `Niveau actuel : ${LEVELS[S.level].n}`;
   renderPrograms(); renderPlan();
 }
 function renderCal(){
@@ -1261,11 +1402,42 @@ $('#clearhist').onclick = e => armConfirm(e.currentTarget, 'Confirmer ?', () => 
 function renderSettings(){
   $('#setlevel').innerHTML = LEVELS.map((l,i)=>
     `<button class="opt ${S.level===i?'on':''}" onclick="S.level=${i};save();renderSettings();renderHome()">${l.n}</button>`).join('');
+  $('#setleveld').textContent = LEVELS[S.level].d;
   $('#setrest').innerHTML = [10,15,20,30,45,60].map(r=>
     `<button class="opt ${S.rest===r?'on':''}" onclick="S.rest=${r};save();renderSettings();renderHome()">${r} s</button>`).join('');
   $('#setgoal').innerHTML = [2,3,4,5,6,7].map(g=>
     `<button class="opt ${S.goal===g?'on':''}" onclick="S.goal=${g};save();renderSettings();renderHome()">${g} séances</button>`).join('');
   $$('.sw').forEach(s=>s.classList.toggle('on', !!S[s.dataset.k]));
+}
+/* Test de niveau : quatre questions, un repère pour démarrer (ce n'est pas une mesure). */
+const LVQ = [
+  {q:"Ton activité sportive ces trois derniers mois", a:['Aucune', 'De temps en temps', '1 à 2 fois par semaine', '3 fois par semaine ou plus']},
+  {q:"Pompes classiques d'affilée", a:['Aucune', '1 à 5', '6 à 15', '16 à 30', 'Plus de 30']},
+  {q:"Squats d'affilée, sans pause", a:['Moins de 10', '10 à 20', '21 à 40', '41 à 60', 'Plus de 60']},
+  {q:"Planche sur les avant-bras", a:['Moins de 20 s', '20 à 45 s', '45 à 90 s', '90 s à 2 min', 'Plus de 2 min']},
+];
+let lvAns = [];
+function openLevelTest(){ lvAns = []; drawLevelTest(); openSheet(); }
+function lvResult(){
+  const [act, ...t] = lvAns;
+  let l = Math.round((t[0] + t[1] + t[2]) / 3);
+  if(act === 0) l = Math.min(l, 1);
+  return Math.max(0, Math.min(4, l));
+}
+function drawLevelTest(){
+  const done = LVQ.every((_, i) => lvAns[i] != null), r = done ? lvResult() : null;
+  $('#sheet').innerHTML = `<div class="grabber"></div>
+    <div class="sheet-head">
+      <div><h3>TROUVER MON NIVEAU</h3><p>Quatre questions. Réponds au jugé, sans te tester maintenant.</p></div>
+      <button class="xbtn" onclick="closeSheet()" aria-label="Fermer">✕</button>
+    </div>
+    ${LVQ.map((x, i) => `<div class="optlab">${i+1}. ${esc(x.q)}</div>
+      <div class="optrow">${x.a.map((a, k) => `<button class="opt ${lvAns[i]===k?'on':''}" onclick="lvAns[${i}]=${k};drawLevelTest()">${esc(a)}</button>`).join('')}</div>`).join('')}
+    ${done ? `<div class="scard" style="margin-top:6px"><span class="eyebrow">Niveau conseillé</span>
+        <h4>${esc(LEVELS[r].n)}</h4><p>${esc(LEVELS[r].d)} C'est un point de départ : l'app te proposera de monter ou de descendre selon ton ressenti.</p></div>
+      <button class="btn btn-acc" onclick="S.level=${r};save();closeSheet();renderSettings();renderHome();toast('Niveau : ${esc(LEVELS[r].n)}')">ADOPTER CE NIVEAU</button>`
+      : `<p class="sub" style="font-size:12px;color:var(--txt3)">Réponds aux quatre questions pour voir le résultat.</p>`}`;
+  if(done) $('#sheet').scrollTo(0, 99999);
 }
 /* Sauvegarde : un fichier JSON à garder ou à passer sur un autre appareil. */
 $('#exportbtn').onclick = () => {

@@ -3,6 +3,8 @@
   "name": "Bear crawl",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["poignets"],
   "muscles": "Full body · Coordination",
   "type": "time",
   "val": [20, 30, 45],
@@ -21,5 +23,6 @@
   "err": [
     "Monter les fesses en l'air.",
     "Avancer la main et le pied du même côté."
-  ]
+  ],
+  "facile": "grimpeur_lent"
 }

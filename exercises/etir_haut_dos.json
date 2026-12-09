@@ -3,6 +3,7 @@
   "name": "Étirement haut du dos",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Trapèzes · Rhomboïdes",
   "type": "time",
   "val": [20, 25, 30],

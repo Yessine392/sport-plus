@@ -1,0 +1,26 @@
+{
+  "id": "atr_mur",
+  "name": "Poirier contre le mur",
+  "cat": "push",
+  "modes": "hsg",
+  "niv": 4,
+  "tags": ["poignets"],
+  "muscles": "Épaules · Gainage",
+  "type": "time",
+  "val": [10, 20, 40],
+  "tip": "Ventre face au mur, corps gainé : repousse le sol comme si tu voulais grandir.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Dos au mur, pose les mains au sol à un pas du mur.",
+    "Monte les pieds le long du mur, l'un après l'autre, et rapproche les mains.",
+    "Arrête-toi quand le corps est presque vertical, bras tendus, ventre serré.",
+    "Redescends en marchant le long du mur avant d'être à bout."
+  ],
+  "err": [
+    "Creuser le dos.",
+    "Attendre d'être épuisé pour redescendre."
+  ],
+  "facile": "pompes_pike",
+  "dur": "atr_pompes"
+}

@@ -3,6 +3,7 @@
   "name": "Hip thrust barre",
   "cat": "legs",
   "modes": "g",
+  "niv": 3,
   "muscles": "Fessiers",
   "type": "reps",
   "val": [10, 15, 20],

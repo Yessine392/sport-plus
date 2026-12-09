@@ -3,6 +3,7 @@
   "name": "Pompes en suspension",
   "cat": "push",
   "modes": "sg",
+  "niv": 4,
   "muscles": "Pectoraux · Gainage",
   "type": "reps",
   "val": [5, 10, 18],
@@ -23,5 +24,6 @@
   "err": [
     "Laisser les sangles s'écarter.",
     "Creuser le dos."
-  ]
+  ],
+  "facile": "pompes"
 }

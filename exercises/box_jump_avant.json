@@ -3,6 +3,8 @@
   "name": "Box jump avant",
   "cat": "legs",
   "modes": "sg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [6, 10, 16],
@@ -22,5 +24,6 @@
   "err": [
     "Choisir un support trop haut et atterrir très groupé.",
     "Redescendre en sautant vers l'arrière."
-  ]
+  ],
+  "facile": "step_up_genou"
 }

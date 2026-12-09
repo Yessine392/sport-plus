@@ -3,6 +3,7 @@
   "name": "Développé épaules un bras",
   "cat": "push",
   "modes": "g",
+  "niv": 2,
   "muscles": "Épaules · Gainage",
   "type": "reps",
   "val": [6, 10, 14],

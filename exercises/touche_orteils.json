@@ -3,6 +3,7 @@
   "name": "Touche-orteils",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Abdominaux",
   "type": "reps",
   "val": [10, 18, 28],

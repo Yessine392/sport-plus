@@ -3,6 +3,8 @@
   "name": "Jump squats",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Quadriceps · Explosivité",
   "type": "reps",
   "val": [8, 14, 20],
@@ -26,5 +28,6 @@
     "Ne pas descendre en squat entre les sauts."
   ],
   "sci": "Pense à « repousser le sol » plutôt qu'à contracter les cuisses : une consigne tournée vers l'extérieur augmente la force produite sur le moment (méta-analyse).",
-  "ref": "grgic2021"
+  "ref": "grgic2021",
+  "facile": "squats"
 }

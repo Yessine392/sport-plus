@@ -3,6 +3,7 @@
   "name": "Russian twists",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Obliques",
   "type": "reps",
   "val": [16, 26, 40],
@@ -24,5 +25,6 @@
   "err": [
     "Arrondir le dos.",
     "Ne bouger que les mains."
-  ]
+  ],
+  "facile": "touche_talons"
 }

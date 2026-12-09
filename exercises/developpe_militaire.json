@@ -3,6 +3,7 @@
   "name": "Développé militaire",
   "cat": "push",
   "modes": "g",
+  "niv": 3,
   "muscles": "Épaules",
   "type": "reps",
   "val": [6, 10, 14],
@@ -22,5 +23,6 @@
   "err": [
     "Cambrer pour transformer le mouvement en développé incliné.",
     "Pousser la barre vers l'avant au lieu de la garder au-dessus de la tête."
-  ]
+  ],
+  "facile": "developpe_epaules"
 }

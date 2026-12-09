@@ -1,0 +1,25 @@
+{
+  "id": "sissy_squat",
+  "name": "Sissy squat",
+  "cat": "legs",
+  "modes": "hsg",
+  "niv": 4,
+  "tags": ["genoux"],
+  "muscles": "Quadriceps",
+  "type": "reps",
+  "val": [4, 8, 12],
+  "tip": "Genoux en avant, corps en planche des genoux aux épaules : les quadriceps travaillent en étirement.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, une main sur un support, pieds écartés largeur de bassin.",
+    "Monte sur la pointe des pieds et avance les genoux en te penchant en arrière.",
+    "Descends tant que genoux, hanches et épaules restent alignés.",
+    "Remonte en contractant les cuisses."
+  ],
+  "err": [
+    "Casser le corps aux hanches.",
+    "Descendre plus bas que ce que les genoux tolèrent."
+  ],
+  "facile": "reverse_nordic"
+}

@@ -3,6 +3,7 @@
   "name": "Crunch croisé",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Obliques",
   "type": "reps",
   "val": [14, 22, 34],

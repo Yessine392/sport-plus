@@ -3,6 +3,7 @@
   "name": "Squat pulsé",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Quadriceps · Endurance",
   "type": "time",
   "val": [25, 40, 60],

@@ -3,6 +3,7 @@
   "name": "Marche du monstre",
   "cat": "legs",
   "modes": "g",
+  "niv": 1,
   "muscles": "Moyen fessier · Abducteurs",
   "type": "time",
   "val": [20, 30, 45],

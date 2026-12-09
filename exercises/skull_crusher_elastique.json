@@ -3,6 +3,7 @@
   "name": "Skull crusher élastique",
   "cat": "push",
   "modes": "g",
+  "niv": 2,
   "muscles": "Triceps",
   "type": "reps",
   "val": [12, 18, 25],

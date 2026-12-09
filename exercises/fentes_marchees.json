@@ -3,6 +3,7 @@
   "name": "Fentes marchées",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [10, 16, 24],

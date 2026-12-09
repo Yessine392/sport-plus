@@ -3,6 +3,7 @@
   "name": "Jackknife latéral",
   "cat": "core",
   "modes": "hsg",
+  "niv": 3,
   "muscles": "Obliques",
   "type": "reps",
   "val": [8, 12, 18],

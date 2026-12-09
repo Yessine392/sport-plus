@@ -3,6 +3,7 @@
   "name": "Extension triceps nuque",
   "cat": "push",
   "modes": "g",
+  "niv": 2,
   "muscles": "Triceps",
   "type": "reps",
   "val": [10, 14, 18],

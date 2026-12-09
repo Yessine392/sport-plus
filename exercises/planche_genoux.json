@@ -1,0 +1,25 @@
+{
+  "id": "planche_genoux",
+  "name": "Planche sur les genoux",
+  "cat": "core",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Gainage complet",
+  "type": "time",
+  "val": [20, 35, 50],
+  "tip": "Même alignement que la planche, avec un levier plus court : genoux, bassin et épaules sur une ligne.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Pose les avant-bras au sol, coudes sous les épaules.",
+    "Pose les genoux et avance le bassin jusqu'à aligner genoux, hanches et épaules.",
+    "Serre le ventre et les fessiers.",
+    "Respire calmement et tiens la position."
+  ],
+  "err": [
+    "Laisser les fesses en l'air.",
+    "Creuser le bas du dos."
+  ],
+  "facile": "dead_bug",
+  "dur": "planche"
+}

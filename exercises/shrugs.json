@@ -3,6 +3,7 @@
   "name": "Shrugs",
   "cat": "pull",
   "modes": "g",
+  "niv": 1,
   "muscles": "Trapèzes",
   "type": "reps",
   "val": [12, 16, 22],

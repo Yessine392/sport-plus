@@ -3,6 +3,7 @@
   "name": "Band pull apart",
   "cat": "pull",
   "modes": "g",
+  "niv": 1,
   "muscles": "Arrière d'épaules",
   "type": "reps",
   "val": [15, 20, 30],

@@ -3,6 +3,7 @@
   "name": "Soulevé jambes tendues haltères",
   "cat": "legs",
   "modes": "g",
+  "niv": 3,
   "muscles": "Ischios · Fessiers",
   "type": "reps",
   "val": [8, 12, 15],

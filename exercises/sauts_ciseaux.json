@@ -3,6 +3,8 @@
   "name": "Sauts ciseaux",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Cardio · Jambes",
   "type": "reps",
   "val": [8, 14, 22],
@@ -22,5 +24,6 @@
   "err": [
     "Atterrir sur les talons.",
     "Laisser le buste se pencher vers l'avant."
-  ]
+  ],
+  "facile": "fentes_arriere"
 }

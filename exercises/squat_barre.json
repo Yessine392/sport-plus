@@ -3,6 +3,7 @@
   "name": "Squat barre",
   "cat": "legs",
   "modes": "g",
+  "niv": 3,
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [6, 10, 15],

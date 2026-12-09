@@ -3,6 +3,7 @@
   "name": "Développé épaules",
   "cat": "push",
   "modes": "g",
+  "niv": 2,
   "muscles": "Épaules",
   "type": "reps",
   "val": [8, 12, 15],

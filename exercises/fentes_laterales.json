@@ -3,6 +3,7 @@
   "name": "Fentes latérales",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Quadriceps · Adducteurs · Fessiers",
   "type": "reps",
   "val": [8, 14, 20],

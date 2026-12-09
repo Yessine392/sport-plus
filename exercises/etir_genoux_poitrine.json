@@ -3,6 +3,7 @@
   "name": "Genoux à la poitrine",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Bas du dos · Fessiers",
   "type": "time",
   "val": [25, 30, 40],

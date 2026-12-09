@@ -3,6 +3,7 @@
   "name": "Crunch inversé",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Bas des abdos",
   "type": "reps",
   "val": [10, 16, 25],

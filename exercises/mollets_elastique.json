@@ -3,6 +3,7 @@
   "name": "Mollets à l'élastique",
   "cat": "legs",
   "modes": "g",
+  "niv": 1,
   "muscles": "Mollets",
   "type": "reps",
   "val": [18, 26, 40],

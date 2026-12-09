@@ -3,6 +3,7 @@
   "name": "Squat sur banc haltères",
   "cat": "legs",
   "modes": "g",
+  "niv": 1,
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [10, 15, 20],

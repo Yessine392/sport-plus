@@ -3,6 +3,7 @@
   "name": "Rowing en suspension",
   "cat": "pull",
   "modes": "sg",
+  "niv": 3,
   "muscles": "Dos · Biceps",
   "type": "reps",
   "val": [6, 12, 18],

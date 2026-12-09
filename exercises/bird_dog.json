@@ -3,6 +3,8 @@
   "name": "Bird dog",
   "cat": "core",
   "modes": "hsg",
+  "niv": 1,
+  "tags": ["poignets"],
   "muscles": "Gainage · Lombaires · Fessiers",
   "type": "reps",
   "val": [8, 14, 20],

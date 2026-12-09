@@ -3,6 +3,7 @@
   "name": "Rowing inversé",
   "cat": "pull",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Dos · Biceps",
   "type": "reps",
   "val": [6, 12, 20],
@@ -25,5 +26,6 @@
     "Laisser le bassin tomber.",
     "Tirer le menton vers la barre au lieu de la poitrine."
   ],
+  "facile": "rowing_inverse_plie",
   "dur": "rowing_suspendu"
 }

@@ -3,6 +3,7 @@
   "name": "Barre au front haltères",
   "cat": "push",
   "modes": "g",
+  "niv": 2,
   "muscles": "Triceps",
   "type": "reps",
   "val": [8, 12, 16],

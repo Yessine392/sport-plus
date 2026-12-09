@@ -3,6 +3,8 @@
   "name": "Sprawls",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut", "poignets"],
   "muscles": "Full body",
   "type": "reps",
   "val": [8, 12, 18],
@@ -19,5 +21,6 @@
     "Arrondir le dos en ramenant les pieds.",
     "Poser les genoux au sol."
   ],
+  "facile": "burpees_marches",
   "dur": "squat_thrusts"
 }

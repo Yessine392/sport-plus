@@ -3,6 +3,8 @@
   "name": "Shoulder taps",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
+  "tags": ["poignets"],
   "muscles": "Gainage anti-rotation",
   "type": "reps",
   "val": [12, 20, 30],
@@ -19,5 +21,6 @@
   "err": [
     "Balancer le bassin d'un côté à l'autre.",
     "Serrer les pieds : écarte-les pour être stable."
-  ]
+  ],
+  "facile": "planche_genoux"
 }

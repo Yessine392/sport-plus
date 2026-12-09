@@ -3,6 +3,7 @@
   "name": "Crunch jambes levées",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Abdominaux",
   "type": "reps",
   "val": [12, 20, 30],

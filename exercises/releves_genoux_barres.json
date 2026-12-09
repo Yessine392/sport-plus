@@ -3,6 +3,7 @@
   "name": "Relevés de genoux aux barres",
   "cat": "core",
   "modes": "sg",
+  "niv": 2,
   "muscles": "Abdominaux · Fléchisseurs",
   "type": "reps",
   "val": [6, 12, 18],

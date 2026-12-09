@@ -1,0 +1,24 @@
+{
+  "id": "jacks_sans_saut",
+  "name": "Jumping jacks sans saut",
+  "cat": "cardio",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Cardio · Épaules",
+  "type": "time",
+  "val": [30, 40, 50],
+  "tip": "Le même mouvement de bras, un pas de côté à la place du saut : silencieux et doux pour les genoux.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, pieds joints, bras le long du corps.",
+    "Fais un pas de côté en montant les deux bras au-dessus de la tête.",
+    "Ramène le pied et baisse les bras.",
+    "Enchaîne de l'autre côté, sans temps mort."
+  ],
+  "err": [
+    "Lever les bras à moitié.",
+    "Ralentir au point de ne plus être essoufflé."
+  ],
+  "dur": "jumping_jacks"
+}

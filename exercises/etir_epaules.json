@@ -3,6 +3,7 @@
   "name": "Étirement épaules",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Épaules",
   "type": "time",
   "val": [20, 25, 30],

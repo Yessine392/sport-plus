@@ -3,6 +3,7 @@
   "name": "Tractions",
   "cat": "pull",
   "modes": "sg",
+  "niv": 3,
   "muscles": "Dorsaux · Biceps",
   "type": "reps",
   "val": [3, 8, 15],

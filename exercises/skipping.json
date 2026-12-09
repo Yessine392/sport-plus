@@ -3,6 +3,8 @@
   "name": "Pas sautés",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 2,
+  "tags": ["saut"],
   "muscles": "Cardio · Coordination",
   "type": "time",
   "val": [20, 30, 45],
@@ -21,5 +23,6 @@
   "err": [
     "Sauter trop haut.",
     "Laisser les bras immobiles."
-  ]
+  ],
+  "facile": "marche_active"
 }

@@ -3,6 +3,7 @@
   "name": "Cercles de chevilles",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Chevilles · Mollets",
   "type": "time",
   "val": [20, 25, 30],

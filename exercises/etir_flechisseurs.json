@@ -3,6 +3,7 @@
   "name": "Étirement fléchisseurs de hanche",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Psoas · Quadriceps",
   "type": "time",
   "val": [25, 30, 40],

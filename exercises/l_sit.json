@@ -1,0 +1,25 @@
+{
+  "id": "l_sit",
+  "name": "L-sit",
+  "cat": "core",
+  "modes": "hsg",
+  "niv": 4,
+  "tags": ["poignets"],
+  "muscles": "Abdominaux · Fléchisseurs de hanche · Triceps",
+  "type": "time",
+  "val": [5, 10, 20],
+  "tip": "Repousse le sol très fort pour décoller les fesses, puis tends les jambes devant toi.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Assieds-toi entre deux chaises stables ou au sol, mains à plat près des hanches.",
+    "Pousse dans les mains, bras tendus, épaules basses, pour décoller les fesses.",
+    "Tends les jambes à l'horizontale, pointes de pieds vers l'avant.",
+    "Tiens sans arrondir le dos ; plie les genoux si c'est trop dur."
+  ],
+  "err": [
+    "Hausser les épaules.",
+    "Bloquer la respiration."
+  ],
+  "facile": "hollow_hold"
+}

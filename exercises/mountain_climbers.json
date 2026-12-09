@@ -3,6 +3,8 @@
   "name": "Mountain climbers",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 2,
+  "tags": ["poignets"],
   "muscles": "Cardio · Gainage",
   "type": "time",
   "val": [20, 30, 45],
@@ -22,5 +24,6 @@
   "err": [
     "Monter les fesses.",
     "Faire rebondir les pieds sans amener les genoux vers la poitrine."
-  ]
+  ],
+  "facile": "grimpeur_lent"
 }

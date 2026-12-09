@@ -3,6 +3,8 @@
   "name": "Star jumps",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Cardio · Explosivité",
   "type": "reps",
   "val": [8, 14, 20],

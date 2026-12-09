@@ -3,6 +3,7 @@
   "name": "Mollets debout haltères",
   "cat": "legs",
   "modes": "g",
+  "niv": 2,
   "muscles": "Mollets",
   "type": "reps",
   "val": [12, 18, 25],

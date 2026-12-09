@@ -3,6 +3,7 @@
   "name": "Étirement ischios",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Ischios",
   "type": "time",
   "val": [25, 30, 40],

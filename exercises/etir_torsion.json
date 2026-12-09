@@ -3,6 +3,7 @@
   "name": "Torsion allongée",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Fessiers · Bas du dos",
   "type": "time",
   "val": [25, 30, 40],

@@ -1,0 +1,24 @@
+{
+  "id": "nageur",
+  "name": "Nageur au sol",
+  "cat": "pull",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Dos · Fessiers",
+  "type": "time",
+  "val": [20, 30, 40],
+  "tip": "Bras et jambe opposés, petits battements : le dos entier reste allumé.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Allonge-toi sur le ventre, bras tendus devant toi.",
+    "Décolle légèrement la poitrine et les cuisses du sol.",
+    "Monte un bras et la jambe opposée, puis alterne comme en crawl.",
+    "Garde le regard vers le sol et respire régulièrement."
+  ],
+  "err": [
+    "Relever la tête.",
+    "Battre vite et sans contrôle."
+  ],
+  "facile": "w_au_sol"
+}

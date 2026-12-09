@@ -3,6 +3,7 @@
   "name": "Planche Copenhague",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 4,
   "muscles": "Adducteurs · Obliques",
   "type": "time",
   "val": [10, 20, 35],
@@ -20,5 +21,6 @@
     "Se pencher vers l'avant."
   ],
   "sci": "Un programme de renforcement fondé sur cet exercice a réduit de 41 % les problèmes d'adducteurs chez des footballeurs (essai randomisé, 35 équipes).",
-  "ref": "haroy2019"
+  "ref": "haroy2019",
+  "facile": "elevations_laterales_jambe"
 }

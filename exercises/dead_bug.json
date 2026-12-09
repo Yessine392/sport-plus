@@ -3,6 +3,7 @@
   "name": "Dead bug",
   "cat": "core",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Gainage · Coordination",
   "type": "reps",
   "val": [10, 16, 24],
@@ -26,5 +27,5 @@
     "Aller vite : chaque extension dure deux secondes."
   ],
   "facile": "bird_dog",
-  "dur": "planche"
+  "dur": "planche_genoux"
 }

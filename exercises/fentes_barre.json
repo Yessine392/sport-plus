@@ -3,6 +3,7 @@
   "name": "Fentes barre",
   "cat": "legs",
   "modes": "g",
+  "niv": 3,
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [6, 10, 14],
@@ -22,5 +23,6 @@
   "err": [
     "Faire un pas trop court : le genou part loin devant les orteils.",
     "Pencher le buste vers l'avant."
-  ]
+  ],
+  "facile": "fentes_halteres"
 }

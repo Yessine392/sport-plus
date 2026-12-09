@@ -3,6 +3,7 @@
   "name": "Extension triceps au poids du corps",
   "cat": "push",
   "modes": "hsg",
+  "niv": 3,
   "muscles": "Triceps",
   "type": "reps",
   "val": [5, 10, 16],
@@ -21,5 +22,6 @@
   "err": [
     "Laisser les coudes s'ouvrir.",
     "Fléchir les hanches pour s'alléger."
-  ]
+  ],
+  "facile": "pompes_inclinees_serrees"
 }

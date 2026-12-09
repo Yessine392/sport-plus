@@ -3,6 +3,7 @@
   "name": "Goblet squat",
   "cat": "legs",
   "modes": "g",
+  "niv": 2,
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [10, 15, 20],

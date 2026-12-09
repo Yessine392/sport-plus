@@ -3,6 +3,7 @@
   "name": "Fentes grenouille",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Hanches · Adducteurs",
   "type": "time",
   "val": [20, 25, 30],

@@ -3,6 +3,8 @@
   "name": "Pompes serrées",
   "cat": "push",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["poignets"],
   "muscles": "Triceps",
   "type": "reps",
   "val": [5, 10, 18],

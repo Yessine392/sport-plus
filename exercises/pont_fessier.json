@@ -3,6 +3,7 @@
   "name": "Pont fessier",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Fessiers · Ischios",
   "type": "reps",
   "val": [15, 22, 30],

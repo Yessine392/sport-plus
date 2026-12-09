@@ -1,0 +1,26 @@
+{
+  "id": "pistol_squat",
+  "name": "Pistol squat",
+  "cat": "legs",
+  "modes": "hsg",
+  "niv": 5,
+  "tags": ["genoux"],
+  "muscles": "Quadriceps · Fessiers · Équilibre",
+  "type": "reps",
+  "val": [2, 4, 8],
+  "tempo": "Descente en 3 s",
+  "tip": "Un squat complet sur une jambe : descends lentement, c'est le contrôle qui compte.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout sur une jambe, l'autre tendue devant toi, bras devant pour l'équilibre.",
+    "Descends lentement en reculant les fesses, talon d'appui au sol.",
+    "Va jusqu'en bas, jambe libre à l'horizontale.",
+    "Pousse dans le talon pour remonter sans rebondir."
+  ],
+  "err": [
+    "Décoller le talon.",
+    "Laisser le genou rentrer vers l'intérieur."
+  ],
+  "facile": "pistol_assiste"
+}

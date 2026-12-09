@@ -3,6 +3,8 @@
   "name": "Montées de genoux",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 2,
+  "tags": ["saut"],
   "muscles": "Cardio · Hanches",
   "type": "time",
   "val": [20, 30, 45],
@@ -20,5 +22,6 @@
     "Se pencher en arrière.",
     "Courir sur les talons."
   ],
+  "facile": "marche_active",
   "dur": "tuck_jumps"
 }

@@ -3,6 +3,7 @@
   "name": "Étirement du dos",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Dos",
   "type": "time",
   "val": [25, 30, 40],

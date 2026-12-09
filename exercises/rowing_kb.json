@@ -3,6 +3,7 @@
   "name": "Rowing kettlebell",
   "cat": "pull",
   "modes": "g",
+  "niv": 2,
   "muscles": "Dos · Biceps",
   "type": "reps",
   "val": [8, 12, 16],

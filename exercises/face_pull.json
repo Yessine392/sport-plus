@@ -3,6 +3,7 @@
   "name": "Face pull",
   "cat": "pull",
   "modes": "g",
+  "niv": 1,
   "muscles": "Arrière d'épaules · Trapèzes",
   "type": "reps",
   "val": [12, 18, 25],

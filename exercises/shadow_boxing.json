@@ -3,6 +3,7 @@
   "name": "Shadow boxing",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Cardio · Épaules",
   "type": "time",
   "val": [30, 50, 80],

@@ -3,6 +3,7 @@
   "name": "Front squat kettlebells",
   "cat": "legs",
   "modes": "g",
+  "niv": 3,
   "muscles": "Quadriceps",
   "type": "reps",
   "val": [8, 12, 16],
@@ -23,5 +24,6 @@
   "err": [
     "Laisser les coudes s'écarter et les poids basculer.",
     "Arrondir le haut du dos."
-  ]
+  ],
+  "facile": "goblet_squat"
 }

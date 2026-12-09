@@ -1,0 +1,25 @@
+{
+  "id": "burpees_saut_groupe",
+  "name": "Burpees saut groupé",
+  "cat": "cardio",
+  "modes": "hsg",
+  "niv": 5,
+  "tags": ["saut", "poignets"],
+  "muscles": "Tout le corps · Explosivité",
+  "type": "reps",
+  "val": [4, 8, 12],
+  "tip": "Un burpee complet, pompe comprise, et tu finis genoux à la poitrine.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, pose les mains au sol et lance les pieds en arrière.",
+    "Fais une pompe complète.",
+    "Ramène les pieds près des mains d'un saut.",
+    "Saute le plus haut possible en montant les genoux vers la poitrine, et amortis la réception."
+  ],
+  "err": [
+    "Atterrir jambes raides.",
+    "Bâcler la pompe."
+  ],
+  "facile": "burpees"
+}

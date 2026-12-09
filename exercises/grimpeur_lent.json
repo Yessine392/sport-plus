@@ -1,0 +1,25 @@
+{
+  "id": "grimpeur_lent",
+  "name": "Grimpeur lent",
+  "cat": "cardio",
+  "modes": "hsg",
+  "niv": 1,
+  "tags": ["poignets"],
+  "muscles": "Gainage · Cardio",
+  "type": "time",
+  "val": [20, 30, 40],
+  "tip": "Le mountain climber au pas : un genou vers la poitrine, on repose, puis l'autre.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Place-toi en planche, bras tendus, mains sous les épaules.",
+    "Amène un genou vers la poitrine sans lever les fesses.",
+    "Repose le pied derrière, sans sauter.",
+    "Change de jambe, à un rythme régulier."
+  ],
+  "err": [
+    "Monter les fesses.",
+    "Laisser les épaules reculer derrière les mains."
+  ],
+  "dur": "mountain_climbers"
+}

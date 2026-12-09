@@ -3,6 +3,7 @@
   "name": "Oiseau haltères",
   "cat": "pull",
   "modes": "g",
+  "niv": 2,
   "muscles": "Arrière d'épaules",
   "type": "reps",
   "val": [10, 14, 18],

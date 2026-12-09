@@ -3,6 +3,7 @@
   "name": "Soulevé de terre sumo",
   "cat": "legs",
   "modes": "g",
+  "niv": 3,
   "muscles": "Fessiers · Adducteurs · Ischios",
   "type": "reps",
   "val": [5, 8, 12],
@@ -22,5 +23,6 @@
   "err": [
     "Laisser les genoux rentrer vers l'intérieur.",
     "Arrondir le dos au décollage."
-  ]
+  ],
+  "facile": "souleve_jambes_tendues"
 }

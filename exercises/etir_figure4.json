@@ -3,6 +3,7 @@
   "name": "Étirement du piriforme",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Fessiers profonds",
   "type": "time",
   "val": [25, 30, 40],

@@ -3,6 +3,7 @@
   "name": "Curl barre",
   "cat": "pull",
   "modes": "g",
+  "niv": 2,
   "muscles": "Biceps",
   "type": "reps",
   "val": [8, 12, 16],

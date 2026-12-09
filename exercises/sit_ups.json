@@ -3,6 +3,7 @@
   "name": "Sit-ups",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Abdominaux complets",
   "type": "reps",
   "val": [10, 18, 30],

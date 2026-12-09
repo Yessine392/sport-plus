@@ -3,6 +3,8 @@
   "name": "Burpees",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut", "poignets"],
   "muscles": "Full body · Cardio",
   "type": "reps",
   "val": [6, 10, 18],
@@ -22,5 +24,6 @@
     "Laisser le bassin s'effondrer en planche.",
     "Atterrir du saut sur des jambes tendues."
   ],
-  "facile": "squat_thrusts"
+  "facile": "squat_thrusts",
+  "dur": "burpees_saut_groupe"
 }

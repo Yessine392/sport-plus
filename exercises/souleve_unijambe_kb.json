@@ -3,6 +3,7 @@
   "name": "Soulevé une jambe kettlebell",
   "cat": "legs",
   "modes": "g",
+  "niv": 3,
   "muscles": "Ischios · Fessiers · Équilibre",
   "type": "reps",
   "val": [6, 10, 14],
@@ -22,5 +23,6 @@
   "err": [
     "Arrondir le dos pour toucher le sol.",
     "Ouvrir la hanche sur le côté."
-  ]
+  ],
+  "facile": "souleve_jambes_tendues"
 }

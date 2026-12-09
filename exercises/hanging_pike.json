@@ -3,6 +3,7 @@
   "name": "Hanging pike",
   "cat": "core",
   "modes": "sg",
+  "niv": 4,
   "muscles": "Abdominaux",
   "type": "reps",
   "val": [3, 7, 12],
@@ -23,5 +24,6 @@
     "Prendre de l'élan en balançant.",
     "Laisser retomber les jambes."
   ],
-  "facile": "releves_suspendus"
+  "facile": "releves_suspendus",
+  "dur": "essuie_glaces"
 }

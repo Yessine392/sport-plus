@@ -1,0 +1,24 @@
+{
+  "id": "rowing_inverse_plie",
+  "name": "Rowing inversé genoux pliés",
+  "cat": "pull",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Dos · Biceps",
+  "type": "reps",
+  "val": [5, 8, 12],
+  "tip": "Pieds à plat et genoux pliés : les jambes portent une partie du poids, tu tires le reste.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Glisse-toi sous une table solide ou une barre basse et saisis le bord, mains largeur d'épaules.",
+    "Plie les genoux à 90°, pieds à plat, bassin décollé du sol.",
+    "Tire la poitrine vers la table en serrant les omoplates.",
+    "Redescends lentement, bras tendus."
+  ],
+  "err": [
+    "Pousser avec les jambes pour monter.",
+    "Laisser le bassin retomber."
+  ],
+  "dur": "rowing_inverse"
+}

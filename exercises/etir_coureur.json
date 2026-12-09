@@ -3,6 +3,7 @@
   "name": "Étirement du coureur",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Ischios · Mollets",
   "type": "time",
   "val": [25, 30, 40],

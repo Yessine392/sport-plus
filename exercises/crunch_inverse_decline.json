@@ -3,6 +3,7 @@
   "name": "Crunch inversé décliné",
   "cat": "core",
   "modes": "hsg",
+  "niv": 3,
   "muscles": "Bas des abdos",
   "type": "reps",
   "val": [8, 14, 22],

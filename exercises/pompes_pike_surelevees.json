@@ -1,0 +1,26 @@
+{
+  "id": "pompes_pike_surelevees",
+  "name": "Pompes pike pieds surélevés",
+  "cat": "push",
+  "modes": "hsg",
+  "niv": 4,
+  "tags": ["poignets"],
+  "muscles": "Épaules · Triceps",
+  "type": "reps",
+  "val": [3, 6, 10],
+  "tip": "Pieds sur une chaise, hanches à la verticale des mains : la dernière marche avant la pompe en poirier.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Pose les pieds sur une chaise stable et les mains au sol, largeur d'épaules.",
+    "Recule les mains jusqu'à former un V inversé, hanches au-dessus des épaules.",
+    "Plie les coudes pour amener le sommet du crâne vers le sol, devant les mains.",
+    "Repousse jusqu'à tendre les bras."
+  ],
+  "err": [
+    "Écarter les coudes sur les côtés.",
+    "Transformer le mouvement en pompe déclinée en avançant les épaules."
+  ],
+  "facile": "pompes_pike",
+  "dur": "atr_pompes"
+}

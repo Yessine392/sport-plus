@@ -3,6 +3,7 @@
   "name": "Front squat",
   "cat": "legs",
   "modes": "g",
+  "niv": 4,
   "muscles": "Quadriceps",
   "type": "reps",
   "val": [5, 8, 12],

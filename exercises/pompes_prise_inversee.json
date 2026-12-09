@@ -3,6 +3,8 @@
   "name": "Pompes prise inversée",
   "cat": "push",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["poignets"],
   "muscles": "Pectoraux bas · Biceps",
   "type": "reps",
   "val": [6, 10, 16],
@@ -23,6 +25,7 @@
     "Forcer sur des poignets pas échauffés.",
     "Écarter les coudes."
   ],
+  "facile": "pompes",
   "move3d": {
     "prim": [
       "chest",

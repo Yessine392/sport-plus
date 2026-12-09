@@ -3,6 +3,7 @@
   "name": "Développé couché serré",
   "cat": "push",
   "modes": "g",
+  "niv": 3,
   "muscles": "Triceps",
   "type": "reps",
   "val": [8, 12, 15],
@@ -23,5 +24,6 @@
   "err": [
     "Serrer les mains au point de tordre les poignets.",
     "Écarter les coudes."
-  ]
+  ],
+  "facile": "dc_prise_neutre"
 }

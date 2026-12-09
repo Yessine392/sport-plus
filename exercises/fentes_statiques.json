@@ -1,0 +1,28 @@
+{
+  "id": "fentes_statiques",
+  "name": "Fentes statiques",
+  "cat": "legs",
+  "modes": "hsg",
+  "niv": 2,
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [6, 10, 14],
+  "tip": "Les pieds ne bougent pas : tu montes et tu descends sur place, sans perdre l'équilibre.",
+  "img": [
+    "img/Split_Squats/0.jpg",
+    "img/Split_Squats/1.jpg"
+  ],
+  "src": "Split_Squats",
+  "steps": [
+    "Fais un grand pas en avant et garde les deux pieds en place, talon arrière décollé.",
+    "Descends à la verticale jusqu'à ce que le genou arrière frôle le sol.",
+    "Remonte en poussant dans le pied avant.",
+    "Termine la série, puis change de jambe."
+  ],
+  "err": [
+    "Pencher le buste en avant.",
+    "Faire un pas trop court : le genou avant part loin devant le pied."
+  ],
+  "facile": "squats",
+  "dur": "fentes_arriere"
+}

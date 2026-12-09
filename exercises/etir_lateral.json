@@ -3,6 +3,7 @@
   "name": "Étirement latéral",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Obliques · Dorsaux",
   "type": "time",
   "val": [20, 25, 30],

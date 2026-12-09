@@ -3,6 +3,7 @@
   "name": "Roue abdominale",
   "cat": "core",
   "modes": "g",
+  "niv": 4,
   "muscles": "Gainage · Abdominaux",
   "type": "reps",
   "val": [5, 10, 16],
@@ -22,5 +23,6 @@
     "Laisser le bas du dos s'effondrer.",
     "Revenir en reculant les fesses plutôt qu'en tirant avec le ventre."
   ],
+  "facile": "planche",
   "dur": "fallout_suspendu"
 }

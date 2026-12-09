@@ -3,6 +3,7 @@
   "name": "Tractions prise large",
   "cat": "pull",
   "modes": "sg",
+  "niv": 4,
   "muscles": "Grand dorsal",
   "type": "reps",
   "val": [2, 6, 12],

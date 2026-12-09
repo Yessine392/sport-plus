@@ -3,6 +3,8 @@
   "name": "Pompes claquées",
   "cat": "push",
   "modes": "hsg",
+  "niv": 4,
+  "tags": ["saut", "poignets"],
   "muscles": "Explosivité",
   "type": "reps",
   "val": [4, 8, 14],

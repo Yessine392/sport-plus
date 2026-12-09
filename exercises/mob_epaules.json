@@ -3,6 +3,7 @@
   "name": "Cercles d'épaules",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Épaules · Trapèzes",
   "type": "time",
   "val": [20, 25, 30],

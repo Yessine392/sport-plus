@@ -3,6 +3,8 @@
   "name": "Dips sur banc",
   "cat": "push",
   "modes": "hsg",
+  "niv": 2,
+  "tags": ["poignets"],
   "muscles": "Triceps",
   "type": "reps",
   "val": [8, 14, 22],
@@ -23,5 +25,6 @@
     "Éloigner les fesses du banc.",
     "Descendre trop bas et forcer sur l'avant de l'épaule."
   ],
+  "facile": "pompes_inclinees",
   "dur": "dips_barres"
 }

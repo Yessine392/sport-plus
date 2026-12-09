@@ -3,6 +3,8 @@
   "name": "Pompes larges",
   "cat": "push",
   "modes": "hsg",
+  "niv": 2,
+  "tags": ["poignets"],
   "muscles": "Pectoraux",
   "type": "reps",
   "val": [6, 12, 20],

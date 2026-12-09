@@ -3,6 +3,7 @@
   "name": "Développé incliné barre",
   "cat": "push",
   "modes": "g",
+  "niv": 3,
   "muscles": "Haut des pectoraux · Épaules",
   "type": "reps",
   "val": [6, 10, 12],
@@ -22,5 +23,6 @@
   "err": [
     "Incliner le banc au-delà de 45°.",
     "Faire rebondir la barre sur la poitrine."
-  ]
+  ],
+  "facile": "dc_incline_halteres"
 }

@@ -3,6 +3,7 @@
   "name": "Étirement pectoraux",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Pectoraux",
   "type": "time",
   "val": [25, 30, 40],

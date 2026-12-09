@@ -3,6 +3,7 @@
   "name": "Rowing barre supination",
   "cat": "pull",
   "modes": "g",
+  "niv": 3,
   "muscles": "Dorsaux · Biceps",
   "type": "reps",
   "val": [8, 12, 15],
@@ -22,5 +23,6 @@
   "err": [
     "Arrondir le dos.",
     "Se redresser pour finir la répétition."
-  ]
+  ],
+  "facile": "rowing_halteres"
 }

@@ -3,6 +3,8 @@
   "name": "Pistol assisté",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["genoux"],
   "muscles": "Quadriceps · Équilibre",
   "type": "reps",
   "val": [3, 6, 10],
@@ -25,5 +27,6 @@
     "Laisser le genou rentrer vers l'intérieur.",
     "Tirer avec les bras plus que pousser avec la jambe."
   ],
-  "facile": "squat_bulgare"
+  "facile": "squat_bulgare",
+  "dur": "pistol_squat"
 }

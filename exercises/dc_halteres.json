@@ -3,6 +3,7 @@
   "name": "Développé couché haltères",
   "cat": "push",
   "modes": "g",
+  "niv": 2,
   "muscles": "Pectoraux",
   "type": "reps",
   "val": [8, 12, 15],

@@ -3,6 +3,7 @@
   "name": "Step-up",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [10, 16, 24],

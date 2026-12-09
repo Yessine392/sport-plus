@@ -3,6 +3,7 @@
   "name": "Mollets assis",
   "cat": "legs",
   "modes": "g",
+  "niv": 1,
   "muscles": "Mollets",
   "type": "reps",
   "val": [15, 22, 30],

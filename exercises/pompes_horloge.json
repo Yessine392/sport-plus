@@ -3,6 +3,8 @@
   "name": "Pompes horloge",
   "cat": "push",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["poignets"],
   "muscles": "Pectoraux · Gainage",
   "type": "reps",
   "val": [4, 8, 12],
@@ -23,5 +25,6 @@
   "err": [
     "Laisser le bassin tourner.",
     "Raccourcir l'amplitude des pompes."
-  ]
+  ],
+  "facile": "pompes"
 }

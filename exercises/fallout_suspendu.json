@@ -1,0 +1,26 @@
+{
+  "id": "fallout_suspendu",
+  "name": "Fallout en suspension",
+  "cat": "core",
+  "modes": "sg",
+  "muscles": "Gainage · Épaules",
+  "type": "reps",
+  "val": [5, 10, 15],
+  "tip": "Comme une roue abdominale, avec des sangles : bras tendus, tu te laisses pencher.",
+  "img": [
+    "img/Suspended_Fallout/0.jpg",
+    "img/Suspended_Fallout/1.jpg"
+  ],
+  "src": "Suspended_Fallout",
+  "steps": [
+    "Règle les poignées sous la taille, attrape-les bras tendus et penche-toi en avant.",
+    "Corps gainé, laisse les bras partir vers l'avant, au-dessus de la tête.",
+    "Arrête-toi avant que le dos ne se creuse.",
+    "Reviens en tirant les bras vers le bas."
+  ],
+  "err": [
+    "Creuser le bas du dos.",
+    "Plier les bras."
+  ],
+  "facile": "roue_abdos"
+}

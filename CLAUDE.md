@@ -34,7 +34,8 @@ vercel.json           déploiement Vercel : `node build.js`, dossier `dist/`, pa
 `id` (= nom du fichier), `name`, `cat` (push·pull·legs·core·cardio·mob), `modes` (`hsg` partout,
 `sg` street+salle, `g` salle), `muscles`, `type` (reps|time), `val` [débutant, inter, confirmé],
 `tip`, `img`, `gv`, `steps`, `src`. Facultatifs : `err` (2 erreurs à éviter), `facile` / `dur` (id de la
-variante plus simple / plus difficile), `kg` (charge de départ : active le suivi du poids).
+variante plus simple / plus difficile), `kg` (charge de départ : active le suivi du poids),
+`tempo` (consigne de rythme), `sci` (ce que dit la recherche) + `ref` (clés de `REFS` dans `src/shell_js.html`).
 Les échauffements ont un id en `mob_`, les étirements en `etir_`.
 
 ## Bloc `move3d` (mouvement 3D)
@@ -59,7 +60,8 @@ Un mouvement d'une nouvelle famille peut demander un nouveau `root.mode` dans le
 Animations `gv/` : © Gym visual, usage personnel seulement. Mannequin 3D : CC BY-SA 4.0. Tête : MakeHuman, CC0 (`src/head3d.js`, généré par `tools/build_head.js`).
 
 ## Où on en est (09/12/2026)
-- 181 exercices, 19 programmes. Aperçu avant séance, favoris, export/import, calendrier, PWA hors ligne.
-- 9 exercices en 3D sur 181 : pompes (classiques, larges, serrées, diamant, prise inversée, inclinées, déclinées), squats, tractions.
+- 239 exercices, 19 programmes. Aperçu avant séance, favoris, export/import, calendrier, PWA hors ligne.
+- Format « Séries », échauffement et étirements au choix à chaque séance, ressenti d'effort, fiche « La méthode » (`SCIENCE`, sources vérifiées : ne pas en inventer).
+- 9 exercices en 3D sur 239 : pompes (classiques, larges, serrées, diamant, prise inversée, inclinées, déclinées), squats, tractions.
 - Rendu illustration fait (contour, ombre, short). Tête et cheveux codés à la main : jugés pas beaux, à refaire.
 - Piste retenue, pas commencée : personnage généré par IA 3D (connecteur Magnific, ou Meshy/Rodin + Blender MCP) ; annoncer le coût avant.

@@ -1,0 +1,24 @@
+{
+  "id": "pompes_archer",
+  "name": "Pompes archer",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Pectoraux · Triceps · Gainage",
+  "type": "reps",
+  "val": [3, 6, 10],
+  "tip": "Un bras pousse, l'autre reste tendu sur le côté : l'étape avant la pompe à un bras.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Place-toi en planche, mains très écartées, doigts légèrement tournés vers l'extérieur.",
+    "Descends vers une main en pliant ce coude ; l'autre bras reste tendu.",
+    "Repousse avec le bras fléchi pour revenir au centre.",
+    "Alterne les côtés à chaque répétition."
+  ],
+  "err": [
+    "Plier le bras d'appui pour s'aider.",
+    "Tourner le bassin vers le côté de travail."
+  ],
+  "facile": "pompes_diamant",
+  "dur": "pompes_un_bras"
+}

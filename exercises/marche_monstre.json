@@ -1,0 +1,25 @@
+{
+  "id": "marche_monstre",
+  "name": "Marche du monstre",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Moyen fessier · Abducteurs",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Élastique autour des genoux ou des chevilles, tension permanente, petits pas.",
+  "img": [
+    "img/Monster_Walk/0.jpg",
+    "img/Monster_Walk/1.jpg"
+  ],
+  "src": "Monster_Walk",
+  "steps": [
+    "Passe un mini-élastique autour des chevilles ou juste au-dessus des genoux.",
+    "Fléchis légèrement les genoux, pieds à largeur d'épaules, élastique tendu.",
+    "Avance à petits pas en gardant les pieds écartés.",
+    "Recule de la même façon, ou déplace-toi de côté."
+  ],
+  "err": [
+    "Laisser les genoux rentrer vers l'intérieur.",
+    "Rapprocher les pieds et perdre la tension."
+  ]
+}

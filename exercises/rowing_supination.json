@@ -1,0 +1,26 @@
+{
+  "id": "rowing_supination",
+  "name": "Rowing barre supination",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Dorsaux · Biceps",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "kg": 20,
+  "tip": "Paumes vers l'avant : les coudes restent serrés et les dorsaux travaillent plus bas.",
+  "img": [
+    "img/Reverse_Grip_Bent-Over_Rows/0.jpg",
+    "img/Reverse_Grip_Bent-Over_Rows/1.jpg"
+  ],
+  "src": "Reverse_Grip_Bent-Over_Rows",
+  "steps": [
+    "Debout, barre tenue en supination, genoux légèrement fléchis.",
+    "Penche le buste presque à l'horizontale, dos plat.",
+    "Tire la barre vers le nombril, coudes le long du corps.",
+    "Redescends en contrôle jusqu'à tendre les bras."
+  ],
+  "err": [
+    "Arrondir le dos.",
+    "Se redresser pour finir la répétition."
+  ]
+}

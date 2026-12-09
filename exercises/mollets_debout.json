@@ -22,5 +22,7 @@
   "err": [
     "Rebondir en bas au lieu de marquer l'étirement.",
     "Fléchir les genoux pour s'aider."
-  ]
+  ],
+  "facile": "mollets_unilateral",
+  "dur": "mollets_barre"
 }

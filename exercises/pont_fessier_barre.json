@@ -1,0 +1,27 @@
+{
+  "id": "pont_fessier_barre",
+  "name": "Pont fessier barre",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Fessiers · Ischios",
+  "type": "reps",
+  "val": [10, 15, 20],
+  "kg": 20,
+  "tip": "Dos au sol, barre sur les hanches : plus simple à installer qu'un hip thrust.",
+  "img": [
+    "img/Barbell_Glute_Bridge/0.jpg",
+    "img/Barbell_Glute_Bridge/1.jpg"
+  ],
+  "src": "Barbell_Glute_Bridge",
+  "steps": [
+    "Allongé sur le dos, genoux fléchis, fais rouler la barre au-dessus des hanches (protège-les avec une serviette).",
+    "Pieds à plat, tiens la barre des deux mains.",
+    "Pousse sur les talons pour monter le bassin jusqu'à aligner genoux, hanches et épaules.",
+    "Serre les fessiers une seconde, puis redescends."
+  ],
+  "err": [
+    "Cambrer le dos en haut.",
+    "Pousser sur la pointe des pieds."
+  ],
+  "dur": "hip_thrust_barre"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "fentes_laterales",
+  "name": "Fentes latérales",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Adducteurs · Fessiers",
+  "type": "reps",
+  "val": [8, 14, 20],
+  "tip": "Un grand pas de côté, les fesses en arrière, l'autre jambe reste tendue.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, pieds joints.",
+    "Fais un grand pas sur le côté, pointes de pieds vers l'avant.",
+    "Plie la jambe d'arrivée en reculant les fesses ; l'autre jambe reste tendue.",
+    "Repousse le sol pour revenir pieds joints, puis change de côté."
+  ],
+  "err": [
+    "Décoller le talon de la jambe fléchie.",
+    "Arrondir le dos."
+  ],
+  "dur": "squat_sumo"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "oiseau_assis",
+  "name": "Oiseau assis",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Arrière d'épaules",
+  "type": "reps",
+  "val": [10, 14, 18],
+  "kg": 4,
+  "tip": "Assis, buste sur les cuisses : l'élan est impossible, le deltoïde postérieur fait tout.",
+  "img": [
+    "img/Seated_Bent-Over_Rear_Delt_Raise/0.jpg",
+    "img/Seated_Bent-Over_Rear_Delt_Raise/1.jpg"
+  ],
+  "src": "Seated_Bent-Over_Rear_Delt_Raise",
+  "steps": [
+    "Assis au bord d'un banc, penche le buste sur les cuisses, haltères derrière les mollets.",
+    "Dos plat, coudes légèrement fléchis.",
+    "Écarte les bras sur les côtés jusqu'à l'horizontale.",
+    "Redescends lentement."
+  ],
+  "err": [
+    "Redresser le buste en montant.",
+    "Tirer avec les trapèzes en haussant les épaules."
+  ]
+}

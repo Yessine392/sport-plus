@@ -1,0 +1,25 @@
+{
+  "id": "tractions_negatives",
+  "name": "Tractions négatives",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dorsaux · Biceps",
+  "type": "reps",
+  "val": [2, 4, 6],
+  "tempo": "Descente en 5 s",
+  "tip": "Monte en sautant, redescends en cinq secondes : le meilleur moyen de gagner sa première traction.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Monte menton au-dessus de la barre en sautant ou à l'aide d'un support.",
+    "Tiens une seconde en haut, omoplates serrées.",
+    "Descends le plus lentement possible jusqu'à tendre les bras.",
+    "Repose les pieds et recommence."
+  ],
+  "err": [
+    "Se laisser tomber sur la fin de la descente.",
+    "Enchaîner sans repos : la qualité chute très vite."
+  ],
+  "facile": "tractions_scapulaires",
+  "dur": "tractions_elastique"
+}

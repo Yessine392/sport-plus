@@ -1,0 +1,27 @@
+{
+  "id": "etir_biceps",
+  "name": "Étirement biceps",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Biceps · Pectoraux",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Mains jointes dans le dos, bras tendus : monte-les sans te pencher.",
+  "img": [
+    "img/Standing_Biceps_Stretch/0.jpg",
+    "img/Standing_Biceps_Stretch/1.jpg"
+  ],
+  "src": "Standing_Biceps_Stretch",
+  "steps": [
+    "Debout, croise les doigts dans le dos, paumes jointes.",
+    "Tends les bras et tourne les paumes vers le sol.",
+    "Lève les bras vers l'arrière jusqu'à sentir l'étirement.",
+    "Garde le buste droit et respire."
+  ],
+  "err": [
+    "Pencher le buste vers l'avant.",
+    "Hausser les épaules."
+  ],
+  "sci": "Tenu moins de 60 s par muscle, un étirement n'a qu'un effet négligeable sur la force (1 à 2 %) ; au-delà, la baisse devient nette (4 à 7,5 %).",
+  "ref": "chaabene2019"
+}

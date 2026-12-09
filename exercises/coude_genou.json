@@ -1,0 +1,25 @@
+{
+  "id": "coude_genou",
+  "name": "Crunch coude-genou",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Obliques",
+  "type": "reps",
+  "val": [10, 16, 24],
+  "tip": "Une cheville posée sur le genou opposé : l'épaule vient chercher ce genou.",
+  "img": [
+    "img/Elbow_to_Knee/0.jpg",
+    "img/Elbow_to_Knee/1.jpg"
+  ],
+  "src": "Elbow_to_Knee",
+  "steps": [
+    "Allongé sur le dos, un pied au sol, l'autre cheville posée sur le genou.",
+    "Mains derrière la tête.",
+    "Monte en tournant le buste pour amener le coude vers le genou levé.",
+    "Redescends ; change de côté à la fin de la série."
+  ],
+  "err": [
+    "Avancer seulement le coude sans décoller l'épaule.",
+    "Tirer sur la tête."
+  ]
+}

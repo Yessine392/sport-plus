@@ -6,6 +6,7 @@
   "muscles": "Explosivité",
   "type": "reps",
   "val": [6, 12, 18],
+  "tempo": "Explosif, réception amortie",
   "tip": "Ce sont les genoux qui montent, pas les mains qui descendent.",
   "img": [
     "img/Knee_Tuck_Jump/0.jpg",

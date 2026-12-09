@@ -1,0 +1,25 @@
+{
+  "id": "mob_balancier",
+  "name": "Balancier de jambe",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Ischios · Fléchisseurs de hanche",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "La jambe se balance d'avant en arrière, de plus en plus haut, buste immobile.",
+  "img": [
+    "img/Front_Leg_Raises/0.jpg",
+    "img/Front_Leg_Raises/1.jpg"
+  ],
+  "src": "Front_Leg_Raises",
+  "steps": [
+    "Debout de profil à côté d'un appui, une main dessus.",
+    "Balance la jambe extérieure vers l'avant, tendue.",
+    "Laisse-la repartir vers l'arrière.",
+    "Augmente peu à peu l'amplitude ; change de jambe à mi-temps."
+  ],
+  "err": [
+    "Pencher le buste pour monter plus haut.",
+    "Cambrer quand la jambe part en arrière."
+  ]
+}

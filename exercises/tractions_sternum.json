@@ -1,0 +1,25 @@
+{
+  "id": "tractions_sternum",
+  "name": "Tractions sternum",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dorsaux · Milieu du dos",
+  "type": "reps",
+  "val": [2, 5, 9],
+  "tip": "Le buste part en arrière et c'est le bas de la poitrine qui touche la barre.",
+  "img": [
+    "img/Gironda_Sternum_Chins/0.jpg",
+    "img/Gironda_Sternum_Chins/1.jpg"
+  ],
+  "src": "Gironda_Sternum_Chins",
+  "steps": [
+    "Suspends-toi en supination, mains à largeur d'épaules.",
+    "Bombe la poitrine et penche le buste en arrière.",
+    "Tire en continuant de basculer jusqu'à toucher la barre avec le bas de la poitrine.",
+    "Redescends lentement en gardant la cambrure."
+  ],
+  "err": [
+    "Tirer le menton vers la barre comme une traction classique.",
+    "Donner un coup de reins."
+  ]
+}

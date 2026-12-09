@@ -6,6 +6,7 @@
   "muscles": "Explosivité",
   "type": "reps",
   "val": [8, 14, 20],
+  "tempo": "Explosif, réception amortie",
   "tip": "Vise le plafond du bout des doigts à chaque saut.",
   "img": [
     "img/Rocket_Jump/0.jpg",

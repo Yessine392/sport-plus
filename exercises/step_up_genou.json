@@ -1,0 +1,27 @@
+{
+  "id": "step_up_genou",
+  "name": "Step-up montée de genou",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Fessiers · Quadriceps · Équilibre",
+  "type": "reps",
+  "val": [8, 14, 20],
+  "tip": "Monte sur la marche et amène le genou libre à hauteur de hanche avant de redescendre.",
+  "img": [
+    "img/Step-up_with_Knee_Raise/0.jpg",
+    "img/Step-up_with_Knee_Raise/1.jpg"
+  ],
+  "src": "Step-up_with_Knee_Raise",
+  "steps": [
+    "Debout face à une marche ou un banc stable.",
+    "Pose un pied à plat dessus et pousse pour monter.",
+    "En haut, monte le genou libre à hauteur de hanche et tiens l'équilibre une seconde.",
+    "Redescends en contrôle ; change de jambe à la fin de la série."
+  ],
+  "err": [
+    "Pousser avec le pied resté au sol.",
+    "Se pencher en avant pour monter."
+  ],
+  "facile": "step_up",
+  "dur": "box_jumps"
+}

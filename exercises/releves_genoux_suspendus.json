@@ -1,0 +1,24 @@
+{
+  "id": "releves_genoux_suspendus",
+  "name": "Relevés de genoux suspendus",
+  "cat": "core",
+  "modes": "sg",
+  "muscles": "Abdominaux · Grip",
+  "type": "reps",
+  "val": [6, 12, 18],
+  "tip": "Suspendu à la barre, enroule le bassin pour monter les genoux vers la poitrine.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Suspends-toi à la barre, bras tendus, épaules engagées.",
+    "Monte les genoux vers la poitrine en enroulant le bassin.",
+    "Marque une seconde en haut.",
+    "Redescends lentement, sans balancer."
+  ],
+  "err": [
+    "Prendre de l'élan.",
+    "Lever les genoux sans enrouler le bassin : ce sont alors les hanches qui travaillent."
+  ],
+  "facile": "releves_genoux_barres",
+  "dur": "releves_suspendus"
+}

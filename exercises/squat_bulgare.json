@@ -23,6 +23,8 @@
     "Placer le pied avant trop près du support.",
     "Pencher le buste à l'excès."
   ],
+  "sci": "Insiste sur le bas du mouvement : travailler le muscle en position étirée semble au moins aussi efficace pour le volume (méta-analyse, effet encore incertain).",
+  "ref": "wolf2023",
   "facile": "fentes_marchees",
   "dur": "pistol_assiste"
 }

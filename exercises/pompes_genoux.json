@@ -1,0 +1,24 @@
+{
+  "id": "pompes_genoux",
+  "name": "Pompes sur les genoux",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Pectoraux · Triceps",
+  "type": "reps",
+  "val": [8, 15, 25],
+  "tip": "Le corps reste aligné des genoux aux épaules : c'est une vraie pompe, avec moins de charge.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "À genoux, pose les mains un peu plus larges que les épaules et avance-les jusqu'à aligner genoux, bassin et épaules.",
+    "Serre le ventre et les fessiers, croise les chevilles si tu veux.",
+    "Descends la poitrine vers le sol, coudes à 45° du buste.",
+    "Repousse le sol jusqu'à tendre les bras."
+  ],
+  "err": [
+    "Laisser les fesses en arrière : les hanches doivent descendre avec la poitrine.",
+    "Raccourcir l'amplitude."
+  ],
+  "facile": "pompes_inclinees",
+  "dur": "pompes"
+}

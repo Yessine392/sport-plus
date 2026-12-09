@@ -1,0 +1,26 @@
+{
+  "id": "flexions_laterales_haltere",
+  "name": "Flexions latérales haltère",
+  "cat": "core",
+  "modes": "g",
+  "muscles": "Obliques",
+  "type": "reps",
+  "val": [10, 15, 20],
+  "kg": 8,
+  "tip": "Un seul haltère : avec deux, ils s'équilibrent et les obliques ne font plus rien.",
+  "img": [
+    "img/Dumbbell_Side_Bend/0.jpg",
+    "img/Dumbbell_Side_Bend/1.jpg"
+  ],
+  "src": "Dumbbell_Side_Bend",
+  "steps": [
+    "Debout, un haltère dans une main, l'autre main sur la hanche.",
+    "Incline le buste du côté de l'haltère, sans te pencher en avant.",
+    "Remonte et incline-toi légèrement de l'autre côté.",
+    "Termine la série, puis change de main."
+  ],
+  "err": [
+    "Tenir un haltère dans chaque main.",
+    "Tourner le buste."
+  ]
+}

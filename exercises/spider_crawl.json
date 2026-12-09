@@ -1,0 +1,25 @@
+{
+  "id": "spider_crawl",
+  "name": "Marche de l'araignée",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Gainage · Épaules · Hanches",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Tu avances au ras du sol, le genou vient chercher le coude à chaque pas.",
+  "img": [
+    "img/Spider_Crawl/0.jpg",
+    "img/Spider_Crawl/1.jpg"
+  ],
+  "src": "Spider_Crawl",
+  "steps": [
+    "Départ en position de pompe basse, coudes fléchis, corps près du sol.",
+    "Avance une main et amène le genou opposé vers le coude.",
+    "Enchaîne de l'autre côté en restant bas.",
+    "Avance de quelques pas, puis recule."
+  ],
+  "err": [
+    "Monter les fesses.",
+    "Se redresser sur les bras."
+  ]
+}

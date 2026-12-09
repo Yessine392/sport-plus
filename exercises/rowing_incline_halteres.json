@@ -1,0 +1,26 @@
+{
+  "id": "rowing_incline_halteres",
+  "name": "Rowing buste appuyé",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Milieu du dos · Dorsaux",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "kg": 8,
+  "tip": "Poitrine posée sur un banc incliné : impossible de tricher avec le dos.",
+  "img": [
+    "img/Dumbbell_Incline_Row/0.jpg",
+    "img/Dumbbell_Incline_Row/1.jpg"
+  ],
+  "src": "Dumbbell_Incline_Row",
+  "steps": [
+    "Allonge-toi à plat ventre sur un banc incliné, un haltère dans chaque main, bras tendus.",
+    "Serre les omoplates.",
+    "Tire les coudes vers l'arrière, le long du corps.",
+    "Marque une pause en haut, puis redescends lentement."
+  ],
+  "err": [
+    "Décoller la poitrine du banc.",
+    "Hausser les épaules."
+  ]
+}

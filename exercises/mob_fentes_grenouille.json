@@ -1,0 +1,25 @@
+{
+  "id": "mob_fentes_grenouille",
+  "name": "Fentes grenouille",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Hanches · Adducteurs",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "De la planche, les deux pieds viennent se poser à l'extérieur des mains.",
+  "img": [
+    "img/Groiners/0.jpg",
+    "img/Groiners/1.jpg"
+  ],
+  "src": "Groiners",
+  "steps": [
+    "Départ en planche, bras tendus.",
+    "Amène les deux pieds à l'extérieur des mains d'un petit saut, ou un pied après l'autre.",
+    "Laisse les hanches descendre une seconde, poitrine haute.",
+    "Renvoie les pieds en arrière et recommence."
+  ],
+  "err": [
+    "Arrondir le dos en position basse.",
+    "Aller trop vite pour profiter de l'ouverture."
+  ]
+}

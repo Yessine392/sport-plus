@@ -1,0 +1,26 @@
+{
+  "id": "shrugs_barre",
+  "name": "Shrugs barre",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Trapèzes",
+  "type": "reps",
+  "val": [10, 14, 20],
+  "kg": 20,
+  "tip": "Les épaules montent droit vers les oreilles, pause d'une seconde en haut.",
+  "img": [
+    "img/Barbell_Shrug/0.jpg",
+    "img/Barbell_Shrug/1.jpg"
+  ],
+  "src": "Barbell_Shrug",
+  "steps": [
+    "Debout, barre devant les cuisses, mains un peu plus larges que les épaules.",
+    "Bras tendus, buste droit.",
+    "Monte les épaules le plus haut possible, sans plier les coudes.",
+    "Tiens une seconde, puis redescends lentement."
+  ],
+  "err": [
+    "Faire rouler les épaules.",
+    "Avancer la tête."
+  ]
+}

@@ -22,6 +22,8 @@
     "Descendre trop bas sans échauffement.",
     "Rester le buste droit : la tension passe aux triceps."
   ],
+  "sci": "Insiste sur le bas du mouvement : travailler le muscle en position étirée semble au moins aussi efficace pour le volume (méta-analyse, effet encore incertain).",
+  "ref": "wolf2023",
   "facile": "dips_barres",
   "dur": "dips_anneaux"
 }

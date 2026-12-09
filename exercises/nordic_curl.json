@@ -6,6 +6,7 @@
   "muscles": "Ischios",
   "type": "reps",
   "val": [3, 6, 10],
+  "tempo": "Descente en 3 à 5 s",
   "tip": "Pieds bloqués, descends le plus lentement possible.",
   "img": [
     "img/Natural_Glute_Ham_Raise/0.jpg",
@@ -25,5 +26,7 @@
     "Casser le corps aux hanches.",
     "Tomber sans freiner la descente."
   ],
+  "sci": "Les programmes qui incluent cet exercice réduisent d'environ moitié les blessures aux ischio-jambiers (méta-analyse, 8 459 sportifs).",
+  "ref": "vandyk2019",
   "facile": "leg_curl_elastique"
 }

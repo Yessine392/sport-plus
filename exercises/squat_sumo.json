@@ -1,0 +1,23 @@
+{
+  "id": "squat_sumo",
+  "name": "Squat sumo",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Adducteurs · Fessiers · Quadriceps",
+  "type": "reps",
+  "val": [12, 20, 30],
+  "tip": "Pieds très écartés, pointes ouvertes : les genoux suivent les orteils.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Écarte les pieds à une fois et demie la largeur des épaules, pointes ouvertes à 45°.",
+    "Buste droit, mains jointes devant la poitrine.",
+    "Descends en poussant les genoux vers l'extérieur.",
+    "Remonte en serrant les fessiers."
+  ],
+  "err": [
+    "Laisser les genoux rentrer.",
+    "Pencher le buste vers l'avant."
+  ],
+  "facile": "fentes_laterales"
+}

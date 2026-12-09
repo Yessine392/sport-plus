@@ -6,6 +6,7 @@
   "muscles": "Full body",
   "type": "reps",
   "val": [8, 12, 18],
+  "tempo": "Explosif à la montée, retour contrôlé",
   "tip": "Squat et développé en un seul mouvement fluide.",
   "img": [
     "img/Kettlebell_Thruster/0.jpg",

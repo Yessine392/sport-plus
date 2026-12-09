@@ -1,0 +1,24 @@
+{
+  "id": "planche_commando",
+  "name": "Planche commando",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Gainage · Triceps · Épaules",
+  "type": "reps",
+  "val": [6, 12, 18],
+  "tip": "De la planche sur les coudes à la planche sur les mains, sans que le bassin danse.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Départ en planche sur les avant-bras, pieds un peu écartés.",
+    "Pose une main à la place du coude, puis l'autre, pour monter bras tendus.",
+    "Redescends un avant-bras après l'autre.",
+    "Change le bras qui commence à chaque répétition."
+  ],
+  "err": [
+    "Balancer le bassin d'un côté à l'autre.",
+    "Monter les fesses."
+  ],
+  "facile": "planche",
+  "dur": "hollow_hold"
+}

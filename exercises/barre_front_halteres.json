@@ -1,0 +1,26 @@
+{
+  "id": "barre_front_halteres",
+  "name": "Barre au front haltères",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Triceps",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "kg": 5,
+  "tip": "Les coudes pointent vers le plafond et n'en bougent plus.",
+  "img": [
+    "img/Lying_Dumbbell_Tricep_Extension/0.jpg",
+    "img/Lying_Dumbbell_Tricep_Extension/1.jpg"
+  ],
+  "src": "Lying_Dumbbell_Tricep_Extension",
+  "steps": [
+    "Allongé sur un banc ou au sol, haltères tendus au-dessus de la poitrine, paumes face à face.",
+    "Plie les coudes pour descendre les haltères de chaque côté de la tête.",
+    "Garde le haut des bras vertical.",
+    "Tends les bras pour revenir."
+  ],
+  "err": [
+    "Écarter les coudes.",
+    "Transformer le mouvement en pull-over en bougeant les épaules."
+  ]
+}

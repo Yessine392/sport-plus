@@ -6,6 +6,7 @@
   "muscles": "Explosivité",
   "type": "reps",
   "val": [4, 8, 14],
+  "tempo": "Explosif, réception amortie",
   "tip": "Amortis en fléchissant les coudes à la réception.",
   "img": [
     "img/Plyo_Push-up/0.jpg",
@@ -23,6 +24,5 @@
     "Atterrir bras tendus.",
     "Laisser le bassin s'affaisser au décollage."
   ],
-  "facile": "pompes_diamant",
-  "dur": "pompes_un_bras"
+  "facile": "pompes"
 }

@@ -22,7 +22,7 @@
     "Laisser le bassin s'affaisser.",
     "Écarter les coudes à 90° du buste."
   ],
-  "facile": "pompes_inclinees",
+  "facile": "pompes_genoux",
   "dur": "pompes_declinees",
   "move3d": {
     "prim": [

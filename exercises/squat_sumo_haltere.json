@@ -1,0 +1,27 @@
+{
+  "id": "squat_sumo_haltere",
+  "name": "Squat sumo haltère",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Adducteurs · Fessiers · Quadriceps",
+  "type": "reps",
+  "val": [10, 15, 20],
+  "kg": 12,
+  "tip": "Un haltère tenu à deux mains entre les jambes, buste droit.",
+  "img": [
+    "img/Plie_Dumbbell_Squat/0.jpg",
+    "img/Plie_Dumbbell_Squat/1.jpg"
+  ],
+  "src": "Plie_Dumbbell_Squat",
+  "steps": [
+    "Pieds très écartés, pointes ouvertes, un haltère tenu verticalement à bout de bras.",
+    "Buste droit, regard devant toi.",
+    "Descends en poussant les genoux vers l'extérieur jusqu'à ce que les cuisses soient parallèles au sol.",
+    "Remonte en poussant sur les talons."
+  ],
+  "err": [
+    "Arrondir le dos pour faire toucher l'haltère au sol.",
+    "Laisser les genoux rentrer."
+  ],
+  "facile": "squat_banc_halteres"
+}

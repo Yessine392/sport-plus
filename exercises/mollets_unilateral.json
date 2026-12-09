@@ -1,0 +1,24 @@
+{
+  "id": "mollets_unilateral",
+  "name": "Mollets une jambe",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Mollets",
+  "type": "reps",
+  "val": [8, 14, 20],
+  "tempo": "Montée 1 s · pause 1 s · descente 2 s",
+  "tip": "Sur une marche, une jambe à la fois : descends le talon bien sous le niveau de la marche.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Place l'avant d'un pied sur une marche, une main sur un appui.",
+    "Laisse descendre le talon le plus bas possible.",
+    "Monte sur la pointe aussi haut que tu peux.",
+    "Tiens une seconde, redescends en deux secondes ; change de jambe à la fin de la série."
+  ],
+  "err": [
+    "Rebondir en bas.",
+    "Plier le genou pour s'aider."
+  ],
+  "dur": "mollets_debout"
+}

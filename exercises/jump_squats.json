@@ -6,6 +6,7 @@
   "muscles": "Quadriceps · Explosivité",
   "type": "reps",
   "val": [8, 14, 20],
+  "tempo": "Explosif, réception amortie",
   "tip": "Réception souple, enchaîne directement dans le squat suivant.",
   "img": [
     "img/Freehand_Jump_Squat/0.jpg",
@@ -23,5 +24,7 @@
   "err": [
     "Atterrir jambes raides.",
     "Ne pas descendre en squat entre les sauts."
-  ]
+  ],
+  "sci": "Pense à « repousser le sol » plutôt qu'à contracter les cuisses : une consigne tournée vers l'extérieur augmente la force produite sur le moment (méta-analyse).",
+  "ref": "grgic2021"
 }

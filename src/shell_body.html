@@ -63,6 +63,15 @@
       <span style="color:var(--txt3);font-size:18px">›</span>
     </button>
 
+    <button class="gencard" style="margin-top:11px" onclick="openScience()">
+      <span class="gi">🔬</span>
+      <span style="flex:1">
+        <h4>La méthode</h4>
+        <p>Repos, effort, volume, étirements : ce que dit la recherche et comment l'app l'applique.</p>
+      </span>
+      <span style="color:var(--txt3);font-size:18px">›</span>
+    </button>
+
     <p class="note">Visuels et données issus de <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a> — domaine public (Unlicense). Animations © Gym visual — gymvisual.com, pour un usage personnel. Mannequin 3D : Écorché (Charleeh), BodyParts3D, Z-Anatomy — CC BY-SA 4.0. Cette app ne remplace pas un coach : en cas de douleur, arrête-toi.</p>
   </section>
 
@@ -93,9 +102,10 @@
     </div>
     <div class="sec-head"><h2 class="sec">7 derniers jours</h2><span class="eyebrow mut">Minutes</span></div>
     <div class="bars" id="bars"></div>
+    <p class="mnote" id="whonote"></p>
     <div class="sec-head"><h2 class="sec">Régularité</h2><span class="eyebrow mut">5 semaines</span></div>
     <div class="cal" id="cal"></div>
-    <div class="sec-head"><h2 class="sec">Groupes travaillés</h2><span class="eyebrow mut">7 jours</span></div>
+    <div class="sec-head"><h2 class="sec">Séries par groupe</h2><span class="eyebrow mut">7 jours</span></div>
     <div id="musc"></div>
     <div class="sec-head"><h2 class="sec">Records</h2></div>
     <div class="hist" id="recs"></div>
@@ -115,8 +125,8 @@
     <div class="optrow" id="setgoal"></div>
 
     <div class="sec-head"><h2 class="sec">Séance</h2></div>
-    <div class="tog"><div><div class="tl">Échauffement</div><div class="td">Ajoute 4 mouvements de mobilité au début</div></div><div class="sw on" data-k="warmup"></div></div>
-    <div class="tog"><div><div class="tl">Étirements</div><div class="td">Ajoute 4 étirements à la fin</div></div><div class="sw on" data-k="cooldown"></div></div>
+    <div class="tog"><div><div class="tl">Échauffement</div><div class="td">4 mobilisations au début. Recommandé ; se passe aussi d'un geste avant ou pendant la séance</div></div><div class="sw on" data-k="warmup"></div></div>
+    <div class="tog"><div><div class="tl">Étirements</div><div class="td">4 étirements à la fin. Facultatifs : utiles pour la souplesse, sans effet net sur les courbatures</div></div><div class="sw on" data-k="cooldown"></div></div>
     <div class="tog"><div><div class="tl">Signaux sonores</div><div class="td">Bips de décompte et de transition</div></div><div class="sw on" data-k="sound"></div></div>
     <div class="tog"><div><div class="tl">Coach vocal</div><div class="td">Annonce l'exercice, l'objectif et le repos à voix haute</div></div><div class="sw on" data-k="voice"></div></div>
     <div class="tog"><div><div class="tl">Vibrations</div><div class="td">Retour haptique sur mobile</div></div><div class="sw on" data-k="haptic"></div></div>
@@ -176,6 +186,7 @@
       <div class="m" id="ex-mus">—</div>
       <h2 id="ex-title">—</h2>
       <p class="tip" id="ex-tip">—</p>
+      <p class="tempo" id="ex-tempo" hidden></p>
     </div>
 
     <div class="target">
@@ -192,6 +203,7 @@
       </div>
     </div>
     <p class="loghint" id="loghint"></p>
+    <button class="skipph" id="skipphase" onclick="skipPhase()" hidden>Passer l'échauffement ›</button>
   </div>
 
   <div class="run-bot">
@@ -224,6 +236,14 @@
     <div class="tv" id="restv">20</div>
   </div>
   <div class="nextcard" id="rest-card"></div>
+  <div id="effrow" hidden>
+    <div class="optlab" style="margin:16px 0 8px">Cette série, c'était…</div>
+    <div class="optrow" style="justify-content:center;margin:0">
+      <button class="opt" data-e="1" onclick="rateEffort(1)">Facile</button>
+      <button class="opt" data-e="2" onclick="rateEffort(2)">Bien dosé</button>
+      <button class="opt" data-e="3" onclick="rateEffort(3)">À fond</button>
+    </div>
+  </div>
   <div class="acts">
     <button class="btn btn-acc btn-sm" onclick="skipRest()">Passer le repos</button>
     <button class="btn btn-gh btn-sm" onclick="addRest(15)">+ 15 secondes</button>

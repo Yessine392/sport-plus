@@ -24,8 +24,10 @@
     "Laisser les genoux rentrer vers l'intérieur.",
     "Décoller les talons."
   ],
+  "sci": "Pense à « repousser le sol » plutôt qu'à contracter les cuisses : une consigne tournée vers l'extérieur augmente la force produite sur le moment (méta-analyse).",
+  "ref": "grgic2021",
   "facile": "wall_sit",
-  "dur": "fentes_marchees",
+  "dur": "fentes_arriere",
   "move3d": {
     "prim": [
       "quads",

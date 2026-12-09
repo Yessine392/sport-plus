@@ -1,0 +1,23 @@
+{
+  "id": "bird_dog",
+  "name": "Bird dog",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Gainage · Lombaires · Fessiers",
+  "type": "reps",
+  "val": [8, 14, 20],
+  "tip": "Bras et jambe opposés s'allongent ; un verre d'eau posé sur le dos ne tomberait pas.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+    "Tends un bras devant toi et la jambe opposée derrière, jusqu'à l'horizontale.",
+    "Tiens deux secondes sans laisser le bassin tourner.",
+    "Ramène, puis change de côté."
+  ],
+  "err": [
+    "Cambrer le dos en levant la jambe trop haut.",
+    "Laisser le bassin basculer sur le côté."
+  ],
+  "dur": "dead_bug"
+}

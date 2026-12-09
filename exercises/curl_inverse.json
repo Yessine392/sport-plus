@@ -1,0 +1,26 @@
+{
+  "id": "curl_inverse",
+  "name": "Curl inversé barre",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Avant-bras · Brachial",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "kg": 10,
+  "tip": "Paumes vers le sol : plus léger qu'un curl classique, redoutable pour les avant-bras.",
+  "img": [
+    "img/Reverse_Barbell_Curl/0.jpg",
+    "img/Reverse_Barbell_Curl/1.jpg"
+  ],
+  "src": "Reverse_Barbell_Curl",
+  "steps": [
+    "Debout, barre tenue en pronation, mains à largeur d'épaules.",
+    "Coudes collés au buste.",
+    "Monte la barre vers les épaules sans casser les poignets.",
+    "Redescends en contrôle jusqu'à tendre les bras."
+  ],
+  "err": [
+    "Laisser les poignets se plier.",
+    "Écarter les coudes."
+  ]
+}

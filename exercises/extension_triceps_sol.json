@@ -1,0 +1,25 @@
+{
+  "id": "extension_triceps_sol",
+  "name": "Extension triceps au poids du corps",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Triceps",
+  "type": "reps",
+  "val": [5, 10, 16],
+  "tip": "Seuls les coudes plient : le front descend vers le support, le corps reste en planche.",
+  "img": [
+    "img/Body_Tricep_Press/0.jpg",
+    "img/Body_Tricep_Press/1.jpg"
+  ],
+  "src": "Body_Tricep_Press",
+  "steps": [
+    "Pose les mains à largeur d'épaules sur un rebord solide à hauteur de poitrine (table, barre basse).",
+    "Recule les pieds, corps aligné, bras tendus.",
+    "Plie les coudes pour amener le front vers le support, sans les écarter.",
+    "Tends les bras pour revenir."
+  ],
+  "err": [
+    "Laisser les coudes s'ouvrir.",
+    "Fléchir les hanches pour s'alléger."
+  ]
+}

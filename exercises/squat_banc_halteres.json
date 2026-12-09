@@ -1,0 +1,27 @@
+{
+  "id": "squat_banc_halteres",
+  "name": "Squat sur banc haltères",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [10, 15, 20],
+  "kg": 8,
+  "tip": "Le banc donne la profondeur : effleure-le, ne t'assieds pas.",
+  "img": [
+    "img/Dumbbell_Squat_To_A_Bench/0.jpg",
+    "img/Dumbbell_Squat_To_A_Bench/1.jpg"
+  ],
+  "src": "Dumbbell_Squat_To_A_Bench",
+  "steps": [
+    "Debout dos à un banc, un haltère dans chaque main, pieds à largeur d'épaules.",
+    "Descends en reculant les fesses, buste droit.",
+    "Effleure le banc sans t'y poser.",
+    "Remonte en poussant sur tout le pied."
+  ],
+  "err": [
+    "S'asseoir et se relâcher sur le banc.",
+    "Laisser les genoux rentrer."
+  ],
+  "dur": "squat_sumo_haltere"
+}

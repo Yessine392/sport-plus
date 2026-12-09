@@ -25,5 +25,8 @@
     "Arrondir le dos.",
     "Plier les genoux comme pour un squat."
   ],
+  "sci": "Insiste sur le bas du mouvement : travailler le muscle en position étirée semble au moins aussi efficace pour le volume (méta-analyse, effet encore incertain).",
+  "ref": "wolf2023",
+  "facile": "souleve_jambes_tendues",
   "dur": "souleve_de_terre"
 }

@@ -1,0 +1,26 @@
+{
+  "id": "developpe_un_bras",
+  "name": "Développé épaules un bras",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Épaules · Gainage",
+  "type": "reps",
+  "val": [6, 10, 14],
+  "kg": 8,
+  "tip": "Un seul bras pousse : le tronc doit empêcher le buste de pencher.",
+  "img": [
+    "img/Dumbbell_One-Arm_Shoulder_Press/0.jpg",
+    "img/Dumbbell_One-Arm_Shoulder_Press/1.jpg"
+  ],
+  "src": "Dumbbell_One-Arm_Shoulder_Press",
+  "steps": [
+    "Debout ou assis, un haltère à hauteur d'épaule, paume vers l'avant.",
+    "Serre le ventre et les fessiers, l'autre main sur la hanche.",
+    "Pousse l'haltère à la verticale jusqu'à tendre le bras.",
+    "Redescends en contrôle ; change de bras à la fin de la série."
+  ],
+  "err": [
+    "Pencher le buste du côté opposé.",
+    "Cambrer le dos."
+  ]
+}

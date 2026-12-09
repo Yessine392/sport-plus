@@ -24,5 +24,7 @@
   "err": [
     "Avancer les coudes : les bras doivent rester à la verticale.",
     "Décoller les épaules du dossier."
-  ]
+  ],
+  "sci": "Insiste sur le bas du mouvement : travailler le muscle en position étirée semble au moins aussi efficace pour le volume (méta-analyse, effet encore incertain).",
+  "ref": "wolf2023"
 }

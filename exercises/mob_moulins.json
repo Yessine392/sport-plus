@@ -1,0 +1,25 @@
+{
+  "id": "mob_moulins",
+  "name": "Moulins au sol",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Hanches · Bas du dos",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "Allongé, bras en croix : la jambe traverse le corps vers la main opposée.",
+  "img": [
+    "img/Windmills/0.jpg",
+    "img/Windmills/1.jpg"
+  ],
+  "src": "Windmills",
+  "steps": [
+    "Allonge-toi sur le dos, bras en croix, jambes tendues.",
+    "Lève une jambe et amène-la vers la main opposée.",
+    "Garde les deux épaules au sol.",
+    "Reviens et change de jambe, en rythme."
+  ],
+  "err": [
+    "Décoller l'épaule opposée.",
+    "Forcer l'amplitude dès les premières répétitions."
+  ]
+}

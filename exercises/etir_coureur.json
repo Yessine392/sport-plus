@@ -1,0 +1,27 @@
+{
+  "id": "etir_coureur",
+  "name": "Étirement du coureur",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Ischios · Mollets",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Jambe avant tendue, talon au sol, le buste se penche dos plat.",
+  "img": [
+    "img/Runners_Stretch/0.jpg",
+    "img/Runners_Stretch/1.jpg"
+  ],
+  "src": "Runners_Stretch",
+  "steps": [
+    "Depuis une fente, pose le genou arrière au sol.",
+    "Recule les hanches pour tendre la jambe avant, talon au sol, pointe vers toi.",
+    "Penche le buste dos plat, mains de chaque côté du pied.",
+    "Tiens en respirant ; change de jambe à mi-temps."
+  ],
+  "err": [
+    "Arrondir le dos.",
+    "Verrouiller le genou en force."
+  ],
+  "sci": "Tenu moins de 60 s par muscle, un étirement n'a qu'un effet négligeable sur la force (1 à 2 %) ; au-delà, la baisse devient nette (4 à 7,5 %).",
+  "ref": "chaabene2019"
+}

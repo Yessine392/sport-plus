@@ -6,6 +6,7 @@
   "muscles": "Explosivité",
   "type": "reps",
   "val": [6, 12, 18],
+  "tempo": "Explosif, réception amortie",
   "tip": "Monte haut, redescends en marchant pour épargner les genoux.",
   "img": [
     "img/Box_Jump_Multiple_Response/0.jpg",
@@ -22,5 +23,5 @@
     "Atterrir sur le bord du support, talons dans le vide.",
     "Laisser les genoux rentrer à la réception."
   ],
-  "facile": "step_up"
+  "facile": "step_up_genou"
 }

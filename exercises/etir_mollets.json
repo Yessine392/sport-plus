@@ -24,5 +24,7 @@
   "err": [
     "Décoller le talon arrière.",
     "Tourner le pied arrière vers l'extérieur."
-  ]
+  ],
+  "sci": "Tenu moins de 60 s par muscle, un étirement n'a qu'un effet négligeable sur la force (1 à 2 %) ; au-delà, la baisse devient nette (4 à 7,5 %).",
+  "ref": "chaabene2019"
 }

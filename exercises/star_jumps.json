@@ -6,6 +6,7 @@
   "muscles": "Cardio · Explosivité",
   "type": "reps",
   "val": [8, 14, 20],
+  "tempo": "Explosif, réception amortie",
   "tip": "Explose en étoile, atterris groupé et souple.",
   "img": [
     "img/Star_Jump/0.jpg",

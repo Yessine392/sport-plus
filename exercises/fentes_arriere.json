@@ -1,0 +1,24 @@
+{
+  "id": "fentes_arriere",
+  "name": "Fentes arrière",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [10, 16, 24],
+  "tip": "Le pas en arrière ménage les genoux : la variante de fente à apprendre en premier.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, pieds à largeur de hanches, mains sur les hanches.",
+    "Recule un pied d'un grand pas et pose l'avant du pied.",
+    "Descends à la verticale jusqu'à ce que le genou arrière frôle le sol.",
+    "Pousse sur le talon avant pour revenir, puis change de jambe."
+  ],
+  "err": [
+    "Laisser le genou avant rentrer vers l'intérieur.",
+    "Pencher le buste."
+  ],
+  "facile": "squats",
+  "dur": "fentes_marchees"
+}

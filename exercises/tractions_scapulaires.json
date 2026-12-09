@@ -23,5 +23,6 @@
     "Plier les coudes.",
     "Hausser les épaules en bas du mouvement."
   ],
-  "dur": "tractions_elastique"
+  "facile": "suspension_barre",
+  "dur": "tractions_negatives"
 }

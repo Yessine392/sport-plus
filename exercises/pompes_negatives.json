@@ -1,0 +1,24 @@
+{
+  "id": "pompes_negatives",
+  "name": "Pompes négatives",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Pectoraux · Triceps",
+  "type": "reps",
+  "val": [4, 6, 10],
+  "tempo": "Descente en 5 s, remontée libre",
+  "tip": "Seule la descente compte : cinq secondes pour toucher le sol, puis remonte comme tu veux.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Place-toi en planche, bras tendus, corps gainé.",
+    "Descends le plus lentement possible, en comptant jusqu'à cinq.",
+    "Pose la poitrine au sol.",
+    "Remonte en t'aidant des genoux et recommence."
+  ],
+  "err": [
+    "Tomber dans les derniers centimètres.",
+    "Laisser le bassin toucher le sol avant la poitrine."
+  ],
+  "dur": "pompes_genoux"
+}

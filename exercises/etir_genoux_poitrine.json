@@ -1,0 +1,27 @@
+{
+  "id": "etir_genoux_poitrine",
+  "name": "Genoux à la poitrine",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Bas du dos · Fessiers",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Les mains passent sous les genoux, pas dessus.",
+  "img": [
+    "img/Hug_Knees_To_Chest/0.jpg",
+    "img/Hug_Knees_To_Chest/1.jpg"
+  ],
+  "src": "Hug_Knees_To_Chest",
+  "steps": [
+    "Allongé sur le dos, ramène les deux genoux vers la poitrine.",
+    "Passe les mains derrière les cuisses.",
+    "Tire doucement les genoux vers les épaules.",
+    "Respire lentement, laisse le bas du dos s'arrondir."
+  ],
+  "err": [
+    "Tirer sur le dessus des genoux.",
+    "Décoller la tête."
+  ],
+  "sci": "Tenu moins de 60 s par muscle, un étirement n'a qu'un effet négligeable sur la force (1 à 2 %) ; au-delà, la baisse devient nette (4 à 7,5 %).",
+  "ref": "chaabene2019"
+}

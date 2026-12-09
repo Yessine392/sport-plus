@@ -23,7 +23,7 @@
     "Laisser les coudes partir vers les oreilles.",
     "Ne faire que des demi-répétitions."
   ],
-  "dur": "pompes_serrees",
+  "facile": "pompes_genoux",
   "move3d": {
     "prim": [
       "chest"

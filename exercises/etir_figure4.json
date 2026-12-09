@@ -1,0 +1,27 @@
+{
+  "id": "etir_figure4",
+  "name": "Étirement du piriforme",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Fessiers profonds",
+  "type": "time",
+  "val": [25, 30, 40],
+  "tip": "Allongé, cheville sur le genou opposé : tire les deux jambes vers toi.",
+  "img": [
+    "img/Ankle_On_The_Knee/0.jpg",
+    "img/Ankle_On_The_Knee/1.jpg"
+  ],
+  "src": "Ankle_On_The_Knee",
+  "steps": [
+    "Allongé sur le dos, genoux fléchis, pieds au sol.",
+    "Pose une cheville sur le genou opposé.",
+    "Attrape la cuisse de la jambe du dessous et ramène-la vers la poitrine.",
+    "Relâche la nuque ; change de côté à mi-temps."
+  ],
+  "err": [
+    "Décoller la tête et crisper la nuque.",
+    "Forcer par à-coups."
+  ],
+  "sci": "Tenu moins de 60 s par muscle, un étirement n'a qu'un effet négligeable sur la force (1 à 2 %) ; au-delà, la baisse devient nette (4 à 7,5 %).",
+  "ref": "chaabene2019"
+}

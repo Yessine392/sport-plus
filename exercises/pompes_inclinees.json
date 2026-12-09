@@ -23,7 +23,7 @@
     "Casser le corps aux hanches.",
     "Poser les mains trop haut par rapport à la poitrine."
   ],
-  "dur": "pompes",
+  "dur": "pompes_genoux",
   "move3d": {
     "prim": [
       "chest"

@@ -1,0 +1,23 @@
+{
+  "id": "suspension_barre",
+  "name": "Suspension à la barre",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Grip · Épaules",
+  "type": "time",
+  "val": [15, 30, 50],
+  "tip": "Suspendu bras tendus : la base de toutes les tractions, et un bon test de poigne.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Saisis la barre en pronation, mains à largeur d'épaules.",
+    "Laisse-toi pendre, bras tendus, pieds décollés.",
+    "Garde les épaules actives, légèrement tirées vers le bas.",
+    "Respire calmement jusqu'à la fin du temps."
+  ],
+  "err": [
+    "S'affaisser dans les épaules, oreilles contre les bras.",
+    "Se balancer."
+  ],
+  "dur": "tractions_scapulaires"
+}

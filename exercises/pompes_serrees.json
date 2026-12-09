@@ -22,7 +22,9 @@
     "Écarter les coudes.",
     "Laisser le bassin descendre."
   ],
-  "facile": "pompes_larges",
+  "sci": "Mains rapprochées, triceps et pectoraux s'activent davantage que dans les autres variantes de pompes (étude EMG sur un petit groupe).",
+  "ref": "marcolin2015",
+  "facile": "pompes_inclinees_serrees",
   "dur": "pompes_diamant",
   "move3d": {
     "prim": [

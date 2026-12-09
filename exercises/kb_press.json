@@ -1,0 +1,26 @@
+{
+  "id": "kb_press",
+  "name": "Développé kettlebells",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Épaules · Triceps",
+  "type": "reps",
+  "val": [6, 10, 14],
+  "kg": 8,
+  "tip": "Poignets droits, avant-bras verticaux, fessiers serrés.",
+  "img": [
+    "img/Two-Arm_Kettlebell_Military_Press/0.jpg",
+    "img/Two-Arm_Kettlebell_Military_Press/1.jpg"
+  ],
+  "src": "Two-Arm_Kettlebell_Military_Press",
+  "steps": [
+    "Amène les deux kettlebells aux épaules, coudes près du corps, poignets droits.",
+    "Serre le ventre et les fessiers.",
+    "Pousse les kettlebells au-dessus de la tête jusqu'à tendre les bras.",
+    "Redescends en contrôle jusqu'aux épaules."
+  ],
+  "err": [
+    "Cambrer le bas du dos.",
+    "Laisser les poignets se casser vers l'arrière."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "halo_kb",
+  "name": "Halo kettlebell",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Épaules · Mobilité · Gainage",
+  "type": "reps",
+  "val": [6, 10, 14],
+  "kg": 6,
+  "tip": "La kettlebell tourne autour de la tête ; les côtes restent basses.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, tiens la kettlebell à l'envers par les côtés de la poignée, devant la poitrine.",
+    "Serre le ventre et les fessiers.",
+    "Fais-la tourner lentement autour de la tête en la gardant près du crâne.",
+    "Reviens devant la poitrine, puis repars dans l'autre sens."
+  ],
+  "err": [
+    "Bouger la tête pour laisser passer la charge.",
+    "Cambrer le dos."
+  ]
+}

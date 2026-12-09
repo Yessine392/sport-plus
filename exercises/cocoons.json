@@ -1,0 +1,26 @@
+{
+  "id": "cocoons",
+  "name": "Cocons",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Abdominaux complets",
+  "type": "reps",
+  "val": [8, 14, 22],
+  "tip": "Tu te refermes comme un cocon, puis tu t'allonges sans rien reposer.",
+  "img": [
+    "img/Cocoons/0.jpg",
+    "img/Cocoons/1.jpg"
+  ],
+  "src": "Cocoons",
+  "steps": [
+    "Allongé sur le dos, jambes tendues, bras tendus derrière la tête.",
+    "Ramène les genoux vers la poitrine en décollant le bassin.",
+    "En même temps, amène les bras vers les tibias en décollant les épaules.",
+    "Rallonge-toi lentement, talons et mains juste au-dessus du sol."
+  ],
+  "err": [
+    "Tirer sur la nuque.",
+    "Creuser le dos en s'allongeant."
+  ],
+  "facile": "bottoms_up"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "pompes_inclinees_serrees",
+  "name": "Pompes inclinées serrées",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Triceps · Pectoraux",
+  "type": "reps",
+  "val": [8, 14, 22],
+  "tip": "Mains côte à côte sur un support : les triceps travaillent, la charge reste légère.",
+  "img": [
+    "img/Incline_Push-Up_Close-Grip/0.jpg",
+    "img/Incline_Push-Up_Close-Grip/1.jpg"
+  ],
+  "src": "Incline_Push-Up_Close-Grip",
+  "steps": [
+    "Pose les mains l'une près de l'autre sur une table ou un banc.",
+    "Recule les pieds jusqu'à aligner tout le corps.",
+    "Descends la poitrine vers les mains, coudes le long des côtes.",
+    "Repousse jusqu'à tendre les bras."
+  ],
+  "err": [
+    "Écarter les coudes.",
+    "Casser le corps aux hanches."
+  ],
+  "sci": "Mains rapprochées, triceps et pectoraux s'activent davantage que dans les autres variantes de pompes (étude EMG sur un petit groupe).",
+  "ref": "marcolin2015",
+  "dur": "pompes_serrees"
+}

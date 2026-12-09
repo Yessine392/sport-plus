@@ -1,0 +1,26 @@
+{
+  "id": "marche_fermier",
+  "name": "Marche du fermier",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Grip · Trapèzes · Gainage",
+  "type": "time",
+  "val": [20, 35, 50],
+  "kg": 16,
+  "tip": "Deux charges lourdes, des petits pas, le buste grand et droit.",
+  "img": [
+    "img/Farmers_Walk/0.jpg",
+    "img/Farmers_Walk/1.jpg"
+  ],
+  "src": "Farmers_Walk",
+  "steps": [
+    "Place une charge lourde de chaque côté et soulève-les en poussant sur les jambes, dos plat.",
+    "Tiens-toi droit, épaules basses, ventre serré.",
+    "Avance à petits pas réguliers.",
+    "Repose les charges en pliant les jambes à la fin du temps."
+  ],
+  "err": [
+    "Pencher le buste vers l'avant.",
+    "Laisser les charges balancer."
+  ]
+}

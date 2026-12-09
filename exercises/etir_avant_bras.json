@@ -1,0 +1,27 @@
+{
+  "id": "etir_avant_bras",
+  "name": "Étirement avant-bras",
+  "cat": "mob",
+  "modes": "hsg",
+  "muscles": "Avant-bras · Poignets",
+  "type": "time",
+  "val": [20, 25, 30],
+  "tip": "À genoux, paumes au sol, doigts pointés vers les genoux.",
+  "img": [
+    "img/Kneeling_Forearm_Stretch/0.jpg",
+    "img/Kneeling_Forearm_Stretch/1.jpg"
+  ],
+  "src": "Kneeling_Forearm_Stretch",
+  "steps": [
+    "À genoux, pose les paumes à plat devant toi, doigts tournés vers les genoux.",
+    "Garde les bras tendus.",
+    "Recule doucement les fesses vers les talons.",
+    "Arrête-toi dès que l'étirement est net, et respire."
+  ],
+  "err": [
+    "Décoller les paumes.",
+    "Forcer sur des poignets douloureux."
+  ],
+  "sci": "Tenu moins de 60 s par muscle, un étirement n'a qu'un effet négligeable sur la force (1 à 2 %) ; au-delà, la baisse devient nette (4 à 7,5 %).",
+  "ref": "chaabene2019"
+}

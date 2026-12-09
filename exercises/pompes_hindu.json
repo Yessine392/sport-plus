@@ -1,0 +1,22 @@
+{
+  "id": "pompes_hindu",
+  "name": "Pompes hindoues",
+  "cat": "push",
+  "modes": "hsg",
+  "muscles": "Épaules · Pectoraux · Mobilité",
+  "type": "reps",
+  "val": [5, 10, 16],
+  "tip": "Un mouvement en vague : tu plonges entre les mains, puis tu ouvres la poitrine.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Départ en V inversé, hanches hautes, pieds plus écartés que le bassin.",
+    "Plonge la tête puis la poitrine entre les mains, en rasant le sol.",
+    "Termine bras tendus, poitrine ouverte, hanches près du sol.",
+    "Repousse les hanches vers le haut pour revenir en V inversé."
+  ],
+  "err": [
+    "Écraser le bas du dos en position haute.",
+    "Aller vite : le mouvement doit rester fluide."
+  ]
+}

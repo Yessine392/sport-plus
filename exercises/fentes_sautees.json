@@ -6,6 +6,7 @@
   "muscles": "Quadriceps · Explosivité",
   "type": "reps",
   "val": [6, 12, 18],
+  "tempo": "Explosif, réception amortie",
   "tip": "Réception silencieuse : si tu fais du bruit, tu n'amortis pas assez.",
   "img": [
     "img/Split_Jump/0.jpg",

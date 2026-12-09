@@ -1,0 +1,25 @@
+{
+  "id": "rotation_externe_elastique",
+  "name": "Rotation externe élastique",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Coiffe des rotateurs",
+  "type": "reps",
+  "val": [12, 15, 20],
+  "tip": "Le coude reste collé aux côtes : c'est l'avant-bras qui pivote, lentement.",
+  "img": [
+    "img/External_Rotation_with_Band/0.jpg",
+    "img/External_Rotation_with_Band/1.jpg"
+  ],
+  "src": "External_Rotation_with_Band",
+  "steps": [
+    "Fixe l'élastique à hauteur du coude et place-toi de profil.",
+    "Attrape-le avec la main la plus éloignée, coude plié à 90° et collé au flanc.",
+    "Fais pivoter l'avant-bras vers l'extérieur sans décoller le coude.",
+    "Reviens lentement, termine la série puis change de côté."
+  ],
+  "err": [
+    "Décoller le coude du corps.",
+    "Prendre un élastique trop dur et tourner le buste."
+  ]
+}

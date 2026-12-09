@@ -1,0 +1,26 @@
+{
+  "id": "dc_incline_barre",
+  "name": "Développé incliné barre",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Haut des pectoraux · Épaules",
+  "type": "reps",
+  "val": [6, 10, 12],
+  "kg": 20,
+  "tip": "Banc à 30°, la barre descend sur le haut de la poitrine.",
+  "img": [
+    "img/Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg",
+    "img/Barbell_Incline_Bench_Press_-_Medium_Grip/1.jpg"
+  ],
+  "src": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+  "steps": [
+    "Allonge-toi sur un banc incliné à 30° environ, omoplates serrées.",
+    "Saisis la barre un peu plus large que les épaules et décroche-la bras tendus.",
+    "Descends-la en contrôle jusqu'au haut de la poitrine.",
+    "Repousse jusqu'à tendre les bras, sans décoller les fesses."
+  ],
+  "err": [
+    "Incliner le banc au-delà de 45°.",
+    "Faire rebondir la barre sur la poitrine."
+  ]
+}

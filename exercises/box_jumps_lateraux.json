@@ -6,6 +6,7 @@
   "muscles": "Explosivité latérale",
   "type": "reps",
   "val": [6, 10, 16],
+  "tempo": "Explosif, réception amortie",
   "tip": "Travaille la puissance de côté, souvent négligée.",
   "img": [
     "img/Lateral_Box_Jump/0.jpg",

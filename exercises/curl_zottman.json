@@ -1,0 +1,26 @@
+{
+  "id": "curl_zottman",
+  "name": "Curl Zottman",
+  "cat": "pull",
+  "modes": "g",
+  "muscles": "Biceps · Avant-bras",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "kg": 5,
+  "tip": "Monte paumes vers le haut, tourne les poignets, redescends paumes vers le bas.",
+  "img": [
+    "img/Zottman_Curl/0.jpg",
+    "img/Zottman_Curl/1.jpg"
+  ],
+  "src": "Zottman_Curl",
+  "steps": [
+    "Debout, haltères le long du corps, paumes vers l'avant.",
+    "Monte les haltères vers les épaules, coudes au corps.",
+    "En haut, tourne les poignets pour amener les paumes vers le sol.",
+    "Redescends lentement dans cette position, puis retourne les mains en bas."
+  ],
+  "err": [
+    "Bâcler la descente : c'est elle qui travaille les avant-bras.",
+    "Balancer le buste."
+  ]
+}

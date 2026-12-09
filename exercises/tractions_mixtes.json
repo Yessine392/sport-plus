@@ -1,0 +1,25 @@
+{
+  "id": "tractions_mixtes",
+  "name": "Tractions prise mixte",
+  "cat": "pull",
+  "modes": "sg",
+  "muscles": "Dorsaux · Biceps",
+  "type": "reps",
+  "val": [3, 7, 12],
+  "tip": "Une main en pronation, l'autre en supination : inverse à chaque série.",
+  "img": [
+    "img/Mixed_Grip_Chin/0.jpg",
+    "img/Mixed_Grip_Chin/1.jpg"
+  ],
+  "src": "Mixed_Grip_Chin",
+  "steps": [
+    "Saisis la barre un peu plus large que les épaules, une paume vers l'avant, l'autre vers toi.",
+    "Départ bras tendus, épaules engagées.",
+    "Tire jusqu'à passer le menton au-dessus de la barre, sans tourner le buste.",
+    "Redescends en contrôle et inverse les mains à la série suivante."
+  ],
+  "err": [
+    "Laisser le corps pivoter.",
+    "Garder toujours la même main en supination."
+  ]
+}

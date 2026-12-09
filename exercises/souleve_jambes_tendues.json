@@ -1,0 +1,29 @@
+{
+  "id": "souleve_jambes_tendues",
+  "name": "Soulevé jambes tendues haltères",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Ischios · Fessiers",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "kg": 10,
+  "tip": "Les hanches reculent, les haltères rasent les jambes, les ischios s'étirent.",
+  "img": [
+    "img/Stiff-Legged_Dumbbell_Deadlift/0.jpg",
+    "img/Stiff-Legged_Dumbbell_Deadlift/1.jpg"
+  ],
+  "src": "Stiff-Legged_Dumbbell_Deadlift",
+  "steps": [
+    "Debout, haltères devant les cuisses, genoux à peine fléchis.",
+    "Recule les hanches en gardant le dos plat.",
+    "Descends les haltères le long des jambes jusqu'à sentir l'étirement à l'arrière des cuisses.",
+    "Remonte en ramenant les hanches vers l'avant."
+  ],
+  "err": [
+    "Arrondir le dos pour descendre plus bas.",
+    "Plier davantage les genoux en cours de route."
+  ],
+  "sci": "Insiste sur le bas du mouvement : travailler le muscle en position étirée semble au moins aussi efficace pour le volume (méta-analyse, effet encore incertain).",
+  "ref": "wolf2023",
+  "dur": "souleve_terre_roumain"
+}

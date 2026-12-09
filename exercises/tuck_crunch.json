@@ -1,0 +1,25 @@
+{
+  "id": "tuck_crunch",
+  "name": "Crunch jambes levées",
+  "cat": "core",
+  "modes": "hsg",
+  "muscles": "Abdominaux",
+  "type": "reps",
+  "val": [12, 20, 30],
+  "tip": "Genoux à 90° au-dessus des hanches : le bas du dos reste plaqué tout seul.",
+  "img": [
+    "img/Tuck_Crunch/0.jpg",
+    "img/Tuck_Crunch/1.jpg"
+  ],
+  "src": "Tuck_Crunch",
+  "steps": [
+    "Allongé sur le dos, monte les cuisses à la verticale, genoux fléchis, chevilles croisées.",
+    "Mains de chaque côté de la tête.",
+    "Décolle les omoplates en expirant.",
+    "Redescends lentement sans reposer la tête."
+  ],
+  "err": [
+    "Tirer sur la nuque.",
+    "Balancer les jambes."
+  ]
+}

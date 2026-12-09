@@ -1,0 +1,28 @@
+{
+  "id": "mollets_barre",
+  "name": "Mollets debout barre",
+  "cat": "legs",
+  "modes": "g",
+  "muscles": "Mollets",
+  "type": "reps",
+  "val": [12, 18, 25],
+  "kg": 20,
+  "tempo": "Montée 1 s · pause 1 s · descente 2 s",
+  "tip": "Barre sur le dos, monte haut, redescends lentement.",
+  "img": [
+    "img/Standing_Barbell_Calf_Raise/0.jpg",
+    "img/Standing_Barbell_Calf_Raise/1.jpg"
+  ],
+  "src": "Standing_Barbell_Calf_Raise",
+  "steps": [
+    "Barre posée sur le haut du dos, pieds à largeur de hanches, avant-pieds sur une cale si possible.",
+    "Jambes tendues, ventre serré.",
+    "Monte le plus haut possible sur la pointe des pieds.",
+    "Tiens une seconde, puis redescends en deux secondes."
+  ],
+  "err": [
+    "Rebondir en bas.",
+    "Plier les genoux."
+  ],
+  "facile": "mollets_debout"
+}

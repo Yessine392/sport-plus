@@ -1,0 +1,28 @@
+{
+  "id": "ecartes_inclines",
+  "name": "Écartés inclinés",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Haut des pectoraux",
+  "type": "reps",
+  "val": [10, 14, 18],
+  "kg": 6,
+  "tip": "Banc à 30° maximum, coudes à peine fléchis, grand arc de cercle.",
+  "img": [
+    "img/Incline_Dumbbell_Flyes/0.jpg",
+    "img/Incline_Dumbbell_Flyes/1.jpg"
+  ],
+  "src": "Incline_Dumbbell_Flyes",
+  "steps": [
+    "Allongé sur un banc incliné, haltères tendus au-dessus de la poitrine, paumes face à face.",
+    "Coudes légèrement fléchis et figés, ouvre les bras sur les côtés.",
+    "Descends jusqu'à sentir l'étirement des pectoraux.",
+    "Remonte par le même arc de cercle."
+  ],
+  "err": [
+    "Plier les coudes à la descente et pousser comme un développé.",
+    "Descendre trop bas avec une charge lourde."
+  ],
+  "sci": "Insiste sur le bas du mouvement : travailler le muscle en position étirée semble au moins aussi efficace pour le volume (méta-analyse, effet encore incertain).",
+  "ref": "wolf2023"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "dc_prise_neutre",
+  "name": "Développé couché prise neutre",
+  "cat": "push",
+  "modes": "g",
+  "muscles": "Pectoraux · Triceps",
+  "type": "reps",
+  "val": [8, 12, 15],
+  "kg": 10,
+  "tip": "Paumes face à face : la position la plus confortable pour les épaules.",
+  "img": [
+    "img/Dumbbell_Bench_Press_with_Neutral_Grip/0.jpg",
+    "img/Dumbbell_Bench_Press_with_Neutral_Grip/1.jpg"
+  ],
+  "src": "Dumbbell_Bench_Press_with_Neutral_Grip",
+  "steps": [
+    "Allongé sur un banc, un haltère dans chaque main, paumes face à face, bras tendus.",
+    "Omoplates serrées, pieds à plat.",
+    "Descends les haltères le long des côtes, coudes près du corps.",
+    "Repousse jusqu'à l'extension."
+  ],
+  "err": [
+    "Laisser les poignets partir en arrière.",
+    "Décoller les épaules du banc en haut."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "sauts_longueur",
+  "name": "Sauts en longueur",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Explosivité · Jambes",
+  "type": "reps",
+  "val": [5, 8, 12],
+  "tempo": "Explosif, réception tenue 1 s",
+  "tip": "Un grand élan des bras, un saut le plus loin possible, une réception stable.",
+  "img": [
+    "img/Standing_Long_Jump/0.jpg",
+    "img/Standing_Long_Jump/1.jpg"
+  ],
+  "src": "Standing_Long_Jump",
+  "steps": [
+    "Pieds à largeur d'épaules, descends en quart de squat, bras en arrière.",
+    "Lance les bras vers l'avant et saute le plus loin possible.",
+    "Atterris sur les deux pieds en amortissant, sans tomber vers l'avant.",
+    "Fais demi-tour et repars."
+  ],
+  "err": [
+    "Atterrir jambes tendues.",
+    "Enchaîner sans stabiliser la réception."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "copenhague",
+  "name": "Planche Copenhague",
+  "cat": "legs",
+  "modes": "hsg",
+  "muscles": "Adducteurs · Obliques",
+  "type": "time",
+  "val": [10, 20, 35],
+  "tip": "Planche latérale, la jambe du dessus posée sur une chaise : les adducteurs tiennent tout le corps.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Allonge-toi sur le côté, avant-bras au sol, la jambe du dessus posée sur une chaise ou un banc.",
+    "Soulève le bassin : le corps forme une ligne droite.",
+    "Ramène la jambe du dessous contre l'autre.",
+    "Tiens, puis change de côté à mi-temps. Pour faciliter, pose le genou plutôt que le pied."
+  ],
+  "err": [
+    "Laisser le bassin descendre.",
+    "Se pencher vers l'avant."
+  ],
+  "sci": "Un programme de renforcement fondé sur cet exercice a réduit de 41 % les problèmes d'adducteurs chez des footballeurs (essai randomisé, 35 équipes).",
+  "ref": "haroy2019"
+}

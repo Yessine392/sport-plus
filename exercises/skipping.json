@@ -1,0 +1,25 @@
+{
+  "id": "skipping",
+  "name": "Pas sautés",
+  "cat": "cardio",
+  "modes": "hsg",
+  "muscles": "Cardio · Coordination",
+  "type": "time",
+  "val": [20, 30, 45],
+  "tip": "Le pas chassé des cours de récré, en version rapide : léger, rythmé, bras actifs.",
+  "img": [
+    "img/Fast_Skipping/0.jpg",
+    "img/Fast_Skipping/1.jpg"
+  ],
+  "src": "Fast_Skipping",
+  "steps": [
+    "Debout, un pied légèrement devant.",
+    "Fais un petit saut sur un pied en montant le genou opposé.",
+    "Enchaîne de l'autre côté, sur un rythme pas-saut.",
+    "Reste près du sol et sur l'avant des pieds."
+  ],
+  "err": [
+    "Sauter trop haut.",
+    "Laisser les bras immobiles."
+  ]
+}

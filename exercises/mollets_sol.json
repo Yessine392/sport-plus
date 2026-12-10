@@ -20,5 +20,6 @@
     "Rebondir en bas du mouvement.",
     "Rouler sur le bord extérieur des pieds."
   ],
-  "dur": "mollets_unilateral"
+  "dur": "mollets_unilateral",
+  "fig": {"f":[{"hip":[0,0.93],"torso":90},{"hip":[0,1.02],"torso":90,"leg":[[-90,-90,-55],[-90,-90,-55]]}]}
 }

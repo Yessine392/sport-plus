@@ -22,5 +22,6 @@
     "Tourner le bassin vers le côté de travail."
   ],
   "facile": "pompes_diamant",
-  "dur": "pompes_un_bras"
+  "dur": "pompes_un_bras",
+  "fig": {"view":"front","f":[{"hip":[0,0.5],"torso":90,"tl":0.2,"noleg":1,"arm":[{"t":[-0.6,0.02],"b":-1},{"t":[0.6,0.02],"b":1}]},{"hip":[-0.3,0.25],"torso":90,"tl":0.2,"noleg":1,"arm":[{"t":[-0.6,0.02],"b":-1},{"t":[0.6,0.02],"b":1}]}]}
 }

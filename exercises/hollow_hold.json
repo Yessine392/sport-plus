@@ -21,5 +21,6 @@
     "Tirer le menton vers la poitrine."
   ],
   "facile": "planche_commando",
-  "dur": "l_sit"
+  "dur": "l_sit",
+  "fig": {"f":[{"hip":[0,0.08],"torso":180,"arm":[[180,180],[178,178]],"leg":[[0,0,70],[1,1,70]]},{"hip":[0,0.08],"torso":160,"neck":-15,"arm":[[165,170],[163,168]],"leg":[[15,15,70],[16,16,70]]}]}
 }

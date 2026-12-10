@@ -21,5 +21,6 @@
     "Cambrer le dos en levant la jambe trop haut.",
     "Laisser le bassin basculer sur le côté."
   ],
-  "dur": "dead_bug"
+  "dur": "dead_bug",
+  "fig": {"f":[{"hip":[-0.25,0.5],"torso":0,"neck":10,"arm":[[-90,-90],[-90,-90]],"leg":[[-90,180,-90],[-90,180,-90]]},{"hip":[-0.25,0.5],"torso":0,"neck":10,"arm":[[-90,-90],[5,5]],"leg":[[178,180,170],[-90,180,-90]]}]}
 }

@@ -24,6 +24,8 @@ src/body3d.js         moteur 3D générique (three.js r147) : ne connaît aucun 
 src/shell_head.html   CSS      src/shell_body.html   HTML
 src/shell_js.html     moteur de l'app (programmes, séance, suivi, stats)
 src/ui.html           thème clair/sombre, séance du jour, accueil des nouveaux, accessibilité
+src/coach.js          coach adaptatif (plan perso, blocs de 4 sem., ajustement au ressenti) ; inséré par build.js avant l'INIT du moteur
+src/progress.js       stats de progression : bilan, courbes par exercice, records, mensurations (`S.body`)
 assets/               photos (img/), animations 2D (gv/), mannequin (body.wasm = glTF), three/
 src/sw.js             service worker (page réseau d'abord, images en cache) ; assets/pwa/ : icônes
 build.js              assemble tout dans dist/ et lance tools/verify.js
@@ -52,6 +54,11 @@ animée (`[[début],[fin]]`). Les x sont donnés pour le côté gauche, le droit
 - `props` : supports posés au sol (table, chaise) : `size` [l,h,p], `from` start|world, `at` [x,z]. `root.lift` : hauteur des pieds.
 Un mouvement d'une nouvelle famille peut demander un nouveau `root.mode` dans le moteur.
 
+## Bloc `fig` (pictogramme 2D, si pas de photo libre)
+`src/fig2d.js` dessine 2 images SVG (départ, fin) de profil, ou de face avec `view:"front"`. Par image : `hip` [x,y] (m, sol à 0),
+`torso` (degrés : 0 devant, 90 haut), `arm`/`leg` [proche, lointain] = angles `[a1,a2(,pied)]` ou cible `{t:[x,y],b:±1,f}`.
+`props` : `wall`, `box` [x0,x1,h], `bar`/`pbar` [x,y], `hbar` [x0,x1,y]. `hold` : `kb`, `belt`. Contrôle : `node tools/fig_sheet.js id > f.html`.
+
 ## Pièges
 - `localStorage['forge.v1']` garde l'historique : ne pas renommer les `id` d'exercices. `S.v5` marque le passage à 5 niveaux (`clean`).
 - `alert`/`confirm` ne marchent pas en artifact : confirmations par second clic (`armConfirm`).
@@ -66,5 +73,6 @@ Animations `gv/` : © Gym visual, usage personnel seulement. Mannequin 3D : CC B
 - Format « Séries », échauffement et étirements au choix à chaque séance, ressenti d'effort, fiche « La méthode » (`SCIENCE`, sources vérifiées : ne pas en inventer).
 - 5 niveaux (`LEVELS` : Reprise → Expert). `adaptList` remplace les exercices trop durs, trop faciles ou à éviter en suivant `facile` / `dur`. Programme avec `keep:true` : jamais adapté au niveau. Test de niveau (`LVQ`) : simple repère, pas une mesure.
 - 9 exercices en 3D sur 268 : pompes (classiques, larges, serrées, diamant, prise inversée, inclinées, déclinées), squats, tractions.
+- Coach adaptatif (`S.coach`) : objectif, jours, durée, terrain ; blocs 3+1 allégée, semaine refaite si < moitié des séances, effort de séance 0-10 (`hist[].rpe`) qui règle le volume.
 - Rendu illustration fait (contour, ombre, short). Tête et cheveux codés à la main : jugés pas beaux, à refaire.
 - Piste retenue, pas commencée : personnage généré par IA 3D (connecteur Magnific, ou Meshy/Rodin + Blender MCP) ; annoncer le coût avant.

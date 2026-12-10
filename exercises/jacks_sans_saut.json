@@ -20,5 +20,6 @@
     "Lever les bras à moitié.",
     "Ralentir au point de ne plus être essoufflé."
   ],
-  "dur": "jumping_jacks"
+  "dur": "jumping_jacks",
+  "fig": {"view":"front","f":[{"hip":[0,0.93],"torso":90,"arm":[[-97,-93],[-83,-87]],"leg":[[-92,-90],[-88,-90]]},{"hip":[0.05,0.93],"torso":90,"arm":[[130,100],[50,80]],"leg":[[-92,-90],[-62,-62]]}]}
 }

@@ -20,7 +20,7 @@ function pickPool(cat, mode){
    d'origine. */
 const REMOTE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
 function imgFallback(el){
-  if(el.dataset.fb) return;          // une seule tentative
+  if(el.dataset.fb || !/^img\//.test(el.getAttribute('src'))) return;   // une seule tentative, photos seulement
   el.dataset.fb = '1';
   el.src = REMOTE + el.getAttribute('src').replace(/^img\//, '');
 }
@@ -199,7 +199,7 @@ const LEVELS = [
 const NIV_FR = ['', 'Très accessible', 'Accessible', 'Intermédiaire', 'Difficile', 'Expert'];
 const nivDots = n => '●'.repeat(n) + '○'.repeat(5-n);
 const LS = 'forge.v1';
-const DEF = {mode:'h', level:1, rest:20, warmup:true, cooldown:true, sound:true, voice:true, haptic:true, anim:true, wake:true, adapt:true, noSaut:false, noPoignets:false, noGenoux:false, hist:[], log:{}, tplan:null, fav:[], goal:4};
+const DEF = {mode:'h', level:1, rest:20, warmup:true, cooldown:true, sound:true, voice:true, haptic:true, anim:true, wake:true, count:false, cues:false, cadence:3, vrate:1, voiceName:'', adapt:true, noSaut:false, noPoignets:false, noGenoux:false, hist:[], log:{}, tplan:null, fav:[], goal:4, body:[]};
 const fresh = () => JSON.parse(JSON.stringify(DEF));
 let S = load();
 function load(){ try{ return clean(Object.assign(fresh(), JSON.parse(localStorage.getItem(LS)||'{}'))); }catch(e){ return fresh(); } }
@@ -207,6 +207,7 @@ function load(){ try{ return clean(Object.assign(fresh(), JSON.parse(localStorag
 function clean(s){
   if(!Array.isArray(s.hist)) s.hist = [];
   if(!Array.isArray(s.fav)) s.fav = [];
+  if(!Array.isArray(s.body)) s.body = [];
   if(!s.log || typeof s.log !== 'object') s.log = {};
   if(!PROGRAMS[s.mode]) s.mode = 'h';
   /* Passage de 3 à 5 niveaux : les anciens niveaux 0·1·2 deviennent 1·2·3. */
@@ -374,25 +375,70 @@ function beep(f=880,d=.12,v=.22){
 }
 const tick=()=>beep(640,.08,.18), go=()=>beep(1180,.26,.26), chime=()=>{beep(880,.12,.24);setTimeout(()=>beep(1320,.22,.24),130)};
 
-/* Coach vocal : synthèse du navigateur, silencieuse si elle n'existe pas. */
-function say(t){
-  if(!S.voice || !('speechSynthesis' in window)) return;
+/* Coach vocal : synthèse du navigateur, silencieuse si elle n'existe pas.
+   Voix française choisie de préférence installée sur l'appareil (marche hors ligne). */
+const hasTTS = 'speechSynthesis' in window;
+let frVoice = null;
+function frVoices(){ return hasTTS ? speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)) : []; }
+function pickVoice(){
+  const vs = frVoices();
+  const score = v => (/^fr[-_]FR/i.test(v.lang)?4:0) + (v.localService?3:0) + (/Google|Amélie|Amelie|Thomas|Audrey|Aurélie|Marie|Denise|Henri|Natural|Premium|Enhanced|Neural/i.test(v.name)?2:0) + (v.default?1:0);
+  frVoice = vs.find(v=>v.name===S.voiceName) || vs.slice().sort((a,b)=>score(b)-score(a))[0] || null;
+  if($('#setvoice')) drawVoiceSel();
+}
+if(hasTTS){ pickVoice(); try{ speechSynthesis.addEventListener('voiceschanged', pickVoice); }catch(e){} }
+function say(t, force){
+  if(!(S.voice || force) || !hasTTS || !t) return;
   try{
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t); u.lang='fr-FR'; u.rate=1.05;
-    const v = speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang)); if(v) u.voice=v;
+    const u = new SpeechSynthesisUtterance(t); u.lang='fr-FR'; u.rate=(+S.vrate||1)*1.05;
+    if(!frVoice) pickVoice(); if(frVoice) u.voice=frVoice;
     speechSynthesis.speak(u);
   }catch(e){}
 }
-function hush(){ try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} }
+function hush(){ try{ if(hasTTS) speechSynthesis.cancel(); }catch(e){} }
+const talking = () => { try{ return hasTTS && S.voice && (speechSynthesis.speaking || speechSynthesis.pending); }catch(e){ return false; } };
+/* iPhone : le son et la voix ne démarrent qu'après un geste ; on les « réveille » au lancement de la séance. */
+function unlockAudio(){
+  try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){}
+  try{ if(hasTTS && S.voice){ const u = new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); } }catch(e){}
+}
+const plural = (n, w) => `${n} ${w}${n>1?'s':''}`;
+const sayTarget = e => e.type==='time' ? plural(val(e),'seconde') : plural(val(e),'répétition');
+/* Consigne lue après le nom : première phrase du conseil, pour rester court. */
+const cue = e => S.cues && e.tip ? ' ' + e.tip.split(/(?<=[.!?])\s/)[0] : '';
 
 let wl=null;
 async function keepAwake(on){
   try{
-    if(on && S.wake && 'wakeLock' in navigator){ wl = await navigator.wakeLock.request('screen'); }
-    else if(wl){ await wl.release(); wl=null; }
+    if(on && S.wake && 'wakeLock' in navigator){ if(wl && !wl.released) return; wl = await navigator.wakeLock.request('screen'); }
+    else if(!on && wl){ await wl.release(); wl=null; }
   }catch(e){}
 }
+
+/* Mains libres : le coach compte les répétitions au rythme choisi, puis passe seul à la suite. */
+let tCount=null, counted=0, counting=false;
+function startCount(auto){
+  stopCount(); counting=true; counted=0; drawSteppers();
+  let wait = auto ? 2 : 1, acc = 0, started = false;
+  const step = +S.cadence || 3, at = idx, pl = plan;
+  tCount = setInterval(()=>{
+    if(paused || plan!==pl || idx!==at) return;
+    if(!started){ if(--wait > 0 || (talking() && wait > -8)) return; started = true; go(); buzz(60); say('Go.'); return; }
+    if(++acc < step) return; acc = 0;
+    counted++; drawSteppers(); buzz(18);
+    const left = curReps - counted;
+    if(left <= 0){
+      stopCount(true); say('Terminé.');
+      setTimeout(()=>{ if(plan===pl && idx===at && !paused && !finished && $('#run').classList.contains('on')) nextEx(); }, 1100);
+      return;
+    }
+    say(left===1 ? `${counted}. Dernière !` : left===3 && curReps>=8 ? `${counted}. Encore trois.` : String(counted));
+    if(left<=3) tick();
+  }, 1000);
+}
+function stopCount(keep){ clearInterval(tCount); tCount=null; counting=false; if(!keep) counted=0; if($('#cntbtn')) drawSteppers(); }
+function toggleCount(){ if(counting){ stopCount(); hush(); } else { unlockAudio(); startCount(false); } }
 
 /* ─────────── NAVIGATION ─────────── */
 $$('.tab').forEach(t => t.onclick = () => {
@@ -691,6 +737,7 @@ function drawPreview(){
         ? `<b>Adaptée pour toi</b> · ${[S.adapt && !(curProg && curProg.keep) && 'niveau ' + LEVELS[S.level].n.toLowerCase(), avoidLabel()].filter(Boolean).join(', ')}`
         : `<b>Séance d'origine</b> · sans adaptation`}</span>
       <button class="lnk" onclick="pvAdapt()">${pend.adapted ? "Voir l'origine" : 'Adapter'}</button></div>` : ''}
+    ${opts.note ? `<div class="adapt"><span>${esc(opts.note)}</span></div>` : ''}
     <div class="exlist" style="margin-bottom:10px">${rows}</div>
     ${fmts}${extras}
     <button class="btn btn-acc" onclick="startPreview()">DÉMARRER</button>
@@ -762,7 +809,7 @@ function launch(exos, lbl, opts){
   clearInterval(tClock); tClock = setInterval(updClock, 500);
   $('#run').classList.add('on');
   document.body.style.overflow='hidden';
-  keepAwake(true);
+  unlockAudio(); keepAwake(true);
   buildSegs();
   showReady();
 }
@@ -816,7 +863,7 @@ const catIcon = c => CAT_IC[c] || '🏋️';
 
 /* ---- affichage exercice ---- */
 function loadEx(){
-  clearInterval(tTimer); clearInterval(tAnim);
+  clearInterval(tTimer); clearInterval(tAnim); stopCount();
   const e = plan[idx];
   if(!e){ endWorkout(); return; }
 
@@ -847,7 +894,8 @@ function loadEx(){
     if(isLoaded(e)) curKg = (last && last.kg != null) ? last.kg : defaultKg(e);
     drawSteppers();
     $('#nextbtn').textContent = 'TERMINÉ';
-    say(`${e.name}. ${curReps} répétitions.`);
+    say(`${e._sets ? `Série ${e._set} sur ${e._sets}. ` : ''}${e.name}. ${plural(curReps,'répétition')}.${cue(e)}`);
+    if(S.count) startCount(true);
   } else {
     let dur = val(e);
     if(curFormat==='tabata') dur = 20;
@@ -857,7 +905,8 @@ function loadEx(){
     }
     startExTimer(dur);
     $('#nextbtn').textContent = 'TERMINER';
-    say(curFormat==='emom' && e.type!=='time' ? `${e.name}. ${val(e)} répétitions dans la minute.` : `${e.name}. ${dur} secondes.`);
+    drawSteppers();
+    say(curFormat==='emom' && e.type!=='time' ? `${e.name}. ${plural(val(e),'répétition')} dans la minute.` : `${e.name}. ${plural(dur,'seconde')}.${cue(e)}`);
   }
   $('#loghint').textContent = (e._phase==='work' && !timed) ? logHint(e) : '';
   const tp = e._phase!=='work' || timed ? '' : e.tempo ? e.tempo
@@ -951,7 +1000,10 @@ const defaultKg = e => e.kg != null ? e.kg : /Barbell|Deadlift|Good_Morning|Mili
 const kgStep = k => k >= 20 ? 2.5 : 1;
 const fmtKg = k => String(k).replace('.', ',');
 function drawSteppers(){
-  $('#repval').textContent = curReps;
+  $('#repval').textContent = counting ? counted : curReps;
+  $('#replab').textContent = counting ? `sur ${curReps}` : 'Répétitions';
+  const cb = $('#cntbtn'); cb.hidden = curIsTime; cb.textContent = counting ? '■ Arrêter le compte' : '🔊 Compter pour moi';
+  cb.classList.toggle('sug', counting);
   $('#kgrow').style.display = curKg == null ? 'none' : 'flex';
   if(curKg != null) $('#kgval').textContent = fmtKg(curKg);
 }
@@ -991,6 +1043,14 @@ function suggest(e){
   return null;
 }
 let lastLog = null;
+/* Correction rapide de la série notée, depuis l'écran de repos. */
+function drawLast(){
+  if(!lastLog) return;
+  $('#llr').textContent = lastLog.r; $('#llkg').hidden = lastLog.kg == null;
+  if(lastLog.kg != null) $('#llk').textContent = fmtKg(lastLog.kg);
+}
+function adjLast(d){ if(!lastLog) return; lastLog.r = Math.max(1, lastLog.r + d); save(); drawLast(); }
+function adjLastKg(d){ if(!lastLog || lastLog.kg == null) return; lastLog.kg = Math.max(0, +(lastLog.kg + d*kgStep(lastLog.kg + (d<0?-0.01:0))).toFixed(1)); save(); drawLast(); }
 function rateEffort(v){
   if(!lastLog) return;
   lastLog.e = v; save();
@@ -1008,7 +1068,7 @@ function logEx(e){
     x = {d:Date.now(), r:curReps}; if(curKg != null) x.kg = curKg;
   }
   if(x){ L.push(x); if(x.r) lastLog = x; if(before && bestOf(L) === x){ prs++; toast('🏆 Nouveau record : ' + fmtSet(x)); } }
-  if(L.length > 60) L.splice(0, L.length - 60);
+  if(L.length > 400) L.splice(0, L.length - 400);
   save();
 }
 function startExTimer(d){
@@ -1018,7 +1078,8 @@ function startExTimer(d){
   tTimer = setInterval(()=>{
     if(paused) return;
     cnt--;
-    if(cntTot >= 20 && cnt === Math.floor(cntTot/2)) say('Mi-parcours.');
+    if(cntTot >= 20 && cnt === Math.floor(cntTot/2) && cnt !== 10) say('Mi-parcours.');
+    else if(cntTot >= 25 && cnt === 10) say('Encore 10 secondes.');
     $('#tmrv').textContent = Math.max(0,cnt);
     $('#tmrc').style.strokeDashoffset = C_EX*(1-Math.max(0,cnt)/cntTot);
     if(cnt<=5) tm.classList.add('warn');
@@ -1029,7 +1090,7 @@ function startExTimer(d){
 
 /* ---- navigation séance ---- */
 function nextEx(skipped){
-  clearInterval(tTimer); clearInterval(tAnim); lastLog = null;
+  clearInterval(tTimer); clearInterval(tAnim); stopCount(true); lastLog = null;
   const curEx = plan[idx];
   if(skipped !== true && curEx){
     doneCount++;
@@ -1068,8 +1129,9 @@ function showRest(){
   else if(e._sets) r = Math.max(r, restBase(e));
   if(r<=0){ loadEx(); return; }
   $('#rest-card').innerHTML = cardHTML(e, e._sets && e._set > 1 ? `Série ${e._set} / ${e._sets}` : 'Prochain exercice');
-  $('#effrow').hidden = !lastLog; $$('#effrow .opt').forEach(b => b.classList.remove('on'));
-  say(`Repos. Ensuite : ${e.name}.`);
+  $('#effrow').hidden = !lastLog; $$('#effrow .opt').forEach(b => b.classList.remove('on')); drawLast();
+  const nx = curFormat==='tabata' || curFormat==='emom' ? '' : ', ' + sayTarget(e);
+  say(`Repos, ${plural(r,'seconde')}. Ensuite : ${e.name}${nx}.`);
   $('#ov-rest').classList.add('on');
   restTot=r; restLeft=r;
   $('#restv').textContent=restLeft; $('#restc').style.strokeDashoffset=0;
@@ -1079,6 +1141,7 @@ function showRest(){
     restLeft--;
     $('#restv').textContent=Math.max(0,restLeft);
     $('#restc').style.strokeDashoffset = C_RS*(1-Math.max(0,restLeft)/restTot);
+    if(restLeft===10 && restTot>=20) say('Plus que 10 secondes. Prépare-toi.');
     if(restLeft<=3 && restLeft>0){ tick(); buzz(28); }
     if(restLeft<=0) skipRest();
   },1000);
@@ -1154,7 +1217,7 @@ function updClock(){
     $('#run-clock').textContent = `⏳ ${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
   }
 }
-function hardStop(){ [tTimer,tRest,tClock,tReady,tAnim].forEach(clearInterval); }
+function hardStop(){ [tTimer,tRest,tClock,tReady,tAnim].forEach(clearInterval); stopCount(); }
 
 function endWorkout(early){
   if(finished) return; finished=true;
@@ -1166,7 +1229,8 @@ function endWorkout(early){
   if(runSolo) entry.solo = 1;
   if(fromPlan && !early && S.tplan) S.tplan.done++;
   say(early ? 'Séance arrêtée.' : 'Séance terminée. Bien joué.');
-  S.hist.unshift(entry); S.hist = S.hist.slice(0,120); save();
+  if(typeof coachEnd === 'function') coachEnd(entry, early);
+  S.hist.unshift(entry); S.hist = S.hist.slice(0,1000); save();
   const st = computeStats();
   $('#dn-lab').textContent = early ? 'Séance interrompue' : 'Séance terminée';
   $('#dn-title').textContent = early ? 'DÉJÀ ÇA' : 'BIEN JOUÉ';
@@ -1269,7 +1333,7 @@ function showDetail(id, fromRun){
       <div class="kvi"><i>Objectif</i><b>${val(e)} ${tgt}</b></div>
       <div class="kvi"><i>Terrain</i><b>${(e.modes==='hsg' ? 'Partout' : [...e.modes].map(m=>({h:'Maison',s:'Street',g:'Matériel'}[m])).join(' · '))}</b></div>
       ${e.tempo ? `<div class="kvi"><i>Tempo</i><b>${esc(e.tempo)}</b></div>` : ''}
-      ${L.length ? `<div class="kvi"><i>Ton record</i><b style="color:var(--acc)">${fmtSet(bestOf(L))}</b></div>` : ''}
+      ${L.length ? `<button class="kvi kvbtn" onclick="openProgress('${e.id}')"><i>Ton record · courbe ›</i><b style="color:var(--acc)">${fmtSet(bestOf(L))}</b></button>` : ''}
     </div>
     <div class="optlab">Point technique</div>
     <p class="sub" style="margin-bottom:16px">${esc(e.tip)}</p>
@@ -1329,7 +1393,7 @@ function renderHome(){
   $('#mode-note').textContent = MODE_NOTE[S.mode];
   $$('#modes .mode').forEach(x=>x.classList.toggle('on', x.dataset.m===S.mode));
   $('#lvcard-t').textContent = `Niveau actuel : ${LEVELS[S.level].n}`;
-  renderPrograms(); renderPlan();
+  renderPrograms(); renderPlan(); if(typeof renderCoach === 'function') renderCoach();
 }
 function renderCal(){
   const t = new Date(); t.setHours(0,0,0,0);
@@ -1344,7 +1408,7 @@ function renderCal(){
   $('#cal').innerHTML = h;
 }
 function renderStats(){
-  renderMuscles(); renderRecords(); renderCal();
+  renderMuscles(); renderRecords(); renderCal(); renderProgress();
   const st=computeStats();
   $('#whonote').textContent = `${st.weekMins} min sur 7 jours. Repère OMS : 150 min d'activité et 2 séances de renforcement par semaine.`;
   $('#k-tot').textContent=st.total; $('#k-min').textContent=st.mins;
@@ -1360,30 +1424,27 @@ function renderStats(){
   const max=Math.max(30,...buckets.map(b=>b.m));
   $('#bars').innerHTML=buckets.map(b=>`<div class="bar ${b.m?'has':''}">
      <div class="bf" style="height:${Math.max(3,(b.m/max)*100)}%"></div><span>${b.l}</span></div>`).join('');
-  $('#hist').innerHTML = S.hist.length ? S.hist.slice(0,25).map((x,i)=>{
+  $('#hist').innerHTML = S.hist.length ? S.hist.slice(0,40).map((x,i)=>{
     const d=new Date(x.d);
     return `<div class="hrow">
       <div class="hd"><b>${d.getDate()}</b><i>${d.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}</i></div>
-      <div class="hb"><h4>${esc(x.name)}${x.early?' · arrêtée':''}</h4><p>${esc(x.v||'')} · ${MODE_FR[x.mode]||''}</p></div>
+      <button class="hb hbt" onclick="openSession(${i})"><h4>${esc(x.name)}${x.early?' · arrêtée':''}</h4><p>${esc(x.v||'')} · ${MODE_FR[x.mode]||''}</p></button>
       <div class="hv">${x.m} min</div>
       ${x.ids && x.ids.length >= 3 ? `<button class="hredo" onclick="redo(${i})" aria-label="Refaire cette séance">↻</button>` : ''}</div>`;
   }).join('') : `<p class="empty">Aucune séance enregistrée.<br>Ta première s'affichera ici.</p>`;
 }
 function renderMuscles(){
-  const since = new Date().setHours(0,0,0,0) - 6*864e5, tot = {};
+  const days = PG.musc, since = new Date().setHours(0,0,0,0) - (days-1)*864e5, tot = {}, mark = Math.round(10*days/7);
   S.hist.filter(x=>x.d >= since && x.cats).forEach(x=>Object.entries(x.cats).forEach(([c,n])=>tot[c]=(tot[c]||0)+n));
-  const cats = ['push','pull','legs','core','cardio'], max = Math.max(12, ...cats.map(c=>tot[c]||0));
+  const cats = ['push','pull','legs','core','cardio'], max = Math.max(mark*1.2, ...cats.map(c=>tot[c]||0));
   const missing = cats.filter(c=>!tot[c]).map(c=>CAT_FR[c].toLowerCase());
-  $('#musc').innerHTML = cats.map(c=>`<div class="mrow"><span>${CAT_FR[c]}</span><div class="mbar"><i class="cat-${c}" style="width:${((tot[c]||0)/max)*100}%"></i><u style="left:${10/max*100}%"></u></div><b>${tot[c]||0}</b></div>`).join('')
-    + `<p class="mnote">${Object.keys(tot).length ? (missing.length ? `Pas encore travaillé cette semaine : ${missing.join(', ')}.` : 'Tous les groupes ont été travaillés cette semaine.') : 'Séries réalisées par groupe, sur 7 jours. Rien pour l’instant.'}<br>Le trait marque 10 séries : les progrès augmentent nettement avec le volume jusqu'à ce repère, puis plus lentement. <button class="lnk" onclick="openScience()">Voir la méthode</button></p>`;
-}
-function renderRecords(){
-  const rows = Object.entries(S.log).filter(([id,L])=>EX[id] && L.length)
-    .sort((a,b)=>b[1][b[1].length-1].d - a[1][a[1].length-1].d).slice(0,15);
-  $('#recs').innerHTML = rows.length ? rows.map(([id,L])=>`<div class="hrow">
-      <div class="hb"><h4>${esc(EX[id].name)}</h4><p>Dernière fois : ${fmtSet(L[L.length-1])} · ${L.length} série${L.length>1?'s':''} notée${L.length>1?'s':''}</p></div>
-      <div class="hv">${fmtSet(bestOf(L))}</div></div>`).join('')
-    : `<p class="empty">Tes records apparaîtront ici dès la première séance.</p>`;
+  const pu = tot.push||0, pl = tot.pull||0, up = pu + pl, lg = tot.legs||0;
+  const bal = pu >= 6 && pu > 1.5*pl ? 'Tu pousses nettement plus que tu ne tires : ajoute du tirage (tractions, rowing) pour équilibrer les épaules.'
+    : pl >= 6 && pl > 1.5*pu ? 'Beaucoup plus de tirage que de poussée : pense aux pompes ou aux dips.'
+    : up >= 8 && lg < up/3 ? 'Le haut du corps travaille bien plus que les jambes : glisse une séance jambes.' : '';
+  $('#muscper').innerHTML = [7,30].map(p=>`<button class="${PG.musc===p?'on':''}" onclick="PG.musc=${p};renderMuscles()">${p} j</button>`).join(' · ');
+  $('#musc').innerHTML = cats.map(c=>`<div class="mrow"><span>${CAT_FR[c]}</span><div class="mbar"><i class="cat-${c}" style="width:${((tot[c]||0)/max)*100}%"></i>${days===7?`<u style="left:${mark/max*100}%"></u>`:''}</div><b>${tot[c]||0}</b></div>`).join('')
+    + `<p class="mnote">${bal ? '⚖️ ' + bal + '<br>' : ''}${Object.keys(tot).length ? (missing.length ? `Pas encore travaillé sur ${days} jours : ${missing.join(', ')}.` : `Tous les groupes ont été travaillés sur ${days} jours.`) : `Séries réalisées par groupe, sur ${days} jours. Rien pour l’instant.`}${days===7 ? `<br>Le trait marque 10 séries : les progrès augmentent nettement avec le volume jusqu'à ce repère, puis plus lentement. <button class="lnk" onclick="openScience()">Voir la méthode</button>` : ''}</p>`;
 }
 
 /* Les boîtes de dialogue natives sont inertes dans une page publiée :
@@ -1408,7 +1469,21 @@ function renderSettings(){
   $('#setgoal').innerHTML = [2,3,4,5,6,7].map(g=>
     `<button class="opt ${S.goal===g?'on':''}" onclick="S.goal=${g};save();renderSettings();renderHome()">${g} séances</button>`).join('');
   $$('.sw').forEach(s=>s.classList.toggle('on', !!S[s.dataset.k]));
+  $('#setvrate').innerHTML = [[.85,'Lent'],[1,'Normal'],[1.2,'Rapide']].map(([v,n])=>
+    `<button class="opt ${+S.vrate===v?'on':''}" onclick="S.vrate=${v};save();renderSettings()">${n}</button>`).join('');
+  $('#setcad').innerHTML = [2,3,4].map(c=>
+    `<button class="opt ${+S.cadence===c?'on':''}" onclick="S.cadence=${c};save();renderSettings()">${c} s</button>`).join('');
+  drawVoiceSel();
 }
+function drawVoiceSel(){
+  const sel = $('#setvoice'), vs = frVoices();
+  $('#voicebox').hidden = !hasTTS;
+  sel.innerHTML = `<option value="">Automatique${frVoice && !S.voiceName ? ' (' + esc(frVoice.name) + ')' : ''}</option>` +
+    vs.map(v=>`<option value="${esc(v.name)}" ${v.name===S.voiceName?'selected':''}>${esc(v.name)}${v.localService?'':' · en ligne'}</option>`).join('');
+  $('#voicenote').textContent = !hasTTS || vs.length ? '' : "Aucune voix française sur cet appareil : ajoutes-en une dans les réglages du téléphone (synthèse vocale).";
+}
+function setVoice(n){ S.voiceName = n; save(); pickVoice(); }
+function testVoice(){ unlockAudio(); say('Pompes. 12 répétitions. Garde le corps bien gainé.', true); }
 /* Test de niveau : quatre questions, un repère pour démarrer (ce n'est pas une mesure). */
 const LVQ = [
   {q:"Ton activité sportive ces trois derniers mois", a:['Aucune', 'De temps en temps', '1 à 2 fois par semaine', '3 fois par semaine ou plus']},
@@ -1466,7 +1541,11 @@ $('#resetall').onclick = e => armConfirm(e.currentTarget, 'Tout effacer — conf
 });
 
 /* ─────────── INIT ─────────── */
-document.addEventListener('visibilitychange', ()=>{ if(document.hidden && $('#run').classList.contains('on') && !paused && !finished) togglePause(); });
+document.addEventListener('visibilitychange', ()=>{
+  const on = $('#run').classList.contains('on') && !finished;
+  if(document.hidden && on && !paused) togglePause();
+  if(!document.hidden && on) keepAwake(true);   /* le navigateur rend le verrou d'écran quand la page passe en arrière-plan */
+});
 document.addEventListener('keydown', e=>{
   if(!$('#run').classList.contains('on')) return;
   if(e.code==='Space'){ e.preventDefault(); if($('#ov-rest').classList.contains('on')) skipRest(); else nextEx(); }

@@ -10,8 +10,11 @@
   "val": [4, 6, 10],
   "tempo": "Descente en 5 s, remontée libre",
   "tip": "Seule la descente compte : cinq secondes pour toucher le sol, puis remonte comme tu veux.",
-  "img": [],
-  "src": "",
+  "img": [
+    "img/Pushups/0.jpg",
+    "img/Pushups/1.jpg"
+  ],
+  "src": "Pushups",
   "steps": [
     "Place-toi en planche, bras tendus, corps gainé.",
     "Descends le plus lentement possible, en comptant jusqu'à cinq.",

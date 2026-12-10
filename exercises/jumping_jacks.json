@@ -22,5 +22,6 @@
     "Ne lever les bras qu'à moitié."
   ],
   "facile": "jacks_sans_saut",
-  "dur": "star_jumps"
+  "dur": "star_jumps",
+  "fig": {"view":"front","f":[{"hip":[0,0.93],"torso":90,"arm":[[-97,-93],[-83,-87]],"leg":[[-92,-90],[-88,-90]]},{"hip":[0,1],"torso":90,"arm":[[130,100],[50,80]],"leg":[[-108,-105],[-72,-75]]}]}
 }

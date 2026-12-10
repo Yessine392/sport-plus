@@ -21,5 +21,6 @@
     "Plier les hanches pendant la descente.",
     "Creuser le bas du dos."
   ],
-  "facile": "releves_jambes"
+  "facile": "releves_jambes",
+  "fig": {"props":[{"box":[-1,0.35,0.42]}],"f":[{"hip":[-0.16,0.93],"torso":-70,"arm":[{"t":[0.36,0.44],"b":-1},{"t":[0.37,0.44],"b":-1}],"leg":[[110,110,20],[108,108,20]]},{"hip":[-0.47,0.62],"torso":-20,"arm":[{"t":[0.36,0.44],"b":-1},{"t":[0.37,0.44],"b":-1}],"leg":[[165,165,75],[163,163,75]]}]}
 }

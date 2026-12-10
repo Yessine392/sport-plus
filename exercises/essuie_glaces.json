@@ -20,5 +20,6 @@
     "Laisser retomber le bassin.",
     "Se servir de l'élan."
   ],
-  "facile": "hanging_pike"
+  "facile": "hanging_pike",
+  "fig": {"view":"front","props":[{"hbar":[-0.6,0.6,2.2]}],"f":[{"hip":[0,1.15],"torso":90,"arm":[{"t":[-0.3,2.2],"b":1},{"t":[0.3,2.2],"b":-1}],"leg":[[165,165,165],[160,160,160]]},{"hip":[0,1.15],"torso":90,"arm":[{"t":[-0.3,2.2],"b":1},{"t":[0.3,2.2],"b":-1}],"leg":[[20,20,20],[15,15,15]]}]}
 }

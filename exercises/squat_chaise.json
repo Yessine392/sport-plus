@@ -20,5 +20,6 @@
     "Se laisser tomber sur la chaise.",
     "Laisser les genoux rentrer vers l'intérieur."
   ],
-  "dur": "squats"
+  "dur": "squats",
+  "fig": {"props":[{"box":[-0.55,-0.1,0.45]}],"f":[{"hip":[-0.22,0.55],"torso":70,"arm":[[10,10],[8,8]],"leg":[{"t":[0.12,0.06],"b":1},{"t":[0.14,0.06],"b":1}]},{"hip":[0.05,0.93],"torso":90,"arm":[[10,10],[8,8]]}]}
 }

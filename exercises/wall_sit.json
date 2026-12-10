@@ -21,5 +21,6 @@
     "Rester trop haut, genoux à peine fléchis."
   ],
   "facile": "squat_chaise",
-  "dur": "squats"
+  "dur": "squats",
+  "fig": {"props":[{"wall":-0.28}],"f":[{"hip":[-0.12,0.5],"torso":92,"arm":[[-75,-75],[-78,-78]],"leg":[[0,-90,0],[0,-90,0]]},{"hip":[-0.12,0.5],"torso":92,"arm":[[-20,10],[-25,5]],"leg":[[0,-90,0],[0,-90,0]]}]}
 }

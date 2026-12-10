@@ -8,8 +8,11 @@
   "type": "time",
   "val": [25, 40, 60],
   "tip": "Reste en bas et pulse de quelques centimètres seulement.",
-  "img": [],
-  "src": "",
+  "img": [
+    "img/Bodyweight_Squat/0.jpg",
+    "img/Bodyweight_Squat/1.jpg"
+  ],
+  "src": "Bodyweight_Squat",
   "steps": [
     "Descends en squat, cuisses proches de l'horizontale, buste droit.",
     "Remonte de quelques centimètres seulement.",

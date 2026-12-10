@@ -22,5 +22,6 @@
     "Balancer le bassin d'un côté à l'autre.",
     "Serrer les pieds : écarte-les pour être stable."
   ],
-  "facile": "planche_genoux"
+  "facile": "planche_genoux",
+  "fig": {"f":[{"hip":[-0.387,0.401],"torso":20.98,"leg":[{"t":[-1.25,0.07],"b":1,"f":-60},{"t":[-1.23,0.07],"b":1,"f":-60}],"arm":[{"t":[0.1,0.02],"b":-1},{"t":[0.13,0.02],"b":-1}]},{"hip":[-0.384,0.415],"torso":21.727,"leg":[{"t":[-1.25,0.07],"b":1,"f":-60},{"t":[-1.23,0.07],"b":1,"f":-60}],"arm":[[-130,75],{"t":[0.13,0.02],"b":1}]}]}
 }

@@ -20,5 +20,6 @@
     "Casser la nuque en regardant devant.",
     "Monter avec le bas du dos plutôt qu'avec les omoplates."
   ],
-  "dur": "superman"
+  "dur": "superman",
+  "fig": {"f":[{"hip":[0,0.1],"torso":2,"neck":-10,"arm":[[180,0],[178,0]],"leg":[[180,180,180],[181,181,180]]},{"hip":[0,0.1],"torso":10,"neck":-10,"arm":[[160,25],[158,25]],"leg":[[180,180,180],[181,181,180]]}]}
 }

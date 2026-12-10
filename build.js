@@ -22,7 +22,7 @@ const data = 'const EXERCISES = ' + JSON.stringify(ids.map(id => byId[id])) + ';
 // le coach (src/coach.js) entre dans le même script que le moteur, juste avant son démarrage
 const engineJs = () => { const js = read('src/shell_js.html'), at = js.indexOf('/* ─────────── INIT'); return js.slice(0, at) + read('src/coach.js') + '\n' + js.slice(at); };
 const body = [read('src/shell_head.html'), read('src/ui.html'), read('src/shell_body.html'),
-  '<script>', read('src/head3d.js'), read('src/body3d.js'), '</script>', '<script>', data, '</script>', engineJs()].join('\n');
+  '<script>', read('src/head3d.js'), read('src/body3d.js'), '</script>', '<script>', data, '</script>', '<script>', read('src/progress.js'), '</script>', engineJs()].join('\n');
 
 fs.mkdirSync('dist', { recursive: true });
 fs.writeFileSync('dist/forge-artifact.html', body);
@@ -63,7 +63,7 @@ fs.writeFileSync('dist/sw.js', read('src/sw.js').replace('__BUILD__', ver));
 // contrôles : syntaxe du moteur de l'app, cohérence des programmes
 const { execFileSync } = require('child_process');
 const engine = body.split('<script>').pop().split('</script>')[0];
-fs.writeFileSync('dist/.check.js', 'const EXERCISES=[];' + engine);
+fs.writeFileSync('dist/.check.js', 'const EXERCISES=[];' + read('src/progress.js') + engine);
 execFileSync(process.execPath, ['--check', 'dist/.check.js'], { stdio: 'inherit' });
 fs.rmSync('dist/.check.js');
 console.log(`${ids.length} exercices, ${ids.filter(id => byId[id].move3d).length} en 3D — syntaxe OK`);

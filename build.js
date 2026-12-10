@@ -19,7 +19,7 @@ const order = JSON.parse(read('exercises/_ordre.json')).filter(id => byId[id]);
 const ids = [...order, ...Object.keys(byId).filter(id => !order.includes(id)).sort()];
 const data = 'const EXERCISES = ' + JSON.stringify(ids.map(id => byId[id])) + ';';
 
-const body = [read('src/shell_head.html'), read('src/shell_body.html'),
+const body = [read('src/shell_head.html'), read('src/ui.html'), read('src/shell_body.html'),
   '<script>', read('src/head3d.js'), read('src/body3d.js'), '</script>', '<script>', data, '</script>', read('src/shell_js.html')].join('\n');
 
 fs.mkdirSync('dist', { recursive: true });
@@ -27,7 +27,7 @@ fs.writeFileSync('dist/forge-artifact.html', body);
 const i = body.indexOf('</style>') + '</style>'.length;
 fs.writeFileSync('dist/forge.html',
   '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n' +
-  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="theme-color" content="#08090B">\n' +
+  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="theme-color" content="#08090B" id="themecolor">\n' +
   '<meta name="description" content="FORGE : séances guidées, bibliothèque d\'exercices et suivi de progression, sans compte ni matériel imposé.">\n' +
   '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" type="image/png" href="icon-192.png">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n' +
   '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="FORGE">\n' +

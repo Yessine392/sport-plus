@@ -3,6 +3,7 @@
   "name": "Squat sumo",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Adducteurs · Fessiers · Quadriceps",
   "type": "reps",
   "val": [12, 20, 30],

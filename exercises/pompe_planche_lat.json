@@ -3,6 +3,8 @@
   "name": "Pompe + planche latérale",
   "cat": "push",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["poignets"],
   "muscles": "Pectoraux · Obliques",
   "type": "reps",
   "val": [6, 10, 16],
@@ -24,5 +26,6 @@
   "err": [
     "Laisser le bassin tomber pendant la rotation.",
     "Bâcler la pompe pour passer plus vite à la planche."
-  ]
+  ],
+  "facile": "pompes"
 }

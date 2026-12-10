@@ -3,6 +3,8 @@
   "name": "Pompes un bras",
   "cat": "push",
   "modes": "hsg",
+  "niv": 5,
+  "tags": ["poignets"],
   "muscles": "Pectoraux · Gainage",
   "type": "reps",
   "val": [2, 5, 10],

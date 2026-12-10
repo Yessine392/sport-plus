@@ -1,0 +1,25 @@
+{
+  "id": "burpees_marches",
+  "name": "Burpees marchés",
+  "cat": "cardio",
+  "modes": "hsg",
+  "niv": 2,
+  "tags": ["poignets"],
+  "muscles": "Tout le corps",
+  "type": "reps",
+  "val": [5, 8, 12],
+  "tip": "Le burpee sans saut : tu recules et tu reviens un pied après l'autre.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, plie les jambes et pose les mains au sol devant toi.",
+    "Recule un pied, puis l'autre, pour arriver en planche bras tendus.",
+    "Ramène un pied, puis l'autre, près des mains.",
+    "Redresse-toi complètement et tends les bras vers le haut."
+  ],
+  "err": [
+    "Laisser le bassin s'affaisser en planche.",
+    "Se relever dos rond : pousse dans les jambes."
+  ],
+  "dur": "sprawls"
+}

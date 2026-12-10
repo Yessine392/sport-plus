@@ -1,0 +1,24 @@
+{
+  "id": "squat_chaise",
+  "name": "Squat sur chaise",
+  "cat": "legs",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [8, 12, 18],
+  "tip": "S'asseoir et se relever sans élan : le squat le plus sûr pour démarrer.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout devant une chaise stable, pieds écartés largeur d'épaules.",
+    "Recule les fesses et descends lentement jusqu'à effleurer l'assise.",
+    "Assieds-toi une seconde sans te relâcher.",
+    "Pousse dans les talons pour te relever, sans t'aider des mains."
+  ],
+  "err": [
+    "Se laisser tomber sur la chaise.",
+    "Laisser les genoux rentrer vers l'intérieur."
+  ],
+  "dur": "squats"
+}

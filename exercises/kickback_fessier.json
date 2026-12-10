@@ -3,6 +3,7 @@
   "name": "Kickback fessier",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Fessiers",
   "type": "reps",
   "val": [12, 18, 26],

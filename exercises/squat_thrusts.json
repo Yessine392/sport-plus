@@ -3,6 +3,8 @@
   "name": "Squat thrusts",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut", "poignets"],
   "muscles": "Full body",
   "type": "time",
   "val": [20, 30, 45],

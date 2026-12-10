@@ -3,6 +3,7 @@
   "name": "Chaise murale",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Quadriceps · Isométrie",
   "type": "time",
   "val": [30, 50, 80],
@@ -19,5 +20,6 @@
     "Appuyer les mains sur les cuisses.",
     "Rester trop haut, genoux à peine fléchis."
   ],
+  "facile": "squat_chaise",
   "dur": "squats"
 }

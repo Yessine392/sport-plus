@@ -3,6 +3,7 @@
   "name": "Pompes inclinées",
   "cat": "push",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Pectoraux",
   "type": "reps",
   "val": [10, 18, 28],
@@ -23,6 +24,7 @@
     "Casser le corps aux hanches.",
     "Poser les mains trop haut par rapport à la poitrine."
   ],
+  "facile": "pompes_mur",
   "dur": "pompes_genoux",
   "move3d": {
     "prim": [

@@ -3,6 +3,7 @@
   "name": "Fallout en suspension",
   "cat": "core",
   "modes": "sg",
+  "niv": 5,
   "muscles": "Gainage · Épaules",
   "type": "reps",
   "val": [5, 10, 15],
@@ -22,5 +23,5 @@
     "Creuser le bas du dos.",
     "Plier les bras."
   ],
-  "facile": "roue_abdos"
+  "facile": "planche"
 }

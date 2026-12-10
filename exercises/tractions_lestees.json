@@ -1,0 +1,25 @@
+{
+  "id": "tractions_lestees",
+  "name": "Tractions lestées",
+  "cat": "pull",
+  "modes": "g",
+  "niv": 5,
+  "muscles": "Dorsaux · Biceps",
+  "type": "reps",
+  "val": [3, 5, 8],
+  "kg": 5,
+  "tip": "Ajoute du poids seulement quand tu fais dix tractions propres au poids du corps.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Fixe la charge : ceinture de lest, gilet ou haltère serré entre les pieds.",
+    "Suspends-toi bras tendus, mains un peu plus larges que les épaules.",
+    "Tire jusqu'à passer le menton au-dessus de la barre.",
+    "Redescends lentement jusqu'à l'extension complète."
+  ],
+  "err": [
+    "Raccourcir l'amplitude à cause de la charge.",
+    "Balancer le lest."
+  ],
+  "facile": "tractions"
+}

@@ -3,6 +3,7 @@
   "name": "Tractions prise neutre",
   "cat": "pull",
   "modes": "sg",
+  "niv": 3,
   "muscles": "Dorsaux · Avant-bras",
   "type": "reps",
   "val": [3, 8, 14],
@@ -23,5 +24,6 @@
   "err": [
     "Ne faire que des demi-répétitions.",
     "Se balancer."
-  ]
+  ],
+  "facile": "tractions_elastique"
 }

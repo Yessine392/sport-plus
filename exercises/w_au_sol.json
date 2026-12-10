@@ -1,0 +1,24 @@
+{
+  "id": "w_au_sol",
+  "name": "Élévations en W au sol",
+  "cat": "pull",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Haut du dos · Arrière d'épaules",
+  "type": "reps",
+  "val": [8, 12, 16],
+  "tip": "Serre les omoplates comme pour coincer un crayon entre elles, sans lever le menton.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Allonge-toi sur le ventre, front près du sol, bras pliés en W de chaque côté.",
+    "Décolle légèrement la poitrine et lève coudes et mains vers le plafond.",
+    "Serre les omoplates deux secondes.",
+    "Repose lentement."
+  ],
+  "err": [
+    "Casser la nuque en regardant devant.",
+    "Monter avec le bas du dos plutôt qu'avec les omoplates."
+  ],
+  "dur": "superman"
+}

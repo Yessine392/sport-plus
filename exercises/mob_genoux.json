@@ -3,6 +3,7 @@
   "name": "Cercles de genoux",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Genoux",
   "type": "time",
   "val": [20, 25, 30],

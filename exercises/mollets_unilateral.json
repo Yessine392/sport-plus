@@ -3,6 +3,7 @@
   "name": "Mollets une jambe",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Mollets",
   "type": "reps",
   "val": [8, 14, 20],
@@ -20,5 +21,6 @@
     "Rebondir en bas.",
     "Plier le genou pour s'aider."
   ],
+  "facile": "mollets_sol",
   "dur": "mollets_debout"
 }

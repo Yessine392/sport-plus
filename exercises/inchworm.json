@@ -3,6 +3,8 @@
   "name": "Chenille",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 2,
+  "tags": ["poignets"],
   "muscles": "Full body · Gainage",
   "type": "reps",
   "val": [4, 8, 12],

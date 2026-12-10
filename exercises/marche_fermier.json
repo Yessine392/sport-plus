@@ -3,6 +3,7 @@
   "name": "Marche du fermier",
   "cat": "pull",
   "modes": "g",
+  "niv": 2,
   "muscles": "Grip · Trapèzes · Gainage",
   "type": "time",
   "val": [20, 35, 50],

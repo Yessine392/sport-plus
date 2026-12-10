@@ -3,6 +3,7 @@
   "name": "Fentes arrière croisées",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Fessiers · Stabilité",
   "type": "reps",
   "val": [8, 14, 20],

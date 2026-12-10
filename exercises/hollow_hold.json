@@ -3,6 +3,7 @@
   "name": "Hollow hold",
   "cat": "core",
   "modes": "hsg",
+  "niv": 3,
   "muscles": "Gainage profond",
   "type": "time",
   "val": [15, 28, 45],
@@ -19,5 +20,6 @@
     "Laisser le bas du dos décoller.",
     "Tirer le menton vers la poitrine."
   ],
-  "facile": "planche_commando"
+  "facile": "planche_commando",
+  "dur": "l_sit"
 }

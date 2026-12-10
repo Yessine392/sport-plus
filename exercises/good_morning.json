@@ -3,6 +3,7 @@
   "name": "Good morning",
   "cat": "legs",
   "modes": "g",
+  "niv": 3,
   "muscles": "Ischios · Lombaires",
   "type": "reps",
   "val": [8, 12, 16],
@@ -22,5 +23,6 @@
   "err": [
     "Arrondir le dos.",
     "Tendre complètement les genoux."
-  ]
+  ],
+  "facile": "good_morning_elastique"
 }

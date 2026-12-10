@@ -1,0 +1,24 @@
+{
+  "id": "squat_boxe",
+  "name": "Squat et directs",
+  "cat": "cardio",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Cardio · Jambes · Épaules",
+  "type": "reps",
+  "val": [10, 16, 24],
+  "tip": "Un squat, deux coups de poing : le cardio monte sans un seul saut.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, pieds écartés largeur d'épaules, poings devant le menton.",
+    "Descends en squat, dos droit.",
+    "Remonte et envoie un direct de chaque bras en pivotant légèrement le buste.",
+    "Ramène les poings au menton et enchaîne."
+  ],
+  "err": [
+    "Tendre le coude à fond et le verrouiller sèchement.",
+    "Bâcler le squat pour aller plus vite."
+  ],
+  "facile": "marche_active"
+}

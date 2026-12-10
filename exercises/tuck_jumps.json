@@ -3,6 +3,8 @@
   "name": "Tuck jumps",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 4,
+  "tags": ["saut"],
   "muscles": "Explosivité",
   "type": "reps",
   "val": [6, 12, 18],

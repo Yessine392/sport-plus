@@ -3,6 +3,7 @@
   "name": "Arnold press",
   "cat": "push",
   "modes": "g",
+  "niv": 3,
   "muscles": "Épaules complètes",
   "type": "reps",
   "val": [8, 12, 15],
@@ -22,5 +23,6 @@
   "err": [
     "Cambrer le bas du dos pour finir la répétition.",
     "Bâcler la rotation : elle doit accompagner toute la montée."
-  ]
+  ],
+  "facile": "developpe_epaules"
 }

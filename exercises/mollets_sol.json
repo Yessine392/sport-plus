@@ -1,0 +1,24 @@
+{
+  "id": "mollets_sol",
+  "name": "Mollets debout",
+  "cat": "legs",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Mollets",
+  "type": "reps",
+  "val": [12, 20, 30],
+  "tip": "Monte le plus haut possible et marque une seconde en haut : c'est là que le mollet travaille.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, pieds écartés largeur de bassin, une main sur un mur pour l'équilibre.",
+    "Monte sur la pointe des pieds, le plus haut possible.",
+    "Tiens une seconde en haut.",
+    "Redescends lentement, sans poser brutalement les talons."
+  ],
+  "err": [
+    "Rebondir en bas du mouvement.",
+    "Rouler sur le bord extérieur des pieds."
+  ],
+  "dur": "mollets_unilateral"
+}

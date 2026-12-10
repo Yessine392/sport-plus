@@ -3,6 +3,7 @@
   "name": "V-ups",
   "cat": "core",
   "modes": "hsg",
+  "niv": 3,
   "muscles": "Abdominaux complets",
   "type": "reps",
   "val": [6, 12, 20],
@@ -22,5 +23,6 @@
     "Arrondir le dos et plier les genoux.",
     "Se laisser retomber au sol."
   ],
-  "facile": "sit_ups"
+  "facile": "sit_ups",
+  "dur": "dragon_flag"
 }

@@ -3,6 +3,7 @@
   "name": "Ouverture des hanches",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Adducteurs · Dos",
   "type": "time",
   "val": [25, 30, 40],

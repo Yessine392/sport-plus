@@ -3,6 +3,7 @@
   "name": "Curl Zottman",
   "cat": "pull",
   "modes": "g",
+  "niv": 2,
   "muscles": "Biceps · Avant-bras",
   "type": "reps",
   "val": [8, 12, 15],

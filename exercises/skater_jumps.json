@@ -3,6 +3,8 @@
   "name": "Skater jumps",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Jambes · Latéral",
   "type": "reps",
   "val": [10, 16, 24],
@@ -22,5 +24,6 @@
   "err": [
     "Atterrir genou vers l'intérieur.",
     "Rester droit : penche légèrement le buste."
-  ]
+  ],
+  "facile": "patineur_sans_saut"
 }

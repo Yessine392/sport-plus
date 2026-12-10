@@ -3,6 +3,7 @@
   "name": "Cercles de bras",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Épaules",
   "type": "time",
   "val": [20, 25, 30],

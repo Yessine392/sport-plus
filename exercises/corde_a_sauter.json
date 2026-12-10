@@ -3,6 +3,8 @@
   "name": "Corde à sauter",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 2,
+  "tags": ["saut"],
   "muscles": "Cardio · Mollets",
   "type": "time",
   "val": [30, 50, 80],

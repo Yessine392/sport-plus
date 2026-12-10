@@ -1,0 +1,25 @@
+{
+  "id": "dips_lestes",
+  "name": "Dips lestés",
+  "cat": "push",
+  "modes": "g",
+  "niv": 5,
+  "muscles": "Pectoraux · Triceps",
+  "type": "reps",
+  "val": [3, 5, 8],
+  "kg": 5,
+  "tip": "Même descente contrôlée qu'au poids du corps : la charge ne doit rien changer au geste.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Fixe la charge : ceinture de lest, gilet ou haltère serré entre les pieds.",
+    "En appui bras tendus sur les barres, épaules basses.",
+    "Descends jusqu'à ce que les épaules passent juste sous les coudes.",
+    "Repousse jusqu'à tendre les bras."
+  ],
+  "err": [
+    "Descendre trop bas en forçant sur les épaules.",
+    "Rebondir en bas."
+  ],
+  "facile": "dips_barres"
+}

@@ -3,6 +3,7 @@
   "name": "Élévations latérales de jambe",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Abducteurs",
   "type": "reps",
   "val": [12, 18, 26],

@@ -1,0 +1,24 @@
+{
+  "id": "front_lever_groupe",
+  "name": "Front lever groupé",
+  "cat": "pull",
+  "modes": "sg",
+  "niv": 5,
+  "muscles": "Dos · Abdominaux",
+  "type": "time",
+  "val": [5, 10, 15],
+  "tip": "Dos à l'horizontale, genoux contre la poitrine : tire la barre vers tes hanches, bras tendus.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Suspendu à la barre, mains largeur d'épaules.",
+    "Ramène les genoux contre la poitrine et bascule en arrière.",
+    "Stabilise le dos à l'horizontale, bras tendus, omoplates serrées.",
+    "Tiens, puis redescends lentement."
+  ],
+  "err": [
+    "Plier les bras.",
+    "Laisser les hanches descendre sous les épaules."
+  ],
+  "facile": "tractions"
+}

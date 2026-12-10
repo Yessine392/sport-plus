@@ -3,6 +3,7 @@
   "name": "Pompes inclinées serrées",
   "cat": "push",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Triceps · Pectoraux",
   "type": "reps",
   "val": [8, 14, 22],

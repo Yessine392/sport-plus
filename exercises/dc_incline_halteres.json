@@ -3,6 +3,7 @@
   "name": "Développé incliné haltères",
   "cat": "push",
   "modes": "g",
+  "niv": 2,
   "muscles": "Haut des pectoraux",
   "type": "reps",
   "val": [8, 12, 15],

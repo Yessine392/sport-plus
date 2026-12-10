@@ -1,0 +1,24 @@
+{
+  "id": "marche_active",
+  "name": "Marche genoux hauts",
+  "cat": "cardio",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Cardio · Hanches",
+  "type": "time",
+  "val": [30, 45, 60],
+  "tip": "Un pied reste toujours au sol : tout le cardio, aucun impact.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, buste droit, regard devant.",
+    "Monte un genou à hauteur de hanche, puis l'autre, en marchant sur place.",
+    "Balance les bras en opposition, coudes pliés.",
+    "Garde un rythme régulier que tu peux tenir jusqu'au bout."
+  ],
+  "err": [
+    "Se pencher en arrière pour monter le genou.",
+    "Piétiner sans lever les genoux."
+  ],
+  "dur": "high_knees"
+}

@@ -3,6 +3,7 @@
   "name": "Pont fessier barre",
   "cat": "legs",
   "modes": "g",
+  "niv": 2,
   "muscles": "Fessiers · Ischios",
   "type": "reps",
   "val": [10, 15, 20],

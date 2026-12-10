@@ -3,6 +3,7 @@
   "name": "Cocons",
   "cat": "core",
   "modes": "hsg",
+  "niv": 3,
   "muscles": "Abdominaux complets",
   "type": "reps",
   "val": [8, 14, 22],

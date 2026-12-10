@@ -3,6 +3,7 @@
   "name": "Planche latérale",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Obliques",
   "type": "time",
   "val": [20, 35, 55],
@@ -23,5 +24,6 @@
   "err": [
     "Laisser la hanche descendre.",
     "Basculer le buste vers l'avant."
-  ]
+  ],
+  "facile": "planche_genoux"
 }

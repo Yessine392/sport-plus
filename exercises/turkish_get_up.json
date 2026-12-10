@@ -3,6 +3,7 @@
   "name": "Turkish get-up",
   "cat": "core",
   "modes": "g",
+  "niv": 4,
   "muscles": "Full body · Stabilité",
   "type": "reps",
   "val": [2, 4, 6],
@@ -24,5 +25,6 @@
   "err": [
     "Plier le bras qui porte la charge.",
     "Se précipiter entre les étapes."
-  ]
+  ],
+  "facile": "halo_kb"
 }

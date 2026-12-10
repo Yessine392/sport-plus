@@ -3,6 +3,8 @@
   "name": "Sauts en longueur",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Explosivité · Jambes",
   "type": "reps",
   "val": [5, 8, 12],
@@ -22,5 +24,6 @@
   "err": [
     "Atterrir jambes tendues.",
     "Enchaîner sans stabiliser la réception."
-  ]
+  ],
+  "facile": "squats"
 }

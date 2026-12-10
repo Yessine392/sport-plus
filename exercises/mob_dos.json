@@ -3,6 +3,7 @@
   "name": "Mobilité du dos",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Dos · Épaules",
   "type": "time",
   "val": [25, 30, 35],

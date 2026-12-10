@@ -3,6 +3,7 @@
   "name": "Pull-over haltère",
   "cat": "push",
   "modes": "g",
+  "niv": 2,
   "muscles": "Pectoraux · Dorsaux",
   "type": "reps",
   "val": [10, 12, 16],

@@ -3,6 +3,7 @@
   "name": "Squats",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [12, 20, 30],
@@ -26,7 +27,7 @@
   ],
   "sci": "Pense à « repousser le sol » plutôt qu'à contracter les cuisses : une consigne tournée vers l'extérieur augmente la force produite sur le moment (méta-analyse).",
   "ref": "grgic2021",
-  "facile": "wall_sit",
+  "facile": "squat_chaise",
   "dur": "fentes_arriere",
   "move3d": {
     "prim": [

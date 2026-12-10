@@ -3,6 +3,7 @@
   "name": "Touche-talons",
   "cat": "core",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Obliques",
   "type": "reps",
   "val": [16, 26, 40],

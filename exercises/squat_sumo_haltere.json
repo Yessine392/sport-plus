@@ -3,6 +3,7 @@
   "name": "Squat sumo haltère",
   "cat": "legs",
   "modes": "g",
+  "niv": 2,
   "muscles": "Adducteurs · Fessiers · Quadriceps",
   "type": "reps",
   "val": [10, 15, 20],

@@ -3,6 +3,7 @@
   "name": "Écartés inclinés",
   "cat": "push",
   "modes": "g",
+  "niv": 2,
   "muscles": "Haut des pectoraux",
   "type": "reps",
   "val": [10, 14, 18],

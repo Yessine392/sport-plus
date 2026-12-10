@@ -3,6 +3,7 @@
   "name": "Développé couché",
   "cat": "push",
   "modes": "g",
+  "niv": 3,
   "muscles": "Pectoraux · Triceps",
   "type": "reps",
   "val": [6, 10, 12],

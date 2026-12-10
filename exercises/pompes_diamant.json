@@ -3,6 +3,8 @@
   "name": "Pompes diamant",
   "cat": "push",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["poignets"],
   "muscles": "Triceps · Pectoraux",
   "type": "reps",
   "val": [4, 9, 16],

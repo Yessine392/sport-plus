@@ -3,6 +3,8 @@
   "name": "Pompes hindoues",
   "cat": "push",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["poignets"],
   "muscles": "Épaules · Pectoraux · Mobilité",
   "type": "reps",
   "val": [5, 10, 16],
@@ -18,5 +20,6 @@
   "err": [
     "Écraser le bas du dos en position haute.",
     "Aller vite : le mouvement doit rester fluide."
-  ]
+  ],
+  "facile": "pompes"
 }

@@ -3,6 +3,8 @@
   "name": "Box jumps",
   "cat": "legs",
   "modes": "sg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Explosivité",
   "type": "reps",
   "val": [6, 12, 18],

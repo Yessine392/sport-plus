@@ -3,6 +3,7 @@
   "name": "Step-up montée de genou",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Fessiers · Quadriceps · Équilibre",
   "type": "reps",
   "val": [8, 14, 20],

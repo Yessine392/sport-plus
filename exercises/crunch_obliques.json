@@ -3,6 +3,7 @@
   "name": "Crunch obliques",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Obliques",
   "type": "reps",
   "val": [12, 20, 30],

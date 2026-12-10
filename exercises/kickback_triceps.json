@@ -3,6 +3,7 @@
   "name": "Kickback triceps",
   "cat": "push",
   "modes": "g",
+  "niv": 1,
   "muscles": "Triceps",
   "type": "reps",
   "val": [10, 14, 18],

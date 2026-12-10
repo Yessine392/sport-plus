@@ -3,6 +3,7 @@
   "name": "Crunchs",
   "cat": "core",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Abdominaux",
   "type": "reps",
   "val": [15, 25, 40],

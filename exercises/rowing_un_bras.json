@@ -3,6 +3,7 @@
   "name": "Rowing un bras",
   "cat": "pull",
   "modes": "g",
+  "niv": 2,
   "muscles": "Dorsaux · Biceps",
   "type": "reps",
   "val": [8, 12, 16],

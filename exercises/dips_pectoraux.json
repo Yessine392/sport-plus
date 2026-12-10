@@ -3,6 +3,7 @@
   "name": "Dips version pectoraux",
   "cat": "push",
   "modes": "sg",
+  "niv": 4,
   "muscles": "Pectoraux",
   "type": "reps",
   "val": [4, 9, 16],

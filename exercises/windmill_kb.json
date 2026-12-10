@@ -3,6 +3,7 @@
   "name": "Windmill kettlebell",
   "cat": "core",
   "modes": "g",
+  "niv": 4,
   "muscles": "Obliques · Épaules",
   "type": "reps",
   "val": [4, 6, 10],
@@ -22,5 +23,6 @@
   "err": [
     "Fléchir le bras qui porte la charge.",
     "Arrondir le dos au lieu de basculer depuis la hanche."
-  ]
+  ],
+  "facile": "flexions_laterales_haltere"
 }

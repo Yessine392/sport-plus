@@ -3,6 +3,7 @@
   "name": "Halo kettlebell",
   "cat": "push",
   "modes": "g",
+  "niv": 2,
   "muscles": "Épaules · Mobilité · Gainage",
   "type": "reps",
   "val": [6, 10, 14],

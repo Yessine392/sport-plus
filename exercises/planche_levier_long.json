@@ -1,0 +1,24 @@
+{
+  "id": "planche_levier_long",
+  "name": "Planche bras avancés",
+  "cat": "core",
+  "modes": "hsg",
+  "niv": 4,
+  "muscles": "Gainage complet",
+  "type": "time",
+  "val": [10, 20, 30],
+  "tip": "Plus les coudes sont loin devant, plus le levier est long : quelques centimètres changent tout.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Place-toi en planche sur les avant-bras.",
+    "Avance les coudes d'une main ou deux devant les épaules.",
+    "Bascule le bassin vers l'avant et serre les fessiers.",
+    "Tiens sans laisser le ventre descendre."
+  ],
+  "err": [
+    "Creuser le bas du dos.",
+    "Monter les fesses pour se soulager."
+  ],
+  "facile": "planche"
+}

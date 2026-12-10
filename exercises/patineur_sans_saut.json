@@ -1,0 +1,24 @@
+{
+  "id": "patineur_sans_saut",
+  "name": "Patineur sans saut",
+  "cat": "cardio",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Cardio · Fessiers",
+  "type": "time",
+  "val": [30, 40, 50],
+  "tip": "De grands pas latéraux, buste penché : le geste du patineur, sans décoller du sol.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout, jambes légèrement fléchies, buste un peu penché.",
+    "Fais un grand pas de côté et croise l'autre jambe derrière, pointe au sol.",
+    "Touche le sol ou le genou avant avec la main opposée.",
+    "Repars de l'autre côté dans le même élan."
+  ],
+  "err": [
+    "Rester jambes tendues.",
+    "Faire de petits pas : cherche l'amplitude."
+  ],
+  "dur": "skater_jumps"
+}

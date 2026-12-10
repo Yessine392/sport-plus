@@ -3,6 +3,7 @@
   "name": "Relevés de jambes",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Bas des abdos",
   "type": "reps",
   "val": [8, 14, 22],

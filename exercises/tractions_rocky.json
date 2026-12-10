@@ -3,6 +3,7 @@
   "name": "Tractions Rocky",
   "cat": "pull",
   "modes": "sg",
+  "niv": 4,
   "muscles": "Dorsaux",
   "type": "reps",
   "val": [2, 4, 8],
@@ -23,5 +24,6 @@
   "err": [
     "Forcer derrière la nuque avec des épaules raides.",
     "Donner des à-coups."
-  ]
+  ],
+  "facile": "tractions"
 }

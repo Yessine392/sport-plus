@@ -3,6 +3,7 @@
   "name": "Soulevé de terre",
   "cat": "pull",
   "modes": "g",
+  "niv": 4,
   "muscles": "Chaîne postérieure",
   "type": "reps",
   "val": [5, 8, 12],

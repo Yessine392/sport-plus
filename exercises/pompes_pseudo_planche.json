@@ -1,0 +1,25 @@
+{
+  "id": "pompes_pseudo_planche",
+  "name": "Pompes pseudo-planche",
+  "cat": "push",
+  "modes": "hsg",
+  "niv": 5,
+  "tags": ["poignets"],
+  "muscles": "Épaules · Pectoraux · Gainage",
+  "type": "reps",
+  "val": [3, 6, 10],
+  "tip": "Mains au niveau de la taille, épaules loin devant : le poids du corps bascule sur les épaules.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "En planche, tourne les doigts vers l'extérieur et recule les mains au niveau du nombril.",
+    "Avance les épaules devant les mains, corps gainé.",
+    "Descends en gardant cette avancée, coudes le long du corps.",
+    "Repousse sans laisser les épaules reculer."
+  ],
+  "err": [
+    "Reculer les épaules en montant.",
+    "Laisser le bassin s'affaisser."
+  ],
+  "facile": "pompes_declinees"
+}

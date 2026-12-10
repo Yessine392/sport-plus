@@ -3,6 +3,7 @@
   "name": "Shrugs barre",
   "cat": "pull",
   "modes": "g",
+  "niv": 2,
   "muscles": "Trapèzes",
   "type": "reps",
   "val": [10, 14, 20],

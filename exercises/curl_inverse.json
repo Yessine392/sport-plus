@@ -3,6 +3,7 @@
   "name": "Curl inversé barre",
   "cat": "pull",
   "modes": "g",
+  "niv": 2,
   "muscles": "Avant-bras · Brachial",
   "type": "reps",
   "val": [8, 12, 16],

@@ -3,6 +3,8 @@
   "name": "Bench sprint",
   "cat": "legs",
   "modes": "sg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Cardio · Quadriceps",
   "type": "time",
   "val": [20, 30, 45],
@@ -21,5 +23,6 @@
   "err": [
     "Poser tout le pied et s'écraser sur le banc.",
     "Se pencher en arrière."
-  ]
+  ],
+  "facile": "step_up"
 }

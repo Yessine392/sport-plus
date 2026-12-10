@@ -3,6 +3,7 @@
   "name": "Extensions lombaires",
   "cat": "pull",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Lombaires",
   "type": "reps",
   "val": [10, 16, 24],

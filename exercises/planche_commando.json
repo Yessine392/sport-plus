@@ -3,6 +3,8 @@
   "name": "Planche commando",
   "cat": "core",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["poignets"],
   "muscles": "Gainage · Triceps · Épaules",
   "type": "reps",
   "val": [6, 12, 18],

@@ -3,6 +3,7 @@
   "name": "Relevés de jambes suspendus",
   "cat": "core",
   "modes": "sg",
+  "niv": 4,
   "muscles": "Abdominaux · Grip",
   "type": "reps",
   "val": [5, 10, 16],

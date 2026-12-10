@@ -3,6 +3,7 @@
   "name": "Pont fessier 1 jambe",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Fessiers · Unilatéral",
   "type": "reps",
   "val": [8, 12, 18],

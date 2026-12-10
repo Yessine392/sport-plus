@@ -3,6 +3,7 @@
   "name": "Renegade row",
   "cat": "pull",
   "modes": "g",
+  "niv": 4,
   "muscles": "Dos · Gainage",
   "type": "reps",
   "val": [6, 12, 18],
@@ -23,5 +24,6 @@
   "err": [
     "Laisser le bassin tourner.",
     "Monter les fesses."
-  ]
+  ],
+  "facile": "rowing_un_bras"
 }

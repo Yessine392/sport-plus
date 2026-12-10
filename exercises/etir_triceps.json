@@ -3,6 +3,7 @@
   "name": "Étirement triceps",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Triceps · Dorsaux",
   "type": "time",
   "val": [20, 25, 30],

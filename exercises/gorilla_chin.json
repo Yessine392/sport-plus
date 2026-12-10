@@ -3,6 +3,7 @@
   "name": "Gorilla chin crunch",
   "cat": "core",
   "modes": "sg",
+  "niv": 4,
   "muscles": "Abdos · Dorsaux",
   "type": "reps",
   "val": [4, 8, 14],
@@ -23,5 +24,6 @@
   "err": [
     "Se balancer.",
     "Ne monter que les genoux sans tirer avec les bras."
-  ]
+  ],
+  "facile": "releves_genoux_suspendus"
 }

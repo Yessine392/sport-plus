@@ -3,6 +3,7 @@
   "name": "Tractions sternum",
   "cat": "pull",
   "modes": "sg",
+  "niv": 4,
   "muscles": "Dorsaux · Milieu du dos",
   "type": "reps",
   "val": [2, 5, 9],
@@ -21,5 +22,6 @@
   "err": [
     "Tirer le menton vers la barre comme une traction classique.",
     "Donner un coup de reins."
-  ]
+  ],
+  "facile": "tractions"
 }

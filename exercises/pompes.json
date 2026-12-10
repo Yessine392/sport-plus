@@ -3,6 +3,8 @@
   "name": "Pompes",
   "cat": "push",
   "modes": "hsg",
+  "niv": 2,
+  "tags": ["poignets"],
   "muscles": "Pectoraux · Triceps",
   "type": "reps",
   "val": [8, 15, 25],

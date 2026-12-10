@@ -3,6 +3,7 @@
   "name": "Moulins au sol",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Hanches · Bas du dos",
   "type": "time",
   "val": [20, 25, 30],

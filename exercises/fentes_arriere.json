@@ -3,6 +3,7 @@
   "name": "Fentes arrière",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [10, 16, 24],
@@ -19,6 +20,6 @@
     "Laisser le genou avant rentrer vers l'intérieur.",
     "Pencher le buste."
   ],
-  "facile": "squats",
+  "facile": "fentes_statiques",
   "dur": "fentes_marchees"
 }

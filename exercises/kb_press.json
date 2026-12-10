@@ -3,6 +3,7 @@
   "name": "Développé kettlebells",
   "cat": "push",
   "modes": "g",
+  "niv": 3,
   "muscles": "Épaules · Triceps",
   "type": "reps",
   "val": [6, 10, 14],
@@ -22,5 +23,6 @@
   "err": [
     "Cambrer le bas du dos.",
     "Laisser les poignets se casser vers l'arrière."
-  ]
+  ],
+  "facile": "developpe_un_bras"
 }

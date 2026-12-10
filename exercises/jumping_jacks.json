@@ -3,6 +3,8 @@
   "name": "Jumping jacks",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 2,
+  "tags": ["saut"],
   "muscles": "Cardio complet",
   "type": "time",
   "val": [25, 40, 60],
@@ -19,5 +21,6 @@
     "Atterrir sur les talons.",
     "Ne lever les bras qu'à moitié."
   ],
+  "facile": "jacks_sans_saut",
   "dur": "star_jumps"
 }

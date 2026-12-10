@@ -3,6 +3,8 @@
   "name": "Talons-fesses",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 1,
+  "tags": ["saut"],
   "muscles": "Cardio · Ischios",
   "type": "time",
   "val": [20, 30, 45],
@@ -18,5 +20,6 @@
   "err": [
     "Se pencher en avant.",
     "Lever les genoux devant soi."
-  ]
+  ],
+  "facile": "marche_active"
 }

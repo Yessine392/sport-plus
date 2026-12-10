@@ -1,0 +1,25 @@
+{
+  "id": "dragon_flag",
+  "name": "Dragon flag",
+  "cat": "core",
+  "modes": "hsg",
+  "niv": 5,
+  "muscles": "Abdominaux · Gainage",
+  "type": "reps",
+  "val": [2, 4, 6],
+  "tempo": "Descente en 3 à 5 s",
+  "tip": "Le corps descend d'un bloc, des épaules aux pieds : seules les épaules touchent le support.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Allonge-toi sur un banc ou au sol et agrippe un appui solide derrière la tête.",
+    "Monte les jambes et le bassin à la verticale, en appui sur le haut du dos.",
+    "Descends le corps tendu, le plus lentement possible, sans plier les hanches.",
+    "Remonte avant de toucher le sol, ou repose et recommence."
+  ],
+  "err": [
+    "Plier les hanches pendant la descente.",
+    "Creuser le bas du dos."
+  ],
+  "facile": "releves_jambes"
+}

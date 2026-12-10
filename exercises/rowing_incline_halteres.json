@@ -3,6 +3,7 @@
   "name": "Rowing buste appuyé",
   "cat": "pull",
   "modes": "g",
+  "niv": 2,
   "muscles": "Milieu du dos · Dorsaux",
   "type": "reps",
   "val": [8, 12, 16],

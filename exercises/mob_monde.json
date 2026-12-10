@@ -3,6 +3,7 @@
   "name": "Grande fente avec rotation",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Hanches · Colonne · Ischios",
   "type": "time",
   "val": [30, 40, 50],

@@ -3,6 +3,7 @@
   "name": "Squat bulgare",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 3,
   "muscles": "Quadriceps · Fessiers",
   "type": "reps",
   "val": [6, 12, 18],

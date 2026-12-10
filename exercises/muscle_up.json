@@ -3,6 +3,7 @@
   "name": "Muscle-up",
   "cat": "pull",
   "modes": "sg",
+  "niv": 5,
   "muscles": "Dos · Pectoraux · Triceps",
   "type": "reps",
   "val": [1, 3, 6],
@@ -23,5 +24,6 @@
   "err": [
     "Passer un coude après l'autre.",
     "Tirer trop bas pour réussir la bascule."
-  ]
+  ],
+  "facile": "tractions_sternum"
 }

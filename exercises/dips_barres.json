@@ -3,6 +3,7 @@
   "name": "Dips aux barres",
   "cat": "push",
   "modes": "sg",
+  "niv": 3,
   "muscles": "Triceps · Pectoraux",
   "type": "reps",
   "val": [4, 10, 18],

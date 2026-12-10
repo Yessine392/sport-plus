@@ -3,6 +3,7 @@
   "name": "Tractions latérales",
   "cat": "pull",
   "modes": "sg",
+  "niv": 5,
   "muscles": "Dorsaux · Biceps",
   "type": "reps",
   "val": [2, 5, 10],

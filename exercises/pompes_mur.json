@@ -1,0 +1,24 @@
+{
+  "id": "pompes_mur",
+  "name": "Pompes au mur",
+  "cat": "push",
+  "modes": "hsg",
+  "niv": 1,
+  "muscles": "Pectoraux · Triceps",
+  "type": "reps",
+  "val": [8, 14, 20],
+  "tip": "Plus tes pieds sont loin du mur, plus c'est dur : règle la distance pour finir la série proprement.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout face à un mur, pose les mains à hauteur de poitrine, un peu plus larges que les épaules.",
+    "Recule les pieds d'un grand pas, corps droit de la tête aux talons.",
+    "Plie les coudes pour amener la poitrine près du mur.",
+    "Repousse le mur jusqu'à tendre les bras."
+  ],
+  "err": [
+    "Cambrer le dos ou sortir les fesses.",
+    "Écarter les coudes à l'horizontale."
+  ],
+  "dur": "pompes_inclinees"
+}

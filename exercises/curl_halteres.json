@@ -3,6 +3,7 @@
   "name": "Curl haltères",
   "cat": "pull",
   "modes": "g",
+  "niv": 1,
   "muscles": "Biceps",
   "type": "reps",
   "val": [8, 12, 16],

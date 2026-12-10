@@ -3,6 +3,8 @@
   "name": "Pompes sur les genoux",
   "cat": "push",
   "modes": "hsg",
+  "niv": 1,
+  "tags": ["poignets"],
   "muscles": "Pectoraux · Triceps",
   "type": "reps",
   "val": [8, 15, 25],

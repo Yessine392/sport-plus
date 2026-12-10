@@ -3,6 +3,7 @@
   "name": "Étirement quadriceps",
   "cat": "mob",
   "modes": "hsg",
+  "niv": 1,
   "muscles": "Quadriceps",
   "type": "time",
   "val": [25, 30, 40],

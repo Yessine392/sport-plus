@@ -63,6 +63,14 @@
       <span style="color:var(--txt3);font-size:18px">›</span>
     </button>
 
+    <button class="gencard" style="margin-top:11px" onclick="openLevelTest()">
+      <span class="gi">🎯</span>
+      <span style="flex:1">
+        <h4>Trouver mon niveau</h4>
+        <p><span id="lvcard-t"></span>. Quatre questions pour le régler, de la reprise à l'expert.</p>
+      </span>
+      <span style="color:var(--txt3);font-size:18px">›</span>
+    </button>
     <button class="gencard" style="margin-top:11px" onclick="openScience()">
       <span class="gi">🔬</span>
       <span style="flex:1">
@@ -86,6 +94,7 @@
     </div>
     <div class="chips" id="libmodes"></div>
     <div class="chips" id="libcats" style="margin-top:7px"></div>
+    <div class="chips" id="libnivs" style="margin-top:7px"></div>
     <p class="eyebrow mut" id="libcount" style="margin:14px 2px 0"></p>
     <div class="exlist" id="exlist"></div>
   </section>
@@ -120,6 +129,13 @@
 
     <div class="sec-head"><h2 class="sec">Niveau</h2></div>
     <div class="optrow" id="setlevel"></div>
+    <p class="setnote"><span id="setleveld"></span> <button class="lnk" onclick="openLevelTest()">Faire le test ›</button></p>
+
+    <div class="sec-head"><h2 class="sec">Adaptation</h2></div>
+    <div class="tog"><div><div class="tl">Adapter les exercices à mon niveau</div><div class="td">Dans les programmes, remplace les mouvements trop durs ou trop faciles par leur variante adaptée</div></div><div class="sw on" data-k="adapt"></div></div>
+    <div class="tog"><div><div class="tl">Sans sauts</div><div class="td">Séances silencieuses et sans impact : les sauts sont remplacés</div></div><div class="sw" data-k="noSaut"></div></div>
+    <div class="tog"><div><div class="tl">Ménager les poignets</div><div class="td">Évite les appuis prolongés sur les mains (pompes au sol, planches bras tendus)</div></div><div class="sw" data-k="noPoignets"></div></div>
+    <div class="tog"><div><div class="tl">Ménager les genoux</div><div class="td">Évite les sauts et les flexions profondes sur une jambe. En cas de douleur, demande un avis médical</div></div><div class="sw" data-k="noGenoux"></div></div>
 
     <div class="sec-head"><h2 class="sec">Objectif par semaine</h2></div>
     <div class="optrow" id="setgoal"></div>
@@ -203,6 +219,7 @@
       </div>
     </div>
     <p class="loghint" id="loghint"></p>
+    <button class="skipph sug" id="sugbtn" hidden></button>
     <button class="skipph" id="skipphase" onclick="skipPhase()" hidden>Passer l'échauffement ›</button>
   </div>
 

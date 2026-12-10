@@ -3,6 +3,7 @@
   "name": "Ciseaux",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Bas des abdos",
   "type": "time",
   "val": [20, 30, 45],

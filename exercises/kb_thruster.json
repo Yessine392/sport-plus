@@ -3,6 +3,7 @@
   "name": "Kettlebell thruster",
   "cat": "push",
   "modes": "g",
+  "niv": 3,
   "muscles": "Full body",
   "type": "reps",
   "val": [8, 12, 18],
@@ -24,5 +25,6 @@
   "err": [
     "Couper le mouvement en deux temps.",
     "Laisser les coudes tomber en bas du squat."
-  ]
+  ],
+  "facile": "goblet_squat"
 }

@@ -3,6 +3,8 @@
   "name": "Box jumps latéraux",
   "cat": "legs",
   "modes": "sg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Explosivité latérale",
   "type": "reps",
   "val": [6, 10, 16],
@@ -22,5 +24,6 @@
   "err": [
     "Croiser les pieds en l'air.",
     "Atterrir jambes raides."
-  ]
+  ],
+  "facile": "step_up"
 }

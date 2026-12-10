@@ -1,0 +1,25 @@
+{
+  "id": "gainage_dos",
+  "name": "Planche inversée",
+  "cat": "core",
+  "modes": "hsg",
+  "niv": 2,
+  "tags": ["poignets"],
+  "muscles": "Fessiers · Dos · Épaules",
+  "type": "time",
+  "val": [15, 25, 40],
+  "tip": "Le gainage de la face arrière : hanches hautes, poitrine ouverte.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Assieds-toi jambes tendues, mains posées derrière les fesses, doigts vers les pieds.",
+    "Pousse dans les mains et les talons pour décoller le bassin.",
+    "Aligne chevilles, hanches et épaules, regard vers le plafond.",
+    "Tiens en serrant les fessiers."
+  ],
+  "err": [
+    "Laisser le bassin redescendre.",
+    "Hausser les épaules vers les oreilles."
+  ],
+  "facile": "pont_fessier"
+}

@@ -3,6 +3,8 @@
   "name": "Pompes déclinées",
   "cat": "push",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["poignets"],
   "muscles": "Haut des pecs · Épaules",
   "type": "reps",
   "val": [5, 10, 16],

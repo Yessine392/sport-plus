@@ -3,6 +3,7 @@
   "name": "Élévations latérales",
   "cat": "push",
   "modes": "g",
+  "niv": 1,
   "muscles": "Deltoïdes latéraux",
   "type": "reps",
   "val": [10, 15, 20],

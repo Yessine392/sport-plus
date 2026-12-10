@@ -3,6 +3,7 @@
   "name": "Planche",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Gainage complet",
   "type": "time",
   "val": [25, 45, 80],
@@ -22,6 +23,6 @@
     "Laisser le bassin s'affaisser.",
     "Monter les fesses pour se soulager."
   ],
-  "facile": "dead_bug",
+  "facile": "planche_genoux",
   "dur": "planche_commando"
 }

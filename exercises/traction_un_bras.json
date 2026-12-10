@@ -3,6 +3,7 @@
   "name": "Traction un bras",
   "cat": "pull",
   "modes": "sg",
+  "niv": 5,
   "muscles": "Dorsaux · Biceps",
   "type": "reps",
   "val": [1, 2, 4],

@@ -3,6 +3,7 @@
   "name": "Kettlebell swing",
   "cat": "legs",
   "modes": "g",
+  "niv": 3,
   "muscles": "Chaîne postérieure · Cardio",
   "type": "reps",
   "val": [12, 20, 30],
@@ -25,5 +26,6 @@
   "err": [
     "Faire un squat au lieu d'une charnière de hanche.",
     "Lever la kettlebell avec les bras."
-  ]
+  ],
+  "facile": "pont_fessier_barre"
 }

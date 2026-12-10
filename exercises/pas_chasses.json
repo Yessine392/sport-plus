@@ -3,6 +3,7 @@
   "name": "Pas chassés",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Cardio · Latéral",
   "type": "time",
   "val": [20, 30, 45],

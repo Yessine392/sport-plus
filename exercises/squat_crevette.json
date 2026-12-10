@@ -1,0 +1,25 @@
+{
+  "id": "squat_crevette",
+  "name": "Squat crevette",
+  "cat": "legs",
+  "modes": "hsg",
+  "niv": 5,
+  "tags": ["genoux"],
+  "muscles": "Quadriceps · Fessiers",
+  "type": "reps",
+  "val": [2, 4, 6],
+  "tip": "Une jambe pliée derrière toi, le genou vient effleurer le sol : plus rude qu'il n'y paraît.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Debout sur une jambe, attrape la cheville de l'autre derrière toi.",
+    "Penche le buste et descends lentement, bras libre devant.",
+    "Pose doucement le genou arrière au sol, juste derrière le talon d'appui.",
+    "Remonte en poussant dans le pied d'appui."
+  ],
+  "err": [
+    "Laisser tomber le genou au sol.",
+    "S'aider d'un élan du buste."
+  ],
+  "facile": "squat_bulgare"
+}

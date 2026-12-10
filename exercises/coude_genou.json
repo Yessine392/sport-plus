@@ -3,6 +3,7 @@
   "name": "Crunch coude-genou",
   "cat": "core",
   "modes": "hsg",
+  "niv": 2,
   "muscles": "Obliques",
   "type": "reps",
   "val": [10, 16, 24],

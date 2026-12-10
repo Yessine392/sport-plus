@@ -3,6 +3,8 @@
   "name": "Sauts de grenouille",
   "cat": "cardio",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["saut"],
   "muscles": "Quadriceps · Cardio",
   "type": "reps",
   "val": [6, 10, 16],
@@ -22,5 +24,6 @@
   "err": [
     "Atterrir sur des jambes tendues.",
     "Arrondir le dos en descendant."
-  ]
+  ],
+  "facile": "squats"
 }

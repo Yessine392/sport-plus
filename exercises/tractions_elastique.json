@@ -3,6 +3,7 @@
   "name": "Tractions à l'élastique",
   "cat": "pull",
   "modes": "sg",
+  "niv": 2,
   "muscles": "Dorsaux",
   "type": "reps",
   "val": [5, 10, 15],

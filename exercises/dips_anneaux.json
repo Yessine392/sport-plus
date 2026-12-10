@@ -3,6 +3,7 @@
   "name": "Dips aux anneaux",
   "cat": "push",
   "modes": "sg",
+  "niv": 5,
   "muscles": "Triceps · Stabilisateurs",
   "type": "reps",
   "val": [3, 6, 12],

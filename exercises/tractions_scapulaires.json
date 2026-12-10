@@ -3,6 +3,7 @@
   "name": "Tractions scapulaires",
   "cat": "pull",
   "modes": "sg",
+  "niv": 1,
   "muscles": "Trapèzes · Omoplates",
   "type": "reps",
   "val": [6, 10, 15],

@@ -3,6 +3,7 @@
   "name": "Floor press haltères",
   "cat": "push",
   "modes": "g",
+  "niv": 1,
   "muscles": "Triceps · Pectoraux",
   "type": "reps",
   "val": [8, 12, 16],

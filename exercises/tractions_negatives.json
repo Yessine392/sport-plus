@@ -3,6 +3,7 @@
   "name": "Tractions négatives",
   "cat": "pull",
   "modes": "sg",
+  "niv": 2,
   "muscles": "Dorsaux · Biceps",
   "type": "reps",
   "val": [2, 4, 6],

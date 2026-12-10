@@ -3,6 +3,7 @@
   "name": "Rotation externe élastique",
   "cat": "push",
   "modes": "g",
+  "niv": 1,
   "muscles": "Coiffe des rotateurs",
   "type": "reps",
   "val": [12, 15, 20],

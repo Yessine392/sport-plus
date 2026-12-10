@@ -1,0 +1,24 @@
+{
+  "id": "essuie_glaces",
+  "name": "Essuie-glaces suspendus",
+  "cat": "core",
+  "modes": "sg",
+  "niv": 5,
+  "muscles": "Obliques · Abdominaux",
+  "type": "reps",
+  "val": [2, 5, 8],
+  "tip": "Jambes à la verticale, tu les balances d'un côté à l'autre comme un essuie-glace.",
+  "img": [],
+  "src": "",
+  "steps": [
+    "Suspendu à la barre, monte les jambes tendues jusqu'à ce que les pieds touchent presque la barre.",
+    "Garde le bassin haut, bras légèrement fléchis.",
+    "Descends les jambes d'un côté jusqu'à l'horizontale.",
+    "Reviens au centre et descends de l'autre côté."
+  ],
+  "err": [
+    "Laisser retomber le bassin.",
+    "Se servir de l'élan."
+  ],
+  "facile": "hanging_pike"
+}

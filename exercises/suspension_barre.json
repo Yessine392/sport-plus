@@ -3,6 +3,7 @@
   "name": "Suspension à la barre",
   "cat": "pull",
   "modes": "sg",
+  "niv": 1,
   "muscles": "Grip · Épaules",
   "type": "time",
   "val": [15, 30, 50],

@@ -3,6 +3,7 @@
   "name": "Push press",
   "cat": "push",
   "modes": "g",
+  "niv": 3,
   "muscles": "Épaules · Jambes",
   "type": "reps",
   "val": [5, 8, 12],
@@ -23,5 +24,6 @@
   "err": [
     "Pencher le buste vers l'avant pendant la flexion.",
     "Pousser avec les bras avant d'avoir fini l'extension des jambes."
-  ]
+  ],
+  "facile": "developpe_epaules"
 }

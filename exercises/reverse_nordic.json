@@ -3,6 +3,8 @@
   "name": "Nordic inversé",
   "cat": "legs",
   "modes": "hsg",
+  "niv": 3,
+  "tags": ["genoux"],
   "muscles": "Quadriceps",
   "type": "reps",
   "val": [4, 8, 12],
@@ -19,5 +21,7 @@
   "err": [
     "Casser les hanches et s'asseoir sur les talons.",
     "Cambrer le dos."
-  ]
+  ],
+  "facile": "squats",
+  "dur": "sissy_squat"
 }

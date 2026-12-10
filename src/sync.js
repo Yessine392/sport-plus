@@ -1,41 +1,28 @@
 /* ─────────── COMPTE ET SYNCHRO (facultatif) ───────────
-   Connexion par e-mail (code à 6 chiffres ou lien) sur Supabase, appelé en fetch simple.
+   Compte e-mail + mot de passe, servi par api/sync.js (fonction Vercel, base Neon).
    Les données restent d'abord sur l'appareil ; la copie en ligne est fusionnée à chaque synchro.
    Fusion à trois : la dernière version synchronisée (base) dit ce qui a été ajouté ou effacé de chaque côté. */
-const SYNC_URL = '';   // https://<ref>.supabase.co
-const SYNC_KEY = '';   // clé publique (anon / publishable)
+const SYNC_API = 'api/sync';
 const SYNC_LS = 'forge.sync', SYNC_BASE = 'forge.sync.base', SYNC_LOCAL = ['voiceName'];
-let syncBusy = false, syncTimer = 0, syncStep = null, syncMail = '', syncErr = '';
+let syncBusy = false, syncTimer = 0, syncMail = '', syncErr = '';
 
-const syncOn = () => !!(SYNC_URL && SYNC_KEY);
+const syncOn = () => /^https?:$/.test(location.protocol);
 function syncSess(){ try{ return JSON.parse(localStorage.getItem(SYNC_LS) || 'null'); }catch(e){ return null; } }
 function syncSetSess(s){ try{ s ? localStorage.setItem(SYNC_LS, JSON.stringify(s)) : localStorage.removeItem(SYNC_LS); }catch(e){} }
 function syncGetBase(){ try{ return JSON.parse(localStorage.getItem(SYNC_BASE) || 'null'); }catch(e){ return null; } }
 function syncSetBase(b){ try{ b ? localStorage.setItem(SYNC_BASE, JSON.stringify(b)) : localStorage.removeItem(SYNC_BASE); }catch(e){} }
 
-async function syncApi(path, opt){
-  opt = opt || {};
-  const s = syncSess(), h = Object.assign({apikey: SYNC_KEY, 'Content-Type': 'application/json'}, opt.headers || {});
-  if(s && s.at && !opt.anon) h.Authorization = 'Bearer ' + s.at;
-  const r = await fetch(SYNC_URL + path, {method: opt.method || 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined});
-  const t = await r.text(); let j = null; try{ j = t ? JSON.parse(t) : null; }catch(e){}
-  if(!r.ok){ const e = new Error((j && (j.msg || j.message || j.error_description || j.error)) || ('HTTP ' + r.status)); e.status = r.status; e.code = j && (j.error_code || j.code); throw e; }
-  return j;
-}
-function syncKeep(j, email){
-  syncSetSess({at: j.access_token, rt: j.refresh_token, exp: Math.floor(Date.now()/1000) + (+j.expires_in || 3600),
-    uid: j.user && j.user.id, email: (j.user && j.user.email) || email, last: 0});
-}
-async function syncToken(){
-  const s = syncSess(); if(!s) throw new Error('déconnecté');
-  if(s.exp - 120 > Date.now()/1000) return s;
-  try{
-    const j = await syncApi('/auth/v1/token?grant_type=refresh_token', {method:'POST', anon:true, body:{refresh_token: s.rt}});
-    syncKeep(j, s.email); const n = syncSess(); n.last = s.last; syncSetSess(n); return n;
-  }catch(e){
-    if(e.status >= 400 && e.status < 500){ syncSetSess(null); syncSetBase(null); syncErr = 'Session expirée : reconnecte-toi.'; syncDraw(); }
+async function syncApi(method, body){
+  const s = syncSess(), h = {'Content-Type': 'application/json'};
+  if(s && s.tok) h.Authorization = 'Bearer ' + s.tok;
+  const r = await fetch(SYNC_API, {method, headers: h, cache: 'no-store', body: body ? JSON.stringify(body) : undefined});
+  let j = null; try{ j = await r.json(); }catch(e){}
+  if(!r.ok){
+    const e = new Error((j && j.error) || ('HTTP ' + r.status)); e.status = r.status;
+    if(r.status === 401 && j && j.error === 'session' && s){ syncSetSess(null); syncSetBase(null); syncErr = 'Session terminée : reconnecte-toi.'; }
     throw e;
   }
+  return j;
 }
 
 /* ── fusion ── */
@@ -72,15 +59,12 @@ async function syncNow(manual){
   if(!navigator.onLine){ if(manual) toast('Hors ligne : synchro plus tard'); syncDraw(); return; }
   syncBusy = true; syncDraw();
   try{
-    const s = await syncToken();
-    const rows = await syncApi('/rest/v1/forge_data?select=data&user_id=eq.' + s.uid);
-    const rem = rows && rows[0] ? rows[0].data : null;
+    const rem = (await syncApi('GET')).data;
     const loc = JSON.parse(JSON.stringify(S)), mt = S._mt;
     const merged = rem ? clean(syncMerge(syncGetBase(), loc, rem)) : loc;
     const txt = JSON.stringify(merged);
     if(!rem || txt !== JSON.stringify(rem))
-      await syncApi('/rest/v1/forge_data?on_conflict=user_id', {method:'POST', headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
-        body:{user_id: s.uid, data: merged, updated_at: new Date().toISOString()}});
+      await syncApi('PUT', {data: merged});
     syncSetBase(merged);
     const n = syncSess(); if(n){ n.last = Date.now(); syncSetSess(n); }
     syncErr = '';
@@ -89,7 +73,7 @@ async function syncNow(manual){
       else { S = merged; try{ localStorage.setItem(LS, txt); }catch(e){} syncRedraw(); if(manual) toast('Données synchronisées'); }
     } else if(manual) toast('Déjà à jour');
   }catch(e){
-    syncErr = navigator.onLine ? 'Synchro impossible : ' + e.message : '';
+    if(e.status !== 401) syncErr = navigator.onLine ? 'Synchro impossible pour le moment.' : '';
     if(manual) toast(navigator.onLine ? 'Synchro impossible' : 'Hors ligne : synchro plus tard');
   }finally{ syncBusy = false; syncDraw(); }
 }
@@ -103,47 +87,32 @@ const syncSave0 = save;
 save = function(){ S._mt = Date.now(); syncSave0(); if(syncOn() && syncSess()) syncLater(4000); };
 
 /* ── connexion ── */
-async function syncSend(){
-  const v = (document.getElementById('sy-mail') || {}).value || '';
-  const email = v.trim().toLowerCase();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast('Adresse e-mail invalide'); return; }
+const SYNC_MSG = {email:'Adresse e-mail invalide.', password:'Mot de passe : 8 caractères au moins.', exists:'Un compte existe déjà avec cette adresse : connecte-toi.',
+  bad:'E-mail ou mot de passe incorrect.', locked:'Trop d\'essais : réessaie dans 15 minutes.'};
+async function syncAuth(action){
+  const email = ($('#sy-mail').value || '').trim().toLowerCase(), password = $('#sy-pw').value || '';
+  syncMail = email;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ syncErr = SYNC_MSG.email; syncDraw(); return; }
+  if(password.length < 8){ syncErr = SYNC_MSG.password; syncDraw(); return; }
   if(!navigator.onLine){ toast('Connexion internet nécessaire'); return; }
   syncBusy = true; syncErr = ''; syncDraw();
   try{
-    const back = /^https?:$/.test(location.protocol) ? '?redirect_to=' + encodeURIComponent(location.origin + location.pathname) : '';
-    await syncApi('/auth/v1/otp' + back, {method:'POST', anon:true, body:{email, create_user:true}});
-    syncMail = email; syncStep = 'code';
-  }catch(e){ syncErr = e.status === 429 ? 'Trop de demandes : réessaie dans quelques minutes.' : 'Envoi impossible : ' + e.message; }
+    const j = await syncApi('POST', {action, email, password});
+    syncSetSess({tok: j.token, email: j.email, last: 0}); syncSetBase(null);
+    toast(action === 'signup' ? 'Compte créé' : 'Connecté'); setTimeout(() => syncNow(true), 0);
+  }catch(e){ syncErr = SYNC_MSG[e.message] || 'Service indisponible pour le moment.'; }
   finally{ syncBusy = false; syncDraw(); }
 }
-async function syncVerify(){
-  const token = ((document.getElementById('sy-code') || {}).value || '').replace(/\D/g, '');
-  if(token.length < 6){ toast('Entre le code reçu par e-mail'); return; }
-  syncBusy = true; syncErr = ''; syncDraw();
-  try{
-    const j = await syncApi('/auth/v1/verify', {method:'POST', anon:true, body:{type:'email', email: syncMail, token}});
-    syncKeep(j, syncMail); syncSetBase(null); syncStep = null;
-    toast('Connecté'); setTimeout(() => syncNow(true), 0);
-  }catch(e){ syncErr = 'Code refusé ou expiré.'; }
-  finally{ syncBusy = false; syncDraw(); }
+function syncLogout(){
+  if(syncSess()) syncApi('POST', {action:'logout'}).catch(() => {});
+  setTimeout(() => { syncSetSess(null); syncSetBase(null); syncErr = ''; syncDraw(); }, 0);
+  toast('Déconnecté : tes données restent sur cet appareil');
 }
-/* Lien reçu par e-mail : la session arrive dans l'adresse (#access_token=…). */
-function syncFromLink(){
-  if(!syncOn() || !/access_token=/.test(location.hash)) return;
-  const p = new URLSearchParams(location.hash.slice(1));
-  try{
-    const u = JSON.parse(decodeURIComponent(escape(atob(p.get('access_token').split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));
-    syncKeep({access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: p.get('expires_in'), user:{id: u.sub, email: u.email}});
-    syncSetBase(null); toast('Connecté');
-  }catch(e){}
-  history.replaceState(null, '', location.pathname + location.search);
-}
-function syncLogout(){ syncSetSess(null); syncSetBase(null); syncStep = null; syncErr = ''; syncDraw(); toast('Déconnecté : les données restent sur cet appareil'); }
 async function syncDelete(){
   syncBusy = true; syncDraw();
-  try{ await syncToken(); await syncApi('/rest/v1/rpc/forge_delete_me', {method:'POST', body:{}}); syncLogout(); toast('Compte et copie en ligne supprimés'); }
-  catch(e){ syncBusy = false; syncDraw(); toast('Suppression impossible'); }
-  finally{ syncBusy = false; }
+  try{ await syncApi('POST', {action:'delete'}); syncSetSess(null); syncSetBase(null); toast('Compte et copie en ligne supprimés'); }
+  catch(e){ toast('Suppression impossible'); }
+  finally{ syncBusy = false; syncDraw(); }
 }
 
 /* ── interface : bloc « Compte » dans Réglages, juste avant la sauvegarde ── */
@@ -156,7 +125,7 @@ function syncDraw(){
     head.insertAdjacentHTML('beforebegin', '<div class="sec-head"><h2 class="sec">Compte (facultatif)</h2></div><div id="syncbox"></div>');
     box = document.getElementById('syncbox');
     const st = document.createElement('style');
-    st.textContent = '#syncbox p{font-size:13px;color:var(--txt2);line-height:1.5;margin:0 0 10px}#syncbox .sy-in{width:100%;box-sizing:border-box;background:var(--surf);border:1px solid var(--line2);border-radius:11px;color:var(--txt);padding:12px;font-size:16px;margin-bottom:9px}#syncbox .sy-err{color:#e5484d}#syncbox .lnk{margin-top:8px}';
+    st.textContent = '#syncbox p{font-size:13px;color:var(--txt2);line-height:1.5;margin:0 0 10px}#syncbox .sy-in{width:100%;box-sizing:border-box;background:var(--surf);border:1px solid var(--line2);border-radius:11px;color:var(--txt);padding:12px;font-size:16px;margin-bottom:9px}#syncbox .sy-err{color:#e5484d}#syncbox .lnk{margin-top:8px}#syncbox .sy-small{font-size:11.5px;color:var(--txt3);margin:9px 0 0}';
     document.head.appendChild(st);
   }
   const s = syncSess(), dis = syncBusy ? ' disabled' : '', err = syncErr ? `<p class="sy-err">${esc(syncErr)}</p>` : '';
@@ -168,19 +137,16 @@ function syncDraw(){
       <button class="lnk" id="sy-del"${dis}>Supprimer mon compte en ligne</button>`;
     const d = document.getElementById('sy-del');
     if(d) d.onclick = e => armConfirm(e.currentTarget, 'Supprimer le compte — confirmer ?', syncDelete);
-  } else if(syncStep === 'code'){
-    box.innerHTML = `<p>Un e-mail a été envoyé à <b>${esc(syncMail)}</b>. Entre le code reçu, ou ouvre le lien sur cet appareil.</p>${err}
-      <input class="sy-in" id="sy-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code à 6 chiffres" aria-label="Code reçu par e-mail">
-      <div class="row2"><button class="btn btn-acc btn-sm" onclick="syncVerify()"${dis}>Valider</button><button class="btn btn-gh btn-sm" onclick="syncStep=null;syncErr='';syncDraw()">Changer d'adresse</button></div>`;
   } else {
     box.innerHTML = `<p>Retrouve ton historique, tes favoris et tes progrès sur tous tes appareils. Sans compte, l'app marche comme avant.</p>${err}
-      <input class="sy-in" id="sy-mail" type="email" autocomplete="email" placeholder="ton@email.fr" aria-label="Adresse e-mail" value="${esc(syncMail)}">
-      <button class="btn btn-acc btn-sm" style="width:100%" onclick="syncSend()"${dis}>Recevoir un code de connexion</button>`;
+      <input class="sy-in" id="sy-mail" type="email" autocomplete="username" placeholder="ton@email.fr" aria-label="Adresse e-mail" value="${esc(syncMail)}">
+      <input class="sy-in" id="sy-pw" type="password" autocomplete="current-password" placeholder="Mot de passe (8 caractères au moins)" aria-label="Mot de passe">
+      <div class="row2"><button class="btn btn-acc btn-sm" onclick="syncAuth('login')"${dis}>Se connecter</button><button class="btn btn-gh btn-sm" onclick="syncAuth('signup')"${dis}>Créer un compte</button></div>
+      <p class="sy-small">Mot de passe oublié : pas de récupération possible pour l'instant, garde-le bien.</p>`;
   }
 }
 
 if(syncOn()){
-  syncFromLink();
   addEventListener('online', () => { syncDraw(); syncNow(false); });
   addEventListener('offline', syncDraw);
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && syncSess()) syncLater(800); });

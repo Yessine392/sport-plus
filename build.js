@@ -21,10 +21,18 @@ const order = JSON.parse(read('exercises/_ordre.json')).filter(id => byId[id]);
 const ids = [...order, ...Object.keys(byId).filter(id => !order.includes(id)).sort()];
 const data = 'const EXERCISES = ' + JSON.stringify(ids.map(id => byId[id])) + ';';
 // le coach (src/coach.js) entre dans le même script que le moteur, juste avant son démarrage
-const engineJs = () => { const js = read('src/shell_js.html'), at = js.indexOf('/* ─────────── INIT'); return js.slice(0, at) + read('src/coach.js') + '\n' + js.slice(at); };
-const page = d => [read('src/shell_head.html'), read('src/ui.html'), read('src/shell_body.html'),
-  '<script>', read('src/head3d.js'), read('src/body3d.js'), '</script>', '<script>', d, '</script>', '<script>', read('src/progress.js'), '</script>', engineJs()].join('\n');
-const body = page(data);
+// src/pwa.js (installation, rappels, hors ligne) suit le coach
+const du = d => fs.statSync(d).isDirectory() ? fs.readdirSync(d).reduce((a, f) => a + du(path.join(d, f)), 0) : fs.statSync(d).size;
+const offMB = Math.round((du('assets/img') + (process.env.FORGE_NO_GV ? 0 : du('assets/gv')) + du('assets/three') + du('assets/body.wasm')) / 1048576);
+const engineJs = () => { const js = read('src/shell_js.html'), at = js.indexOf('/* ─────────── INIT');
+  return js.slice(0, at) + read('src/coach.js') + '\n' + read('src/pwa.js').replace('__OFFMB__', offMB) + '\n' + js.slice(at); };
+// site : le moteur 3D (tête comprise) est un fichier à part, chargé à la première vue 3D ; artifact : tout dans la page
+const b3dJs = '(function(){var m=window.Body3D&&window.Body3D.MOVES;\n' + read('src/head3d.js') + '\n' + read('src/body3d.js') + '\nif(m)Object.assign(Body3D.MOVES,m);})();\n';
+const b3dFile = 'b3d.' + require('crypto').createHash('sha1').update(b3dJs).digest('hex').slice(0, 8) + '.js';
+const page = (d, web) => [read('src/shell_head.html'), read('src/ui.html'), read('src/shell_body.html'),
+  '<script>', web ? `window.Body3D={MOVES:{}};window.__b3dSrc=${JSON.stringify(b3dFile)};` : read('src/head3d.js') + '\n' + read('src/body3d.js'), '</script>',
+  '<script>', d, '</script>', '<script>', read('src/progress.js'), '</script>', engineJs()].join('\n');
+const body = page(data, true);
 
 // artifact : pas de fichier à côté, les pictogrammes sont intégrés à la page
 const uri = s => 'data:image/svg+xml,' + encodeURIComponent(s);
@@ -49,6 +57,8 @@ for (const d of ['img', 'gv', 'three']) {
   fs.cpSync('assets/' + d, 'dist/' + d, { recursive: true });
 }
 fs.copyFileSync('assets/body.wasm', 'dist/body.wasm');
+for (const f of fs.readdirSync('dist')) if (/^b3d\..*\.js$/.test(f)) fs.rmSync('dist/' + f);
+fs.writeFileSync('dist/' + b3dFile, b3dJs);
 fs.rmSync('dist/fig', { recursive: true, force: true });
 for (const [id, list] of Object.entries(figs)) {
   fs.mkdirSync('dist/fig/' + id, { recursive: true });
@@ -59,8 +69,17 @@ for (const [id, list] of Object.entries(figs)) {
 for (const f of fs.readdirSync('assets/pwa')) fs.copyFileSync('assets/pwa/' + f, 'dist/' + f);
 fs.writeFileSync('dist/manifest.webmanifest', JSON.stringify({
   name: 'FORGE — Sport +', short_name: 'FORGE', description: "Séances guidées, bibliothèque d'exercices et suivi de progression.",
-  lang: 'fr', start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
-  background_color: '#08090B', theme_color: '#08090B',
+  id: './', lang: 'fr', dir: 'ltr', start_url: './', scope: './', display: 'standalone', display_override: ['standalone', 'minimal-ui'],
+  orientation: 'portrait', background_color: '#08090B', theme_color: '#08090B', categories: ['health', 'fitness', 'sports'],
+  shortcuts: [
+    { name: 'Explorer les exercices', short_name: 'Exercices', url: './?go=lib', icons: [{ src: 'icon-192.png', sizes: '192x192' }] },
+    { name: 'Mes progrès', short_name: 'Stats', url: './?go=stats', icons: [{ src: 'icon-192.png', sizes: '192x192' }] },
+    { name: 'Régler mes rappels', short_name: 'Rappels', url: './?go=rem', icons: [{ src: 'icon-192.png', sizes: '192x192' }] },
+  ],
+  screenshots: fs.readdirSync('assets/pwa').filter(f => f.startsWith('screen-')).sort().map(f => {
+    const wide = f.includes('wide');
+    return { src: f, sizes: wide ? '1280x800' : '780x1688', type: 'image/' + f.split('.').pop().replace('jpg', 'jpeg'), form_factor: wide ? 'wide' : 'narrow', label: 'FORGE' };
+  }),
   icons: [
     { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -68,7 +87,7 @@ fs.writeFileSync('dist/manifest.webmanifest', JSON.stringify({
   ],
 }, null, 1));
 const ver = require('crypto').createHash('sha1').update(body).digest('hex').slice(0, 10);
-fs.writeFileSync('dist/sw.js', read('src/sw.js').replace('__BUILD__', ver));
+fs.writeFileSync('dist/sw.js', read('src/sw.js').replace('__BUILD__', ver).replace('__B3D__', b3dFile));
 
 // contrôles : syntaxe du moteur de l'app, cohérence des programmes
 const { execFileSync } = require('child_process');

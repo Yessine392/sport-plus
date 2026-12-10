@@ -27,7 +27,9 @@ src/ui.html           thème clair/sombre, séance du jour, accueil des nouveaux
 src/coach.js          coach adaptatif (plan perso, blocs de 4 sem., ajustement au ressenti) ; inséré par build.js avant l'INIT du moteur
 src/progress.js       stats de progression : bilan, courbes par exercice, records, mensurations (`S.body`)
 assets/               photos (img/), animations 2D (gv/), mannequin (body.wasm = glTF), three/
-src/sw.js             service worker (page réseau d'abord, images en cache) ; assets/pwa/ : icônes
+src/pwa.js            installation guidée, rappels (`S.rem` : agenda .ics, notifications), hors ligne complet ; inséré après coach.js
+src/sw.js             service worker (page réseau d'abord, 3 s max, puis cache ; visuels en cache ; rappels) ; assets/pwa/ : icônes, captures
+                      sur le site, la 3D (head3d + body3d) est un fichier à part `b3d.<hash>.js`, chargé à la première vue 3D
 build.js              assemble tout dans dist/ et lance tools/verify.js
 vercel.json           déploiement Vercel : `node build.js`, dossier `dist/`, page d'accueil `index.html`
 ```

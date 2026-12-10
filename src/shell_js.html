@@ -691,6 +691,7 @@ function drawPreview(){
         ? `<b>Adaptée pour toi</b> · ${[S.adapt && !(curProg && curProg.keep) && 'niveau ' + LEVELS[S.level].n.toLowerCase(), avoidLabel()].filter(Boolean).join(', ')}`
         : `<b>Séance d'origine</b> · sans adaptation`}</span>
       <button class="lnk" onclick="pvAdapt()">${pend.adapted ? "Voir l'origine" : 'Adapter'}</button></div>` : ''}
+    ${opts.note ? `<div class="adapt"><span>${esc(opts.note)}</span></div>` : ''}
     <div class="exlist" style="margin-bottom:10px">${rows}</div>
     ${fmts}${extras}
     <button class="btn btn-acc" onclick="startPreview()">DÉMARRER</button>
@@ -1166,6 +1167,7 @@ function endWorkout(early){
   if(runSolo) entry.solo = 1;
   if(fromPlan && !early && S.tplan) S.tplan.done++;
   say(early ? 'Séance arrêtée.' : 'Séance terminée. Bien joué.');
+  if(typeof coachEnd === 'function') coachEnd(entry, early);
   S.hist.unshift(entry); S.hist = S.hist.slice(0,120); save();
   const st = computeStats();
   $('#dn-lab').textContent = early ? 'Séance interrompue' : 'Séance terminée';
@@ -1329,7 +1331,7 @@ function renderHome(){
   $('#mode-note').textContent = MODE_NOTE[S.mode];
   $$('#modes .mode').forEach(x=>x.classList.toggle('on', x.dataset.m===S.mode));
   $('#lvcard-t').textContent = `Niveau actuel : ${LEVELS[S.level].n}`;
-  renderPrograms(); renderPlan();
+  renderPrograms(); renderPlan(); if(typeof renderCoach === 'function') renderCoach();
 }
 function renderCal(){
   const t = new Date(); t.setHours(0,0,0,0);

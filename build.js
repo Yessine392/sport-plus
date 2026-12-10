@@ -19,8 +19,10 @@ const order = JSON.parse(read('exercises/_ordre.json')).filter(id => byId[id]);
 const ids = [...order, ...Object.keys(byId).filter(id => !order.includes(id)).sort()];
 const data = 'const EXERCISES = ' + JSON.stringify(ids.map(id => byId[id])) + ';';
 
+// le coach (src/coach.js) entre dans le même script que le moteur, juste avant son démarrage
+const engineJs = () => { const js = read('src/shell_js.html'), at = js.indexOf('/* ─────────── INIT'); return js.slice(0, at) + read('src/coach.js') + '\n' + js.slice(at); };
 const body = [read('src/shell_head.html'), read('src/shell_body.html'),
-  '<script>', read('src/head3d.js'), read('src/body3d.js'), '</script>', '<script>', data, '</script>', read('src/shell_js.html')].join('\n');
+  '<script>', read('src/head3d.js'), read('src/body3d.js'), '</script>', '<script>', data, '</script>', engineJs()].join('\n');
 
 fs.mkdirSync('dist', { recursive: true });
 fs.writeFileSync('dist/forge-artifact.html', body);

@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
       if (res.ok || res.type === 'opaque') c.put(req, res.clone());
       return res;
     }))));
-  } else if (u.origin === location.origin) {
+  } else if (u.origin === location.origin && !u.pathname.includes('/api/')) {
     e.respondWith(fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(PAGE).then(c => c.put(req, copy)); }
       return res;

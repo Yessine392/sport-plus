@@ -27,6 +27,8 @@ src/ui.html           thème clair/sombre, séance du jour, accueil des nouveaux
 src/coach.js          coach adaptatif (plan perso, blocs de 4 sem., ajustement au ressenti) ; inséré par build.js avant l'INIT du moteur
 src/progress.js       stats de progression : bilan, courbes par exercice, records, mensurations (`S.body`)
 assets/               photos (img/), animations 2D (gv/), mannequin (body.wasm = glTF), three/
+src/sync.js           compte facultatif + synchro (fusion à trois avec la dernière version synchronisée) ; inséré après coach.js
+api/sync.js           fonction Vercel du compte (e-mail + mot de passe) sur Neon Postgres (`DATABASE_URL`, tables créées seules)
 src/sw.js             service worker (page réseau d'abord, images en cache) ; assets/pwa/ : icônes
 build.js              assemble tout dans dist/ et lance tools/verify.js
 vercel.json           déploiement Vercel : `node build.js`, dossier `dist/`, page d'accueil `index.html`

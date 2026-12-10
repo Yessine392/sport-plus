@@ -934,6 +934,7 @@ function ensure3D(){
       if(!window.THREE) await loadScript(base + 'build/three.min.js');
       if(!THREE.GLTFLoader) await loadScript(base + 'examples/js/loaders/GLTFLoader.js');
       if(!THREE.OrbitControls) await loadScript(base + 'examples/js/controls/OrbitControls.js');
+      if(!Body3D.create) await loadScript(window.__b3dSrc);
       const holder = document.createElement('div'); holder.className = 'b3dholder';
       const api = Body3D.create(holder, 'body.wasm')   /* un fichier glTF binaire : seule l'extension change, les pages publiées ne servent pas .glb */; api.holder = holder;
       await api.ready; b3d = api; b3dState = 'ready'; return api;
@@ -1551,10 +1552,11 @@ document.addEventListener('keydown', e=>{
   if(e.code==='Space'){ e.preventDefault(); if($('#ov-rest').classList.contains('on')) skipRest(); else nextEx(); }
   if(e.code==='KeyP') togglePause();
 });
-(function preload(){
+/* quelques visuels chargés d'avance, une fois la page affichée */
+addEventListener('load', () => (window.requestIdleCallback || setTimeout)(function preload(){
   const first = EXERCISES.filter(e=>e.img.length).slice(0,24);
   first.forEach(e=>{ const i=new Image(); i.onerror=()=>{ i.onerror=null; i.src=REMOTE+e.img[0].replace(/^img\//,''); }; i.src=e.img[0]; });
-})();
+}, {timeout:3000}));
 renderHome(); renderSettings(); renderLibFilters(); renderLib(); renderStats();
 if(window.uiInit) uiInit();
 console.log('FORGE prêt —', EXERCISES.length, 'exercices,', EXERCISES.filter(e=>e.img.length).length, 'illustrés');

@@ -22,5 +22,6 @@
     "Décoller le talon.",
     "Laisser le genou rentrer vers l'intérieur."
   ],
-  "facile": "pistol_assiste"
+  "facile": "pistol_assiste",
+  "fig": {"f":[{"hip":[0,0.93],"torso":90,"arm":[[0,0],[2,2]],"leg":[[-90,-90,0],[-60,-60,10]]},{"hip":[-0.25,0.3],"torso":55,"arm":[[0,0],[2,2]],"leg":[{"t":[0,0.06],"b":1,"f":0},[5,3,40]]}]}
 }

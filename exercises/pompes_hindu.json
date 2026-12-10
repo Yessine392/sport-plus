@@ -21,5 +21,6 @@
     "Écraser le bas du dos en position haute.",
     "Aller vite : le mouvement doit rester fluide."
   ],
-  "facile": "pompes"
+  "facile": "pompes",
+  "fig": {"f":[{"hip":[-0.45,0.95],"torso":-60,"arm":[{"t":[0.1,0.02],"b":1},{"t":[0.13,0.02],"b":1}],"leg":[{"t":[-1,0.06],"b":1,"f":-20},{"t":[-0.98,0.06],"b":1,"f":-20}]},{"hip":[-0.4,0.28],"torso":45,"neck":20,"arm":[{"t":[0.1,0.02],"b":1},{"t":[0.13,0.02],"b":1}],"leg":[{"t":[-1.27,0.05],"b":1,"f":-170},{"t":[-1.25,0.05],"b":1,"f":-170}]}]}
 }

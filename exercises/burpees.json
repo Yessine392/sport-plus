@@ -25,5 +25,6 @@
     "Atterrir du saut sur des jambes tendues."
   ],
   "facile": "squat_thrusts",
-  "dur": "burpees_saut_groupe"
+  "dur": "burpees_saut_groupe",
+  "fig": {"f":[{"hip":[-0.15,0.42],"torso":45,"arm":[{"t":[0.3,0.02],"b":-1},{"t":[0.33,0.02],"b":-1}],"leg":[{"t":[0.08,0.06],"b":1,"f":0},{"t":[0.1,0.06],"b":1,"f":0}]},{"hip":[0,1.15],"torso":90,"arm":[[95,95],[88,88]],"leg":[[-95,-100,-60],[-92,-98,-60]]}]}
 }

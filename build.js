@@ -8,24 +8,29 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 
 // exercices : un JSON par fichier ; _ordre.json fixe l'ordre, les nouveaux fichiers vont à la fin
 const files = fs.readdirSync('exercises').filter(f => f.endsWith('.json') && f[0] !== '_');
-const byId = {};
+const byId = {}, figs = {};                       // figs : pictogrammes SVG dessinés à partir du bloc "fig"
+const { figSvgs } = require('./src/fig2d.js');
 for (const f of files) {
   const e = JSON.parse(read('exercises/' + f));
   if (e.id !== f.slice(0, -5)) throw new Error(`exercises/${f} : "id" doit valoir le nom du fichier`);
   if (process.env.FORGE_NO_GV) delete e.gv;        // FORGE_NO_GV=1 : site publié sans les animations Gym visual
+  if (e.fig) { figs[e.id] = figSvgs(e.fig); if (!e.img.length) e.img = figs[e.id].map((_, k) => `fig/${e.id}/${k}.svg`); delete e.fig; }
   byId[e.id] = e;
 }
 const order = JSON.parse(read('exercises/_ordre.json')).filter(id => byId[id]);
 const ids = [...order, ...Object.keys(byId).filter(id => !order.includes(id)).sort()];
 const data = 'const EXERCISES = ' + JSON.stringify(ids.map(id => byId[id])) + ';';
-
 // le coach (src/coach.js) entre dans le même script que le moteur, juste avant son démarrage
 const engineJs = () => { const js = read('src/shell_js.html'), at = js.indexOf('/* ─────────── INIT'); return js.slice(0, at) + read('src/coach.js') + '\n' + js.slice(at); };
-const body = [read('src/shell_head.html'), read('src/ui.html'), read('src/shell_body.html'),
-  '<script>', read('src/head3d.js'), read('src/body3d.js'), '</script>', '<script>', data, '</script>', '<script>', read('src/progress.js'), '</script>', engineJs()].join('\n');
+const page = d => [read('src/shell_head.html'), read('src/ui.html'), read('src/shell_body.html'),
+  '<script>', read('src/head3d.js'), read('src/body3d.js'), '</script>', '<script>', d, '</script>', '<script>', read('src/progress.js'), '</script>', engineJs()].join('\n');
+const body = page(data);
 
+// artifact : pas de fichier à côté, les pictogrammes sont intégrés à la page
+const uri = s => 'data:image/svg+xml,' + encodeURIComponent(s);
+const dataArt = 'const EXERCISES = ' + JSON.stringify(ids.map(id => figs[id] && byId[id].img[0].startsWith('fig/') ? { ...byId[id], img: figs[id].map(uri) } : byId[id])) + ';';
 fs.mkdirSync('dist', { recursive: true });
-fs.writeFileSync('dist/forge-artifact.html', body);
+fs.writeFileSync('dist/forge-artifact.html', page(dataArt));
 const i = body.indexOf('</style>') + '</style>'.length;
 fs.writeFileSync('dist/forge.html',
   '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n' +
@@ -44,6 +49,11 @@ for (const d of ['img', 'gv', 'three']) {
   fs.cpSync('assets/' + d, 'dist/' + d, { recursive: true });
 }
 fs.copyFileSync('assets/body.wasm', 'dist/body.wasm');
+fs.rmSync('dist/fig', { recursive: true, force: true });
+for (const [id, list] of Object.entries(figs)) {
+  fs.mkdirSync('dist/fig/' + id, { recursive: true });
+  list.forEach((s, k) => fs.writeFileSync(`dist/fig/${id}/${k}.svg`, s));
+}
 
 // PWA : icônes, manifeste, service worker (la version change à chaque build, ce qui renouvelle le cache de la page)
 for (const f of fs.readdirSync('assets/pwa')) fs.copyFileSync('assets/pwa/' + f, 'dist/' + f);

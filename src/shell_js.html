@@ -20,7 +20,7 @@ function pickPool(cat, mode){
    d'origine. */
 const REMOTE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
 function imgFallback(el){
-  if(el.dataset.fb) return;          // une seule tentative
+  if(el.dataset.fb || !/^img\//.test(el.getAttribute('src'))) return;   // une seule tentative, photos seulement
   el.dataset.fb = '1';
   el.src = REMOTE + el.getAttribute('src').replace(/^img\//, '');
 }

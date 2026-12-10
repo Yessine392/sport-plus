@@ -9,8 +9,11 @@
   "type": "time",
   "val": [20, 30, 40],
   "tip": "Le mountain climber au pas : un genou vers la poitrine, on repose, puis l'autre.",
-  "img": [],
-  "src": "",
+  "img": [
+    "img/Mountain_Climbers/0.jpg",
+    "img/Mountain_Climbers/1.jpg"
+  ],
+  "src": "Mountain_Climbers",
   "steps": [
     "Place-toi en planche, bras tendus, mains sous les épaules.",
     "Amène un genou vers la poitrine sans lever les fesses.",

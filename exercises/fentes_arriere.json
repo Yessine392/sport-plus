@@ -21,5 +21,6 @@
     "Pencher le buste."
   ],
   "facile": "fentes_statiques",
-  "dur": "fentes_marchees"
+  "dur": "fentes_marchees",
+  "fig": {"f":[{"hip":[0,0.93],"torso":90},{"hip":[0,0.55],"torso":92,"arm":[[-90,-90],[-92,-92]],"leg":[[0,-90,0],[-120,178,-150]]}]}
 }

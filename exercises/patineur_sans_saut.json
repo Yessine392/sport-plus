@@ -20,5 +20,6 @@
     "Rester jambes tendues.",
     "Faire de petits pas : cherche l'amplitude."
   ],
-  "dur": "skater_jumps"
+  "dur": "skater_jumps",
+  "fig": {"view":"front","f":[{"hip":[-0.1,0.7],"torso":70,"arm":[[-40,-40],[-110,-110]],"leg":[{"t":[-0.2,0.06],"b":-1},{"t":[-0.55,0.06],"b":-1,"f":180}]},{"hip":[0.1,0.7],"torso":110,"arm":[[-70,-70],[-140,-140]],"leg":[{"t":[0.55,0.06],"b":1,"f":0},{"t":[0.2,0.06],"b":1}]}]}
 }

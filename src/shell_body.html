@@ -131,9 +131,21 @@
     <div class="tog"><div><div class="tl">Étirements</div><div class="td">4 étirements à la fin. Facultatifs : utiles pour la souplesse, sans effet net sur les courbatures</div></div><div class="sw on" data-k="cooldown"></div></div>
     <div class="tog"><div><div class="tl">Signaux sonores</div><div class="td">Bips de décompte et de transition</div></div><div class="sw on" data-k="sound"></div></div>
     <div class="tog"><div><div class="tl">Coach vocal</div><div class="td">Annonce l'exercice, l'objectif et le repos à voix haute</div></div><div class="sw on" data-k="voice"></div></div>
+    <div class="tog"><div><div class="tl">Compter les répétitions</div><div class="td">Mains libres : le coach compte à voix haute à ton rythme et enchaîne seul. Se lance aussi d'un geste pendant la séance</div></div><div class="sw" data-k="count"></div></div>
+    <div class="tog"><div><div class="tl">Lire les consignes</div><div class="td">Le coach donne le point technique de chaque exercice</div></div><div class="sw" data-k="cues"></div></div>
     <div class="tog"><div><div class="tl">Vibrations</div><div class="td">Retour haptique sur mobile</div></div><div class="sw on" data-k="haptic"></div></div>
     <div class="tog"><div><div class="tl">Visuels animés</div><div class="td">Alterne départ et fin sur les exercices en photo</div></div><div class="sw on" data-k="anim"></div></div>
     <div class="tog"><div><div class="tl">Écran toujours allumé</div><div class="td">Empêche la mise en veille pendant la séance</div></div><div class="sw on" data-k="wake"></div></div>
+
+    <div id="voicebox">
+      <div class="sec-head"><h2 class="sec">Voix du coach</h2></div>
+      <div class="vrow"><select id="setvoice" onchange="setVoice(this.value)" aria-label="Voix du coach"></select><button class="btn btn-gh btn-sm" onclick="testVoice()">Écouter</button></div>
+      <p id="voicenote"></p>
+      <div class="optlab" style="margin-top:12px">Débit</div>
+      <div class="optrow" id="setvrate"></div>
+      <div class="optlab">Rythme du compte (une répétition toutes les…)</div>
+      <div class="optrow" id="setcad"></div>
+    </div>
 
     <div class="sec-head"><h2 class="sec">Repos entre exercices</h2></div>
     <div class="optrow" id="setrest"></div>
@@ -198,6 +210,7 @@
     <div class="target">
       <div class="repbox" id="repbox">
         <div class="stp"><button class="stb" onclick="adjReps(-1)" aria-label="Une répétition de moins">−</button><div><b id="repval">15</b><i id="replab">Répétitions</i></div><button class="stb" onclick="adjReps(1)" aria-label="Une répétition de plus">+</button></div>
+        <button class="skipph cntbtn" id="cntbtn" onclick="toggleCount()">🔊 Compter pour moi</button>
         <div class="stp kg" id="kgrow"><button class="stb" onclick="adjKg(-1)" aria-label="Moins de charge">−</button><div><b id="kgval">10</b><i>kg</i></div><button class="stb" onclick="adjKg(1)" aria-label="Plus de charge">+</button></div>
       </div>
       <div class="tmr" id="tmr" style="display:none">
@@ -244,7 +257,11 @@
   </div>
   <div class="nextcard" id="rest-card"></div>
   <div id="effrow" hidden>
-    <div class="optlab" style="margin:16px 0 8px">Cette série, c'était…</div>
+    <div class="lastlog"><span class="optlab">Noté</span>
+      <span class="stp"><button class="stb" onclick="adjLast(-1)" aria-label="Une répétition de moins">−</button><b id="llr">0</b><i>rép.</i><button class="stb" onclick="adjLast(1)" aria-label="Une répétition de plus">+</button></span>
+      <span class="stp" id="llkg" hidden><button class="stb" onclick="adjLastKg(-1)" aria-label="Moins de charge">−</button><b id="llk">0</b><i>kg</i><button class="stb" onclick="adjLastKg(1)" aria-label="Plus de charge">+</button></span>
+    </div>
+    <div class="optlab" style="margin:12px 0 8px">Cette série, c'était…</div>
     <div class="optrow" style="justify-content:center;margin:0">
       <button class="opt" data-e="1" onclick="rateEffort(1)">Facile</button>
       <button class="opt" data-e="2" onclick="rateEffort(2)">Bien dosé</button>

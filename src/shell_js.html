@@ -1477,5 +1477,6 @@ document.addEventListener('keydown', e=>{
   first.forEach(e=>{ const i=new Image(); i.onerror=()=>{ i.onerror=null; i.src=REMOTE+e.img[0].replace(/^img\//,''); }; i.src=e.img[0]; });
 })();
 renderHome(); renderSettings(); renderLibFilters(); renderLib(); renderStats();
+if(window.uiInit) uiInit();
 console.log('FORGE prêt —', EXERCISES.length, 'exercices,', EXERCISES.filter(e=>e.img.length).length, 'illustrés');
 </script>

@@ -20,5 +20,6 @@
     "Relever la tête.",
     "Battre vite et sans contrôle."
   ],
-  "facile": "w_au_sol"
+  "facile": "w_au_sol",
+  "fig": {"f":[{"hip":[0,0.1],"torso":4,"neck":-5,"arm":[[2,2],[0,0]],"leg":[[181,181,180],[180,180,180]]},{"hip":[0,0.1],"torso":10,"neck":-5,"arm":[[2,2],[20,20]],"leg":[[172,172,175],[186,186,185]]}]}
 }

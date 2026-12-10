@@ -25,5 +25,6 @@
     "Atterrir genou vers l'intérieur.",
     "Rester droit : penche légèrement le buste."
   ],
-  "facile": "patineur_sans_saut"
+  "facile": "patineur_sans_saut",
+  "fig": {"view":"front","f":[{"hip":[-0.3,0.7],"torso":70,"arm":[[-40,-40],[-110,-110]],"leg":[{"t":[-0.4,0.06],"b":-1},{"t":[-0.75,0.06],"b":-1,"f":180}]},{"hip":[0.3,0.7],"torso":110,"arm":[[-70,-70],[-140,-140]],"leg":[{"t":[0.75,0.06],"b":1,"f":0},{"t":[0.4,0.06],"b":1}]}]}
 }

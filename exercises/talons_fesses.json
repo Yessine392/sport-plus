@@ -21,5 +21,6 @@
     "Se pencher en avant.",
     "Lever les genoux devant soi."
   ],
-  "facile": "marche_active"
+  "facile": "marche_active",
+  "fig": {"f":[{"hip":[0,0.93],"torso":90,"arm":[[-110,-40],[-70,40]],"leg":[[-95,115,150],[-90,-90,0]]},{"hip":[0,0.93],"torso":90,"arm":[[-70,40],[-110,-40]],"leg":[[-90,-90,0],[-95,115,150]]}]}
 }

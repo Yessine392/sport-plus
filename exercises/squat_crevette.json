@@ -21,5 +21,6 @@
     "Laisser tomber le genou au sol.",
     "S'aider d'un élan du buste."
   ],
-  "facile": "squat_bulgare"
+  "facile": "squat_bulgare",
+  "fig": {"f":[{"hip":[0,0.93],"torso":90,"arm":[[10,10],{"t":[-0.3,0.88],"b":1}],"leg":[[-90,-90,0],[-100,120,120]]},{"hip":[-0.2,0.5],"torso":55,"arm":[[15,15],{"t":[-0.5,0.3],"b":1}],"leg":[{"t":[0.1,0.06],"b":1},[-77,160,160]]}]}
 }

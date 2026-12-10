@@ -20,5 +20,6 @@
     "Tendre le coude à fond et le verrouiller sèchement.",
     "Bâcler le squat pour aller plus vite."
   ],
-  "facile": "marche_active"
+  "facile": "marche_active",
+  "fig": {"f":[{"hip":[-0.25,0.5],"torso":65,"arm":[[-40,110],[-35,115]],"leg":[{"t":[0.02,0.06],"b":1},{"t":[0.04,0.06],"b":1}]},{"hip":[0,0.93],"torso":90,"arm":[[2,2],[-50,105]]}]}
 }

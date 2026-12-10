@@ -19,5 +19,6 @@
   "err": [
     "Baisser les mains.",
     "Frapper avec les bras seuls, sans rotation des hanches."
-  ]
+  ],
+  "fig": {"f":[{"hip":[0,0.88],"torso":85,"arm":[[-60,100],[-50,105]],"leg":[{"t":[0.25,0.06],"b":1},{"t":[-0.25,0.06],"b":1,"f":-20}]},{"hip":[0,0.88],"torso":80,"arm":[[2,2],[-50,105]],"leg":[{"t":[0.25,0.06],"b":1},{"t":[-0.25,0.06],"b":1,"f":-20}]}]}
 }

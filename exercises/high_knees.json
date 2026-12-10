@@ -23,5 +23,6 @@
     "Courir sur les talons."
   ],
   "facile": "marche_active",
-  "dur": "tuck_jumps"
+  "dur": "tuck_jumps",
+  "fig": {"f":[{"hip":[0,1],"torso":90,"arm":[[-120,-40],[-60,40]],"leg":[[20,-85,-20],[-95,-100,-50]]},{"hip":[0,1],"torso":90,"arm":[[-60,40],[-120,-40]],"leg":[[-95,-100,-50],[20,-85,-20]]}]}
 }

@@ -9,7 +9,7 @@ self.addEventListener('activate', e => {
     .then(ks => Promise.all(ks.filter(k => k.startsWith('forge-') && k !== PAGE && k !== ASSETS).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
-const isAsset = u => (u.origin === location.origin && /\/(img|gv|three)\/|\.(wasm|png|jpg|webp)$/.test(u.pathname))
+const isAsset = u => (u.origin === location.origin && /\/(img|gv|three|fig)\/|\.(wasm|png|jpg|webp|svg)$/.test(u.pathname))
   || /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;

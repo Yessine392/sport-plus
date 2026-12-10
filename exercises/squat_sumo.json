@@ -20,5 +20,6 @@
     "Laisser les genoux rentrer.",
     "Pencher le buste vers l'avant."
   ],
-  "facile": "fentes_laterales"
+  "facile": "fentes_laterales",
+  "fig": {"view":"front","f":[{"hip":[0,0.9],"torso":90,"arm":[[-95,-90],[-85,-90]],"leg":[{"t":[-0.38,0.06],"b":-1},{"t":[0.38,0.06],"b":1}]},{"hip":[0,0.52],"torso":90,"arm":[[-95,-90],[-85,-90]],"leg":[{"t":[-0.4,0.06],"b":-1},{"t":[0.4,0.06],"b":1}]}]}
 }

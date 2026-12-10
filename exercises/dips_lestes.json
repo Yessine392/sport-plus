@@ -21,5 +21,6 @@
     "Descendre trop bas en forçant sur les épaules.",
     "Rebondir en bas."
   ],
-  "facile": "dips_barres"
+  "facile": "dips_barres",
+  "fig": {"props":[{"pbar":[0.02,1.15]}],"f":[{"hip":[-0.02,1.27],"torso":88,"hold":"belt","arm":[{"t":[0.02,1.15],"b":-1},{"t":[0.03,1.15],"b":-1}],"leg":[[-95,-135,-100],[-92,-133,-100]]},{"hip":[-0.14,0.9],"torso":68,"hold":"belt","arm":[{"t":[0.02,1.15],"b":-1},{"t":[0.03,1.15],"b":-1}],"leg":[[-100,-140,-100],[-97,-138,-100]]}]}
 }

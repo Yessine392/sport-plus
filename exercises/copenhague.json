@@ -22,5 +22,6 @@
   ],
   "sci": "Un programme de renforcement fondé sur cet exercice a réduit de 41 % les problèmes d'adducteurs chez des footballeurs (essai randomisé, 35 équipes).",
   "ref": "haroy2019",
-  "facile": "elevations_laterales_jambe"
+  "facile": "elevations_laterales_jambe",
+  "fig": {"props":[{"box":[-1.55,-1.05,0.45]}],"f":[{"hip":[-0.43,0.2],"torso":2,"leg":[{"t":[-1.2,0.47],"b":1,"f":-60},{"t":[-1.18,0.47],"b":1,"f":-60}],"arm":[[-90,0],[-95,-5]]},{"hip":[-0.44,0.318],"torso":-11.31,"leg":[{"t":[-1.2,0.47],"b":1,"f":-60},{"t":[-1.18,0.47],"b":1,"f":-60}],"arm":[[-90,0],[-95,-5]]}]}
 }

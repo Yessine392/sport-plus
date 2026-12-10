@@ -22,5 +22,6 @@
     "Poser les genoux au sol."
   ],
   "facile": "burpees_marches",
-  "dur": "squat_thrusts"
+  "dur": "squat_thrusts",
+  "fig": {"f":[{"hip":[0,0.93],"torso":90},{"hip":[-0.4,0.2],"torso":38,"leg":[{"t":[-1.25,0.07],"b":1,"f":-60},{"t":[-1.23,0.07],"b":1,"f":-60}],"arm":[{"t":[0.1,0.02],"b":-1},{"t":[0.13,0.02],"b":-1}]}]}
 }

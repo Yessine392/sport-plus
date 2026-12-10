@@ -21,5 +21,6 @@
     "Lever les genoux sans enrouler le bassin : ce sont alors les hanches qui travaillent."
   ],
   "facile": "releves_genoux_barres",
-  "dur": "releves_suspendus"
+  "dur": "releves_suspendus",
+  "fig": {"props":[{"bar":[0,2.2]}],"f":[{"hip":[0,1.12],"torso":90,"arm":[{"t":[0.02,2.2],"b":1},{"t":[0.04,2.2],"b":1}],"leg":[[-90,-95,-60],[-87,-92,-60]]},{"hip":[-0.02,1.15],"torso":90,"arm":[{"t":[0.02,2.2],"b":1},{"t":[0.04,2.2],"b":1}],"leg":[[5,-95,-40],[8,-92,-40]]}]}
 }

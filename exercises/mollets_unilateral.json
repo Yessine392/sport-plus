@@ -22,5 +22,6 @@
     "Plier le genou pour s'aider."
   ],
   "facile": "mollets_sol",
-  "dur": "mollets_debout"
+  "dur": "mollets_debout",
+  "fig": {"props":[{"wall":0.55}],"f":[{"hip":[0,0.93],"torso":90,"arm":[{"t":[0.55,1.2],"b":-1},[-95,-95]],"leg":[[-90,-90,0],[-95,-150,-150]]},{"hip":[0,1.02],"torso":90,"arm":[{"t":[0.55,1.29],"b":-1},[-95,-95]],"leg":[[-90,-90,-55],[-95,-150,-150]]}]}
 }

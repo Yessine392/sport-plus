@@ -21,5 +21,6 @@
     "Casser le corps aux hanches.",
     "Descendre plus bas que ce que les genoux tolèrent."
   ],
-  "facile": "reverse_nordic"
+  "facile": "reverse_nordic",
+  "fig": {"props":[{"pbar":[0.3,0.95]}],"f":[{"hip":[0,0.98],"torso":90,"arm":[{"t":[0.3,0.95],"b":-1},[-95,-95]],"leg":[[-90,-90,-40],[-90,-90,-40]]},{"hip":[0.077,0.647],"torso":130,"neck":-20,"arm":[{"t":[0.3,0.95],"b":-1},[-60,-60]],"leg":[[-50,-145,-40],[-48,-143,-40]]}]}
 }

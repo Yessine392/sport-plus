@@ -22,5 +22,6 @@
     "Écarter les coudes à l'horizontale au lieu de les garder à 45°."
   ],
   "facile": "pompes_declinees",
-  "dur": "pompes_pike_surelevees"
+  "dur": "pompes_pike_surelevees",
+  "fig": {"f":[{"hip":[-0.4,0.95],"torso":-65,"arm":[{"t":[0.1,0.02],"b":1},{"t":[0.13,0.02],"b":1}],"leg":[{"t":[-0.85,0.06],"b":1,"f":-20},{"t":[-0.83,0.06],"b":1,"f":-20}]},{"hip":[-0.32,0.85],"torso":-80,"neck":20,"arm":[{"t":[0.1,0.02],"b":1},{"t":[0.13,0.02],"b":1}],"leg":[{"t":[-0.85,0.06],"b":1,"f":-20},{"t":[-0.83,0.06],"b":1,"f":-20}]}]}
 }

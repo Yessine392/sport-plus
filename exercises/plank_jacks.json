@@ -21,5 +21,6 @@
     "Faire rebondir le bassin.",
     "Reculer les épaules derrière les mains."
   ],
-  "facile": "grimpeur_lent"
+  "facile": "grimpeur_lent",
+  "fig": {"view":"front","f":[{"hip":[0,0.48],"torso":90,"tl":0.2,"ll":0.55,"arm":[{"t":[-0.22,0.02],"b":1},{"t":[0.22,0.02],"b":-1}],"leg":[[-97,-97,-90],[-83,-83,-90]]},{"hip":[0,0.48],"torso":90,"tl":0.2,"ll":0.55,"arm":[{"t":[-0.22,0.02],"b":1},{"t":[0.22,0.02],"b":-1}],"leg":[[-130,-130,-90],[-50,-50,-90]]}]}
 }

@@ -20,5 +20,6 @@
   "err": [
     "Bouger la tête pour laisser passer la charge.",
     "Cambrer le dos."
-  ]
+  ],
+  "fig": {"f":[{"hip":[0,0.93],"torso":90,"hold":"kb","arm":[[-60,80],[-62,78]]},{"hip":[0,0.93],"torso":90,"hold":"kb","arm":[[150,30],[148,28]]}]}
 }

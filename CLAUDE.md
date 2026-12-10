@@ -51,6 +51,11 @@ animée (`[[début],[fin]]`). Les x sont donnés pour le côté gauche, le droit
 - `props` : supports posés au sol (table, chaise) : `size` [l,h,p], `from` start|world, `at` [x,z]. `root.lift` : hauteur des pieds.
 Un mouvement d'une nouvelle famille peut demander un nouveau `root.mode` dans le moteur.
 
+## Bloc `fig` (pictogramme 2D, si pas de photo libre)
+`src/fig2d.js` dessine 2 images SVG (départ, fin) de profil, ou de face avec `view:"front"`. Par image : `hip` [x,y] (m, sol à 0),
+`torso` (degrés : 0 devant, 90 haut), `arm`/`leg` [proche, lointain] = angles `[a1,a2(,pied)]` ou cible `{t:[x,y],b:±1,f}`.
+`props` : `wall`, `box` [x0,x1,h], `bar`/`pbar` [x,y], `hbar` [x0,x1,y]. `hold` : `kb`, `belt`. Contrôle : `node tools/fig_sheet.js id > f.html`.
+
 ## Pièges
 - `localStorage['forge.v1']` garde l'historique : ne pas renommer les `id` d'exercices. `S.v5` marque le passage à 5 niveaux (`clean`).
 - `alert`/`confirm` ne marchent pas en artifact : confirmations par second clic (`armConfirm`).

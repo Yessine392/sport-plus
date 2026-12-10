@@ -21,5 +21,6 @@
     "Laisser le bassin s'affaisser en planche.",
     "Se relever dos rond : pousse dans les jambes."
   ],
-  "dur": "sprawls"
+  "dur": "sprawls",
+  "fig": {"f":[{"hip":[0,0.93],"torso":90,"arm":[[95,95],[88,88]]},{"hip":[-0.387,0.401],"torso":20.98,"leg":[{"t":[-1.25,0.07],"b":1,"f":-60},{"t":[-1.23,0.07],"b":1,"f":-60}],"arm":[{"t":[0.1,0.02],"b":-1},{"t":[0.13,0.02],"b":-1}]}]}
 }

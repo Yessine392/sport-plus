@@ -20,5 +20,6 @@
     "Décoller le talon de la jambe fléchie.",
     "Arrondir le dos."
   ],
-  "dur": "squat_sumo"
+  "dur": "squat_sumo",
+  "fig": {"view":"front","f":[{"hip":[0,0.93],"torso":90,"arm":[[-97,-93],[-83,-87]],"leg":[[-92,-90],[-88,-90]]},{"hip":[0.2,0.6],"torso":85,"arm":[[-75,-80],[-95,-90]],"leg":[[-140,-140,180],{"t":[0.6,0.06],"b":1,"f":-10}]}]}
 }
